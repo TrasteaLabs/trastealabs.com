@@ -8,11 +8,12 @@ Actualizado: 27-11-2026
 ## Qué hay hecho
 - Primera versión de la web en `main` (entrega en `docs/encargos/001-primera-version/entrega.md`). Tiene portada con el símbolo en 3D, catálogo, una página por aplicación (Tiempo con descarga), sobre mí, el proyecto, privacidad y 404.
 - `check` en verde, con tests de la colección, sin red hacia GitHub, sin peticiones a otros dominios, voz y enlaces.
+- **Publicada el 27-11-2026 en https://trastealabs.com.** Cloudflare (Worker `trastealabs`) está conectado al repo y cada push a `main` la publica sola. GitHub solo le da acceso a este repo. Comprobado sobre la publicada que cargan todas las páginas, el 404, el símbolo en 3D y la descarga de Tiempo, sin nada bloqueado por la política de seguridad.
 
 ## Pendiente
 - Del usuario:
-  - Conectar Cloudflare con el repo y poner el dominio (`docs/publicar.md`).
   - Probar el 3D en el móvil con la web publicada.
+  - Decidir si se fuerza HTTPS en Cloudflare (hoy la web también responde por `http://`) y si se quiere `www` redirigiendo.
   - Leer los textos sobre la web.
   - Decir si Finanzas apunta los pagos leyendo el aviso del banco.
 - Al sacar una versión nueva de Tiempo: volver a compilar la web (paso en `docs/publicar.md`).

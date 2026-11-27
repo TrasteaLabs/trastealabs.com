@@ -12,7 +12,7 @@ Se lleva con **Becario** (plugin `becario@alvaro`): lo nuevo o grande empieza co
 - `npm test` → los tests de `tests/` (necesitan `dist/`; el `check` compila antes). Miran la colección de aplicaciones, que compile sin red hacia GitHub, que nada de `dist/` pida nada a otro dominio, la voz de los textos visibles y los enlaces internos.
 - La versión y el tamaño de Tiempo se leen de la API de GitHub al compilar (`src/lib/github.ts`). `TRASTEA_GITHUB_API` cambia la dirección (los tests la apuntan a una que no existe).
 - Medir: `../Estudio/tools/despiece` (procedimiento en `../Estudio/web/despiece.md`) y Lighthouse en móvil simulado, contra la compilada.
-- Publicar: cada push a `main`, cuando Cloudflare esté conectado (`docs/publicar.md`).
+- Publicar: cada push a `main` publica la web en https://trastealabs.com (Cloudflare conectado desde el 27-11-2026; detalles en `docs/publicar.md`).
 
 ## Cómo está organizado
 - `DESIGN.md` → el diseño de la web, decidido por Álvaro. Es lo que leen la construcción e Impeccable.

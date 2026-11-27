@@ -158,7 +158,8 @@ export function montar(caja: HTMLElement, lienzo: HTMLCanvasElement, { quieto }:
     if (!quieto) pide();
   }).observe(caja);
 
-  lienzo.addEventListener('webglcontextlost', () => caja.classList.remove('giro--listo'));
+  // Si el móvil se queda sin el contexto (pestaña dormida, poca memoria), vuelve el SVG.
+  lienzo.addEventListener('webglcontextlost', () => caja.classList.remove('giro--listo', 'giro--espera'));
 
   if (quieto) {
     pintaQuieto();
@@ -189,7 +190,7 @@ export function montar(caja: HTMLElement, lienzo: HTMLCanvasElement, { quieto }:
 
   pose(0);
   renderer.render(escena, camara);
-  caja.classList.add('giro--listo');
+  caja.classList.replace('giro--espera', 'giro--listo') || caja.classList.add('giro--listo');
   pide();
   return true;
 }

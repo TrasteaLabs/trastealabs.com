@@ -14,7 +14,7 @@ hace:
   - Las citas en un calendario, y las vacunas y los papeles de salud a mano.
   - El sueño apuntado y analizado.
   - Información sobre vacunas, sueño, alimentación y desarrollo que dice de qué guía oficial sale y cuándo se revisó, sin dar consejos por su cuenta.
-  - Una copia en una carpeta de Google Drive de la familia, cifrada. Es opcional y solo es un respaldo.
+  - Los dos móviles de casa se ponen al día a través de una carpeta de Google Drive de la familia, cifrada.
   - Un asistente para preguntarle al cuaderno, apagado de fábrica. Si se enciende, va con la clave de inteligencia artificial de cada uno.
 noHace:
   - Todavía no se puede descargar. Está hecha para mi familia y tengo que prepararla para que la pueda usar cualquiera.

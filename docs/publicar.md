@@ -31,6 +31,8 @@ Los nombres de los menús de Cloudflare cambian de vez en cuando. Si alguno no c
 
 Cada push a `main` publica la web sola, sin hacer nada más.
 
+La versión, el tamaño y la fecha de Tiempo se leen de GitHub al compilar. Cuando publiques una versión nueva de Tiempo, vuelve a compilar la web para que lo diga bien. En el panel, entra en el Worker, abre Deployments (o Despliegues) y repite el último despliegue. El botón de descarga lleva siempre a la última versión, aunque el texto se haya quedado viejo.
+
 ## Volver atrás
 
 En el panel, entra en el Worker, abre Deployments (o Despliegues) y despliega una versión anterior.

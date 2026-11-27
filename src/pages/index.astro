@@ -5,7 +5,10 @@ import { apps, transicion, textoEstado } from '../lib/apps';
 
 const lista = await apps();
 const publicadas = lista.filter((a) => a.data.estado === 'publicada').length;
-const numeros = ['ninguna', 'una', 'dos', 'tres', 'cuatro'];
+const numeros = ['ninguna', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
+const numero = (n: number) => numeros[n] ?? String(n);
+const mayuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const titular = `${mayuscula(numero(lista.length))} ${lista.length === 1 ? 'aplicación' : 'aplicaciones'}, ${numero(publicadas)} ${publicadas === 1 ? 'publicada' : 'publicadas'}`;
 ---
 
 <Base
@@ -35,7 +38,7 @@ const numeros = ['ninguna', 'una', 'dos', 'tres', 'cuatro'];
 
   <section class="inicio-apps envoltura" aria-labelledby="titulo-apps">
     <div class="cabeza-seccion">
-      <h2 id="titulo-apps">{numeros[lista.length]} aplicaciones, {numeros[publicadas]} publicada</h2>
+      <h2 id="titulo-apps">{titular}</h2>
       <a class="enlace-flecha" href="/apps/">Todas, con su historia <span aria-hidden="true">→</span></a>
     </div>
     <ul class="losetas">

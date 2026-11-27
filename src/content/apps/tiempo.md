@@ -39,7 +39,7 @@ noHace:
   - No manda tu ubicación exacta. Open-Meteo, que da la previsión, la recibe redondeada a dos decimales, que es más o menos un kilómetro. Ni AEMET, ni GitHub, ni el proveedor de inteligencia artificial reciben tu ubicación.
   - No está en la Play Store. Se baja desde GitHub.
   - No hay versión para iPhone.
-punto: Es la primera aplicación que he publicado. La versión 1.0.0 salió el 26 de noviembre de 2026, y los cambios nuevos salen primero como beta para quien quiera probarlos.
+punto: Es la primera aplicación que he publicado, y los cambios nuevos salen primero como beta para quien quiera probarlos.
 instalar:
   - Pulsa «Descargar» y baja el fichero que acaba en .apk.
   - Ábrelo en el móvil. La primera vez, Android te pide permiso para instalar aplicaciones desde el navegador o el gestor de ficheros que uses.

@@ -3,7 +3,7 @@
 Actualizado: 27-11-2026
 
 ## Encargo en curso
-001-primera-version · fase: construcción (bloque 6 de 7)
+001-primera-version · fase: construcción (bloque 7 de 7)
 
 ## Qué hay hecho
 - La carpeta está preparada para trabajar (diseño decidido en `DESIGN.md`, `check` en `tools/check.mjs`). De la web todavía no hay nada.

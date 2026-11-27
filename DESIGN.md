@@ -29,7 +29,8 @@ A Álvaro le gusta la letra «fina, elegante», de producto digital. Los titular
 
 - **Cabecera** fija con el logo y un botón «Menú», que abre una capa con las secciones en letra grande.
 - **Portada.** Titular grande, el símbolo «Giro» en 3D que sigue al ratón, las aplicaciones a la vista y una entrada al «sobre mí».
-- **Ficha de aplicación en dos mitades.** Una con el color de la aplicación y su captura, otra con el texto. Estructura de la página de cada app como en sindresorhus.com (qué es, capturas, descarga, qué hace y qué no), con nuestro aspecto.
+- **Cada aplicación tiene su página y su historia**, también las que aún no se pueden descargar. La tarjeta del catálogo es corta y lleva a la página.
+- **Página de aplicación en dos mitades.** Una con el color de la aplicación y su captura, otra con el texto. Mientras una aplicación no tenga capturas, esa mitad la sostienen el color y el nombre en grande. Estructura de la página de cada app como en sindresorhus.com (qué es, capturas, descarga, qué hace y qué no), con nuestro aspecto.
 - **Transición.** La imagen de una ficha crece hasta ser la cabecera de la página siguiente, con las transiciones de vista del navegador. Donde no existan, la página cambia de golpe.
 - **Botones en píldora**, radios de 10 a 18 px, respuestas de 100 a 400 ms con una curva que arranca rápido y frena largo.
 

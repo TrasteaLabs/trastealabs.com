@@ -362,6 +362,11 @@ const repoCorto = d.codigo?.replace('https://github.com/', '');
     gap: 1rem;
   }
 
+  /* Sin esto, la fila de capturas ensancha la columna y la página entera se sale del móvil. */
+  .bloque > * {
+    min-width: 0;
+  }
+
   @media (min-width: 60rem) {
     .bloque {
       grid-template-columns: 1fr 1fr;
@@ -479,6 +484,7 @@ const repoCorto = d.codigo?.replace('https://github.com/', '');
 
   .descarga {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     justify-items: start;
   }

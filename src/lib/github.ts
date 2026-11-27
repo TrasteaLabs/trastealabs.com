@@ -1,6 +1,9 @@
 // La versión y el tamaño de la última versión de una aplicación, leídos de la API de GitHub al compilar.
 // Nunca desde el navegador de quien visita. Si la API falla o no hay red, la web compila igual sin esos datos.
 
+import { get as httpGet } from 'node:http';
+import { get as httpsGet } from 'node:https';
+
 export interface Version {
   version: string;
   /** Tamaño del .apk en bytes. */
@@ -16,14 +19,44 @@ export function ultimaVersion(repoApi: string): Promise<Version | null> {
   return recuerdo.get(repoApi)!;
 }
 
+// Sin fetch a propósito. La conexión que fetch deja abierta hace que Node, en Windows, a veces
+// se caiga al terminar la compilación. Así la conexión se cierra al acabar cada petición.
+function json(url: string): Promise<any> {
+  return new Promise((ok, mal) => {
+    const pedir = url.startsWith('https:') ? httpsGet : httpGet;
+    const peticion = pedir(
+      url,
+      {
+        agent: false,
+        timeout: 6000,
+        headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'trastealabs.com-compilacion' },
+      },
+      (r) => {
+        if (r.statusCode !== 200) {
+          r.resume();
+          return mal(new Error(`GitHub respondió ${r.statusCode}`));
+        }
+        let texto = '';
+        r.setEncoding('utf8');
+        r.on('data', (c) => (texto += c));
+        r.on('end', () => {
+          try {
+            ok(JSON.parse(texto));
+          } catch (e) {
+            mal(e);
+          }
+        });
+        r.on('error', mal);
+      },
+    );
+    peticion.on('timeout', () => peticion.destroy(new Error('sin respuesta en 6 s')));
+    peticion.on('error', mal);
+  });
+}
+
 async function pide(repoApi: string): Promise<Version | null> {
   try {
-    const r = await fetch(`${BASE}/${repoApi}/releases/latest`, {
-      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'trastealabs.com-compilacion' },
-      signal: AbortSignal.timeout(6000),
-    });
-    if (!r.ok) throw new Error(`GitHub respondió ${r.status}`);
-    const d = await r.json();
+    const d = await json(`${BASE}/${repoApi}/releases/latest`);
     const apk = (d.assets ?? []).find((a: { name: string }) => a.name.endsWith('.apk'));
     const version = String(d.tag_name ?? '').replace(/^v/, '');
     if (!version) throw new Error('sin versión');

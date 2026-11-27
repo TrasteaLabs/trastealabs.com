@@ -6,7 +6,13 @@ Se lleva con **Becario** (plugin `becario@alvaro`): lo nuevo o grande empieza co
 
 ## Comandos
 - `node tools/check.mjs` → el `check`. Mira que nada llame a terceros, que los textos sigan la voz y, cuando hay proyecto, compila y pasa los tests. Tiene que pasar antes de dar nada por hecho, y el commit depende de su código de salida real (sin tuberías detrás).
-- El resto de comandos (arrancar, compilar, medir) los deja escritos aquí el primer encargo.
+- `npm install` la primera vez. Node 22.12 o más.
+- `npm run dev` → servidor de desarrollo en http://localhost:4321 (en el navegador integrado, `web-dev` de `.claude/launch.json`).
+- `npm run build` → la web compilada en `dist/`. `npm run preview` la sirve en http://localhost:4322 (`web-compilada`). Lo que se comprueba, sobre la compilada.
+- `npm test` → los tests de `tests/` (necesitan `dist/`; el `check` compila antes). Miran la colección de aplicaciones, que compile sin red hacia GitHub, que nada de `dist/` pida nada a otro dominio, la voz de los textos visibles y los enlaces internos.
+- La versión y el tamaño de Tiempo se leen de la API de GitHub al compilar (`src/lib/github.ts`). `TRASTEA_GITHUB_API` cambia la dirección (los tests la apuntan a una que no existe).
+- Medir: `../Estudio/tools/despiece` (procedimiento en `../Estudio/web/despiece.md`) y Lighthouse en móvil simulado, contra la compilada.
+- Publicar: cada push a `main`, cuando Cloudflare esté conectado (`docs/publicar.md`).
 
 ## Cómo está organizado
 - `DESIGN.md` → el diseño de la web, decidido por Álvaro. Es lo que leen la construcción e Impeccable.

@@ -1,0 +1,52 @@
+---
+// Plantilla común: cabecera con el menú, el contenido de cada página y el pie.
+import '../styles/global.css';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  /** Color de la barra del navegador en el móvil. */
+  colorTema?: string;
+}
+
+const { titulo, descripcion, colorTema = '#f4eee2' } = Astro.props;
+const tituloCompleto = titulo === 'Trastea Labs' ? titulo : `${titulo} · Trastea Labs`;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    <meta name="theme-color" content={colorTema} />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fuentes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={new URL('/icon-512.png', Astro.site)} />
+    <meta property="og:locale" content="es_ES" />
+    <!-- Para las transiciones entre páginas: no se pinta hasta tener la primera pantalla. -->
+    <link rel="expect" href="#primera" blocking="render" />
+    <slot name="cabeza" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <Cabecera />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Pie />
+  </body>
+</html>

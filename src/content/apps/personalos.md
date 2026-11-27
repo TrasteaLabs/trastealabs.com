@@ -11,7 +11,7 @@ acento: '#E4D9C3'
 hace:
   - Las cosas de casa por habitaciones y los vehículos, cada una con su marca, modelo, número de serie, factura, garantía y manuales.
   - Un buscador para encontrar cualquiera de ellas.
-  - Una lista con lo que va a caducar, para que no se me pase una garantía.
+  - Una lista con lo que vence en los próximos 60 días, como la ITV, el seguro del coche o una garantía.
   - Una copia de seguridad en un fichero .zip, que guardo donde quiero.
   - Funciona sin internet, y todo se queda en el móvil.
 noHace:

@@ -1,7 +1,76 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { contacto } from '../../lib/sitio';
 ---
 
-<Base titulo="proyecto" descripcion="proyecto">
-  <section id="primera" class="envoltura" style="padding-top: 8rem"><h1>proyecto</h1></section>
+<Base
+  titulo="El proyecto"
+  descripcion="Los principios de Trastea Labs. Todo se va abriendo, no se recoge ningún dato, no se busca ganar dinero y se cuenta en castellano."
+>
+  <header id="primera" class="texto-cabeza envoltura">
+    <p class="etiqueta secundario">El proyecto</p>
+    <h1>Lo que me he propuesto con todo esto</h1>
+    <p class="entrada">
+      Trastea Labs es un experimento. Quiero ver hasta dónde me puede acompañar la inteligencia artificial y cuánto es
+      capaz hoy de convertir la idea que tiene una persona en una aplicación terminada. Estas son las reglas que me he
+      puesto.
+    </p>
+  </header>
+
+  <div class="texto-cuerpo envoltura">
+    <div class="prosa">
+      <h2>Todo se va abriendo</h2>
+      <p>
+        Las aplicaciones las hice primero para mí. He decidido abrirlas del todo y van saliendo una a una, sin datos de casa
+        ni nada comprometido. Hoy son públicas <a href="/apps/tiempo/">Tiempo</a> y esta web, con su código en{' '}
+        <a href={contacto.github}>GitHub</a>. Las demás saldrán cuando las tenga preparadas para que las pueda usar
+        cualquiera.
+      </p>
+
+      <h2>No recojo ningún dato</h2>
+      <p>
+        Mis aplicaciones no recogen ningún dato tuyo ni llevan analíticas, y no hace falta registrarse para usarlas. Lo que
+        guardas se queda en tu móvil. Si una aplicación guarda cosas que ocupan, como fotos, puede hacer una copia en tu
+        propio Google Drive, y eso lo decides tú, porque es solo un respaldo. Esta web tampoco pone cookies ni carga nada de
+        fuera, y lo cuento en <a href="/privacidad/">privacidad</a>.
+      </p>
+
+      <h2>No busco ganar dinero</h2>
+      <p>
+        Lo que publico es gratis, de código abierto y sin anuncios. No te voy a engañar, he pensado en abrir donaciones por si
+        algún día esto llega a ser relevante, pero hoy no hay ningún botón para pagar nada.
+      </p>
+
+      <h2>En castellano</h2>
+      <p>
+        Casi todo lo que hay sobre hacer cosas con inteligencia artificial está en inglés, en Reddit, en vídeos y en guías.
+        En España apenas se habla de esto, así que yo lo cuento en castellano.
+      </p>
+
+      <h2>Yo no he inventado nada</h2>
+      <p>
+        Hay inspiración de otros diseñadores, siempre con licencia libre, skills que ha hecho otra gente y mucha
+        investigación en repos de GitHub, en Reddit y en las guías de Anthropic. Habrá cosas que se parezcan a otras. Lo mío
+        es el método, el gusto y la manera de juntarlo todo. Estoy preparando una página de créditos con quién ha hecho cada
+        cosa y con qué licencia, para que se le reconozca.
+      </p>
+
+      <h2>Tendrán cosas por pulir</h2>
+      <p>
+        Está hecho en casa por una sola persona, así que habrá fallos y cosas a medias. Las seguiré cuidando, porque las uso
+        yo, y por eso también las comparto, para que quien las pruebe me ayude a verlas.
+      </p>
+
+      <h2>Cómo participar</h2>
+      <p>
+        De momento no hay foro ni comunidad. Si algo te sirve, si ves un fallo o si sabes más que yo de algo y me lo quieres
+        contar, escríbeme o abre un aviso en el repo de la aplicación en GitHub. Las críticas constructivas son lo que más
+        me ayuda a crecer. Con que esto le sirva a una persona ya me vale, y con que una persona me aporte algo, también.
+      </p>
+      <div class="contacto">
+        <a class="boton" href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
+        <a class="boton boton--hueco" href={contacto.github}>GitHub</a>
+      </div>
+    </div>
+  </div>
 </Base>

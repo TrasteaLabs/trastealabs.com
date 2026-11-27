@@ -1,7 +1,76 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { contacto } from '../../lib/sitio';
 ---
 
-<Base titulo="sobre-mi" descripcion="sobre-mi">
-  <section id="primera" class="envoltura" style="padding-top: 8rem"><h1>sobre-mi</h1></section>
+<Base
+  titulo="Sobre mí"
+  descripcion="Álvaro García, de Córdoba. No soy programador. Trastea Labs es mi manera de comprobar hasta dónde puedo llegar con la inteligencia artificial."
+>
+  <header id="primera" class="texto-cabeza envoltura">
+    <p class="etiqueta secundario">Sobre mí</p>
+    <h1>Soy Álvaro, y esto lo hago desde casa</h1>
+  </header>
+
+  <div class="texto-cuerpo envoltura">
+    <div class="prosa">
+      <p class="primero">
+        Llevo trasteando con aparatos desde pequeño. El primer recuerdo que tengo es un iPod al que le instalé Cydia para
+        cambiarle los iconos y las transiciones, que en aquella época te hacía parecer un hacker. Desde entonces siempre he
+        tenido algún proyecto de tecnología entre manos, al lado de los estudios primero y del trabajo después.
+      </p>
+      <p>
+        No soy desarrollador ni programador. Siempre he tenido ideas y bastante claro cómo funciona la tecnología por
+        dentro, pero nunca el tiempo para aprender a programar. Con la inteligencia artificial eso ha cambiado. Trastea Labs
+        es mi manera de comprobar hasta dónde puedo llegar yo y hasta dónde me puede llevar esta tecnología, diseñando y
+        desarrollando aplicaciones, webs y otras tantas cosas que tengo en la cabeza y que antes no estaban a mi alcance.
+        Ahora cada día se me ocurren mil ideas más.
+      </p>
+      <p>
+        Quiero ser transparente con esto. El código lo escriben modelos de inteligencia artificial, sobre todo Claude. La
+        investigación que hay detrás de cada aplicación, el diseño y el gusto son míos, igual que decidir qué enseña cada
+        una y cómo.
+      </p>
+      <p>
+        Para mí no es más que un proyecto paralelo. Lo hago para ayudar a otras personas y para que se vea que a esta
+        tecnología también se le puede dar un buen uso, un uso doméstico. Ahora más que nunca, cualquier persona puede hacer
+        cosas increíbles desde su casa.
+      </p>
+
+      <h2>Cómo empezó</h2>
+      <p>
+        Todo esto arrancó en verano, que es cuando más tiempo libre tuve y cuando vi lo que se puede conseguir con los
+        modelos nuevos de Anthropic. La primera aplicación que empecé fue <a href="/apps/cuaderno/">Cuaderno</a>, porque iba
+        a ser padre.
+      </p>
+      <p>
+        No son aplicaciones de un día. Detrás hay meses de trabajo de fondo y sesiones largas que compagino con mi vida
+        personal. Está todo hecho en casa, por mí solo y con muchas ganas, así que tendrán cosas por pulir.
+      </p>
+
+      <h2>Lo que hago fuera de esto</h2>
+      <p>
+        Llevo casi seis años de consultor financiero en una multinacional, que no tiene nada que ver con programar. Lo que he
+        aprendido ahí intento aplicarlo a mi manera de entender estas herramientas, a cómo me organizo y a cómo decido qué
+        merece la pena hacer.
+      </p>
+
+      <h2>Si quieres escribirme</h2>
+      <p>
+        Me encantará leer lo que te ha servido, lo que no y lo que harías tú de otra manera. Los principios que sigo están en{' '}
+        <a href="/proyecto/">El proyecto</a>.
+      </p>
+      <div class="contacto">
+        <a class="boton" href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
+        <a class="boton boton--hueco" href={contacto.github}>GitHub</a>
+      </div>
+    </div>
+  </div>
 </Base>
+
+<style>
+  .primero {
+    font-size: var(--t-entrada);
+    line-height: 1.55;
+  }
+</style>

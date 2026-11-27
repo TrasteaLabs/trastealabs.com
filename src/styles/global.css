@@ -282,6 +282,54 @@ a {
   color: var(--tinta-2);
 }
 
+/* Páginas de texto (sobre mí, el proyecto, privacidad) */
+.texto-cabeza {
+  padding-top: calc(var(--cabecera) + clamp(2rem, 6vw, 5rem));
+  padding-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+.texto-cabeza h1 {
+  font-size: var(--t-display);
+  max-width: 15ch;
+  margin-top: 1.2rem;
+}
+
+.texto-cabeza .entrada {
+  font-size: var(--t-sub);
+  font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  max-width: 32ch;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.texto-cuerpo {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 60rem) {
+  .texto-cuerpo {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .texto-cuerpo > .prosa {
+    grid-column: 2;
+  }
+}
+
+.texto-cuerpo .prosa h2:first-child {
+  margin-top: 0;
+}
+
+.contacto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
 /* Aparecer al entrar en pantalla, solo si se permite el movimiento y el navegador lo sabe hacer sin JavaScript */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

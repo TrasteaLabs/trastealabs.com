@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base titulo="Aquí no hay nada" descripcion="Esta página no existe.">
+  <section id="primera" class="perdida envoltura">
+    <p class="etiqueta secundario">Error 404</p>
+    <h1>Aquí no hay nada.</h1>
+    <p class="perdida__texto">Habré estado trasteando y la he movido de sitio.</p>
+    <div class="perdida__acciones">
+      <a class="boton" href="/">Ir al inicio</a>
+      <a class="boton boton--hueco" href="/apps/">Ver las aplicaciones</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .perdida {
+    padding-top: calc(var(--cabecera) + clamp(3rem, 12vh, 9rem));
+    min-height: 70svh;
+  }
+
+  .perdida h1 {
+    font-size: var(--t-gigante);
+    letter-spacing: -0.045em;
+    margin-top: 1.2rem;
+  }
+
+  .perdida__texto {
+    font-size: var(--t-sub);
+    font-weight: 300;
+    margin-top: 1.5rem;
+  }
+
+  .perdida__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+</style>

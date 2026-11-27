@@ -1,0 +1,107 @@
+---
+// Pie: correo, GitHub, quién y dónde, y privacidad. Sin JavaScript se llega desde aquí a todas las secciones.
+import { secciones, contacto } from '../lib/sitio';
+---
+
+<footer class="pie oscuro">
+  <div class="envoltura pie__dentro">
+    <div class="pie__principal">
+      <p class="pie__frase">¿Te ha servido algo, o ves algo que mejorar? Escríbeme.</p>
+      <a class="pie__correo" href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
+    </div>
+    <nav class="pie__nav" aria-label="Pie">
+      <ul>
+        {secciones.map((s) => <li><a href={s.href}>{s.nombre}</a></li>)}
+      </ul>
+      <ul>
+        <li><a href={contacto.github}>GitHub</a></li>
+        <li><a href="/privacidad/">Privacidad</a></li>
+      </ul>
+    </nav>
+    <div class="pie__base">
+      <img src="/logo/trastea-horizontal-oscuro.svg" alt="Trastea Labs" width="120" height="22" loading="lazy" />
+      <p>Álvaro García · Córdoba</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    background: var(--tinta);
+    color: var(--cal);
+    margin-top: clamp(4rem, 10vw, 8rem);
+    padding-block: clamp(3rem, 7vw, 5.5rem) 2rem;
+  }
+
+  .pie__dentro {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 60rem) {
+    .pie__dentro {
+      grid-template-columns: 1.6fr 1fr;
+    }
+  }
+
+  .pie__frase {
+    color: #c9c3b6;
+    margin-bottom: 0.6rem;
+    font-size: 1.0625rem;
+  }
+
+  .pie__correo {
+    font-size: var(--t-titulo);
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    text-decoration-thickness: 1px;
+    overflow-wrap: anywhere;
+  }
+
+  .pie__nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-content: end;
+  }
+
+  .pie__nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+
+  .pie__nav a {
+    text-decoration: none;
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+
+  @media (hover: hover) {
+    .pie__nav a:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--albero);
+    }
+  }
+
+  .pie__base {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--cal) 18%, transparent);
+    color: #c9c3b6;
+  }
+
+  .pie__base p {
+    margin: 0;
+  }
+</style>

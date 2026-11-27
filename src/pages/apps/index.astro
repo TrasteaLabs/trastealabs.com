@@ -1,0 +1,192 @@
+---
+// El catálogo: una ficha grande por aplicación, en dos mitades. Cada ficha lleva a su página.
+import Base from '../../layouts/Base.astro';
+import { apps, transicion, textoEstado } from '../../lib/apps';
+
+const lista = await apps();
+---
+
+<Base
+  titulo="Aplicaciones"
+  descripcion="Las aplicaciones de Trastea Labs, cada una con su historia. Tiempo ya se puede descargar y las demás están en camino."
+>
+  <section id="primera" class="intro envoltura">
+    <p class="etiqueta secundario">Aplicaciones</p>
+    <h1>Cada una nació de algo que necesitaba en casa</h1>
+    <p class="intro__texto">
+      Las hice primero para mí, porque lo que encontraba no se ajustaba a lo que quería. He decidido abrirlas del todo y
+      van saliendo una a una. De momento se puede descargar Tiempo.
+    </p>
+  </section>
+
+  <ul class="fichas envoltura">
+    {
+      lista.map((app, i) => (
+        <li>
+          <a
+            class="ficha"
+            href={`/apps/${app.id}/`}
+            style={`--color:${app.data.color};--texto:${app.data.colorTexto};--acento:${app.data.acento}`}
+          >
+            <span class="ficha__color" style={`view-transition-name:${transicion(app)}`}>
+              <span class="etiqueta ficha__estado">{textoEstado(app)}</span>
+              {app.data.capturas.length > 0 ? (
+                <img
+                  class="ficha__captura"
+                  src={app.data.capturas[0].src}
+                  alt=""
+                  width={app.data.capturas[0].ancho}
+                  height={app.data.capturas[0].alto}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                />
+              ) : (
+                <span class="ficha__grande" aria-hidden="true">
+                  {app.data.nombre}
+                </span>
+              )}
+            </span>
+            <span class="ficha__texto">
+              <span class="etiqueta secundario">
+                {String(i + 1).padStart(2, '0')} · {app.data.plataforma}
+              </span>
+              <span class="ficha__nombre">{app.data.nombre}</span>
+              <span class="ficha__tarjeta">{app.data.tarjeta}</span>
+              <span class="ficha__ir">
+                {app.data.estado === 'publicada' ? 'Su historia y la descarga' : 'Su historia'}
+                <span aria-hidden="true">→</span>
+              </span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .intro {
+    padding-top: calc(var(--cabecera) + clamp(2rem, 6vw, 5rem));
+    padding-bottom: clamp(2rem, 5vw, 4rem);
+  }
+
+  .intro h1 {
+    font-size: var(--t-display);
+    max-width: 16ch;
+    margin-top: 1.2rem;
+  }
+
+  .intro__texto {
+    font-size: var(--t-entrada);
+    line-height: 1.5;
+    max-width: 38rem;
+    margin-top: 1.75rem;
+  }
+
+  .fichas {
+    list-style: none;
+    margin-block: 0;
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .ficha {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 3rem);
+    text-decoration: none;
+    color: inherit;
+    border-radius: var(--r-l);
+  }
+
+  @media (min-width: 56rem) {
+    .ficha {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+
+    li:nth-child(even) .ficha__color {
+      order: 2;
+    }
+  }
+
+  .ficha__color {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: clamp(17rem, 40vw, 30rem);
+    background: var(--color);
+    color: var(--texto);
+    border-radius: var(--r-l);
+    overflow: hidden;
+    padding: 1.5rem;
+  }
+
+  .ficha__estado {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.25rem;
+    opacity: 0.9;
+  }
+
+  .ficha__captura {
+    width: min(46%, 13rem);
+    align-self: start;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    border-radius: 1.3rem;
+    box-shadow: 0 1.5rem 3.5rem -1rem rgb(0 0 0 / 0.35);
+    transition: translate var(--lento) var(--curva);
+  }
+
+  .ficha__grande {
+    align-self: end;
+    justify-self: start;
+    font-size: clamp(3rem, 1rem + 7vw, 7rem);
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    transition: translate var(--lento) var(--curva);
+  }
+
+  @media (hover: hover) {
+    .ficha:hover .ficha__captura {
+      translate: 0 -0.75rem;
+    }
+
+    .ficha:hover .ficha__grande {
+      translate: 0.15em 0;
+    }
+
+    .ficha:hover .ficha__ir span {
+      translate: 0.3em 0;
+    }
+  }
+
+  .ficha__texto {
+    display: grid;
+    gap: 0.9rem;
+    align-content: center;
+    padding-block: 0.5rem;
+  }
+
+  .ficha__nombre {
+    font-size: var(--t-titulo);
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  .ficha__tarjeta {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    max-width: 34rem;
+  }
+
+  .ficha__ir {
+    font-weight: 500;
+    margin-top: 0.4rem;
+  }
+
+  .ficha__ir span {
+    display: inline-block;
+    transition: translate var(--normal) var(--curva);
+  }
+</style>

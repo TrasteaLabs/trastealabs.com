@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { contacto } from '../../lib/sitio';
+---
+
+<Base titulo="Privacidad" descripcion="Esta web no pone cookies ni scripts de terceros, y no carga nada de otros dominios.">
+  <header id="primera" class="texto-cabeza envoltura">
+    <p class="etiqueta secundario">Privacidad</p>
+    <h1>Esta web no sabe quién eres</h1>
+  </header>
+
+  <div class="texto-cuerpo envoltura">
+    <div class="prosa">
+      <p>
+        No pone cookies, no lleva analíticas ni scripts de terceros y no carga nada de otros dominios. Las letras, el código
+        y las imágenes salen de la propia web.
+      </p>
+      <p>
+        La sirve Cloudflare. Como pasa con cualquier web, su servidor recibe la dirección de tu conexión para poder mandarte
+        la página, y lleva la cuenta de las visitas en total, sin identificar a nadie. Yo solo veo ese total.
+      </p>
+      <p>
+        No hay formularios. Si me escribes a <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>, uso tu correo
+        solo para contestarte.
+      </p>
+      <p>
+        Los enlaces a otras webs, como GitHub, solo se abren si los pulsas, y a partir de ahí se aplica la privacidad de esa
+        web.
+      </p>
+      <p>
+        Cada aplicación cuenta su privacidad aparte. La de Tiempo está en su{' '}
+        <a href="https://github.com/TrasteaLabs/tiempo/blob/main/PRIVACY.md">PRIVACY.md</a>.
+      </p>
+      <p class="secundario">Última actualización, 27 de noviembre de 2026.</p>
+    </div>
+  </div>
+</Base>

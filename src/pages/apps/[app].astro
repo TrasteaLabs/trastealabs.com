@@ -1,13 +1,605 @@
 ---
+// La página de cada aplicación, en dos mitades: una con su color (y sus capturas, si las tiene) y otra con el texto.
+// La misma plantilla vale para las publicadas y para las que están en camino: publicar una más adelante es
+// cambiar su estado y añadirle capturas y descarga en su fichero de src/content/apps/.
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { apps } from '../../lib/apps';
+import { apps, transicion, textoEstado } from '../../lib/apps';
+import { ultimaVersion, megas } from '../../lib/github';
 
 export async function getStaticPaths() {
-  return (await apps()).map((app) => ({ params: { app: app.id }, props: { app } }));
+  const lista = await apps();
+  return lista.map((app) => ({ params: { app: app.id }, props: { app, otras: lista.filter((o) => o.id !== app.id) } }));
 }
-const { app } = Astro.props;
+
+const { app, otras } = Astro.props;
+const d = app.data;
+const { Content } = await render(app);
+const publicada = d.estado === 'publicada';
+const version = publicada && d.repoApi ? await ultimaVersion(d.repoApi) : null;
+const fecha = (f: Date) => f.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+const estilo = `--color:${d.color};--texto:${d.colorTexto};--acento:${d.acento}`;
+const repoCorto = d.codigo?.replace('https://github.com/', '');
 ---
 
-<Base titulo={app.data.nombre} descripcion={app.data.frase}>
-  <section id="primera" class="envoltura" style="padding-top: 8rem"><h1>{app.data.nombre}</h1></section>
+<Base titulo={d.nombre} descripcion={d.frase} colorTema={d.color}>
+  <article class="app" style={estilo}>
+    <header id="primera" class="cabeza envoltura">
+      <div class="mitad-color" style={`view-transition-name:${transicion(app)}`}>
+        {
+          d.capturas.length > 0 ? (
+            <div class="mitad-color__pantalla">
+              <img
+                src={d.capturas[0].src}
+                alt={d.capturas[0].alt}
+                width={d.capturas[0].ancho}
+                height={d.capturas[0].alto}
+                fetchpriority="high"
+              />
+            </div>
+          ) : (
+            <p class="mitad-color__nombre" aria-hidden="true">
+              {d.nombre}
+            </p>
+          )
+        }
+        <p class="mitad-color__estado etiqueta">{textoEstado(app)}</p>
+      </div>
+
+      <div class="cabeza__texto">
+        <p class="etiqueta secundario">{d.plataforma}</p>
+        <h1 class="cabeza__nombre">{d.nombre}</h1>
+        <p class="cabeza__frase">{d.frase}</p>
+        {
+          publicada && d.descarga ? (
+            <div class="cabeza__acciones">
+              <a class="boton boton--app" href={d.descarga} data-descarga>
+                Descargar {version ? `la ${version.version}` : 'la última versión'}
+                <span class="flecha" aria-hidden="true">↓</span>
+              </a>
+              {version?.bytes ? <span class="secundario">{megas(version.bytes)} · .apk desde GitHub</span> : <span class="secundario">.apk desde GitHub</span>}
+            </div>
+          ) : (
+            <p class="cabeza__aviso">
+              <span class="etiqueta">En camino</span>
+              Todavía no se puede descargar. Aquí te cuento su historia y en qué punto está.
+            </p>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="cuerpo envoltura">
+      <section class="bloque" aria-labelledby="historia">
+        <h2 id="historia" class="bloque__titulo etiqueta">Su historia</h2>
+        <div class="prosa historia"><Content /></div>
+      </section>
+
+      {
+        d.capturas.length > 0 && (
+          <section class="bloque" aria-labelledby="capturas">
+            <h2 id="capturas" class="bloque__titulo etiqueta">Capturas</h2>
+            <div class="capturas">
+              <p class="secundario capturas__nota">Sacadas de su demo, con datos inventados.</p>
+              <ul>
+                {d.capturas.map((c) => (
+                  <li>
+                    <img src={c.src} alt={c.alt} width={c.ancho} height={c.alto} loading="lazy" decoding="async" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )
+      }
+
+      {
+        publicada && d.descarga && (
+          <section class="bloque" aria-labelledby="descarga">
+            <h2 id="descarga" class="bloque__titulo etiqueta">Descarga</h2>
+            <div class="descarga">
+              <a class="boton boton--app boton--grande" href={d.descarga} data-descarga>
+                Descargar {d.nombre}
+                <span class="flecha" aria-hidden="true">↓</span>
+              </a>
+              <dl class="datos">
+                {version && (
+                  <div>
+                    <dt>Versión</dt>
+                    <dd>{version.version}</dd>
+                  </div>
+                )}
+                {version?.bytes && (
+                  <div>
+                    <dt>Tamaño</dt>
+                    <dd>{megas(version.bytes)}</dd>
+                  </div>
+                )}
+                {version?.fecha && (
+                  <div>
+                    <dt>Salió el</dt>
+                    <dd>{fecha(version.fecha)}</dd>
+                  </div>
+                )}
+                {d.androidMinimo && (
+                  <div>
+                    <dt>Necesita</dt>
+                    <dd>{d.androidMinimo} o superior</dd>
+                  </div>
+                )}
+                {d.licencia && (
+                  <div>
+                    <dt>Licencia</dt>
+                    <dd>{d.licencia}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>Precio</dt>
+                  <dd>Gratis, sin anuncios</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+        )
+      }
+
+      <section class="bloque" aria-labelledby="hace">
+        <h2 id="hace" class="bloque__titulo etiqueta">{publicada ? 'Qué hace' : 'Qué hace hoy'}</h2>
+        <ul class="lista">{d.hace.map((t) => <li>{t}</li>)}</ul>
+      </section>
+
+      <section class="bloque" aria-labelledby="no-hace">
+        <h2 id="no-hace" class="bloque__titulo etiqueta">{publicada ? 'Qué no hace' : 'Qué le falta y qué no hace'}</h2>
+        <ul class="lista lista--no">{d.noHace.map((t) => <li>{t}</li>)}</ul>
+      </section>
+
+      {
+        d.instalar.length > 0 && (
+          <section class="bloque" aria-labelledby="instalar">
+            <h2 id="instalar" class="bloque__titulo etiqueta">Cómo se instala</h2>
+            <ol class="pasos">{d.instalar.map((t) => <li>{t}</li>)}</ol>
+          </section>
+        )
+      }
+
+      {
+        d.fuentes.length > 0 && (
+          <section class="bloque" aria-labelledby="fuentes">
+            <h2 id="fuentes" class="bloque__titulo etiqueta">De dónde salen sus datos</h2>
+            <dl class="fuentes">
+              {d.fuentes.map((f) => (
+                <div>
+                  <dt>{f.url ? <a href={f.url}>{f.nombre}</a> : f.nombre}</dt>
+                  <dd>{f.detalle}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )
+      }
+
+      <section class="bloque" aria-labelledby="punto">
+        <h2 id="punto" class="bloque__titulo etiqueta">En qué punto está</h2>
+        <div class="punto-texto">
+          <p>{d.punto}</p>
+          {
+            d.codigo ? (
+              <p class="codigo">
+                El código está abierto, en <a href={d.codigo}>{repoCorto}</a>.
+              </p>
+            ) : (
+              <p class="codigo secundario">El código todavía no es público. Lo abriré cuando la publique.</p>
+            )
+          }
+        </div>
+      </section>
+    </div>
+
+    <nav class="otras envoltura" aria-labelledby="otras">
+      <h2 id="otras" class="etiqueta secundario">Las otras aplicaciones</h2>
+      <ul>
+        {
+          otras.map((o) => (
+            <li>
+              <a href={`/apps/${o.id}/`} style={`--c:${o.data.color}`}>
+                <span class="otras__punto" aria-hidden="true" />
+                {o.data.nombre}
+                <span class="secundario otras__estado">{textoEstado(o)}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </article>
 </Base>
+
+<style>
+  .cabeza {
+    padding-top: calc(var(--cabecera) + 0.5rem);
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+  }
+
+  @media (min-width: 60rem) {
+    .cabeza {
+      grid-template-columns: 1fr 1fr;
+      min-height: min(calc(100svh - 1rem), 56rem);
+    }
+  }
+
+  /* La mitad con el color de la aplicación */
+  .mitad-color {
+    position: relative;
+    background: var(--color);
+    color: var(--texto);
+    border-radius: var(--r-l);
+    min-height: clamp(20rem, 62vw, 30rem);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  @media (min-width: 60rem) {
+    .mitad-color {
+      height: 100%;
+      min-height: 36rem;
+      max-height: 54rem;
+    }
+  }
+
+  .mitad-color__estado {
+    position: absolute;
+    top: clamp(1.1rem, 2vw, 1.6rem);
+    left: clamp(1.1rem, 2vw, 1.6rem);
+    margin: 0;
+    opacity: 0.9;
+  }
+
+  .mitad-color__nombre {
+    margin: 0;
+    align-self: end;
+    justify-self: start;
+    font-size: clamp(3.5rem, 1rem + 9vw, 9rem);
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    overflow-wrap: anywhere;
+  }
+
+  .mitad-color__nombre::after {
+    content: '';
+    display: block;
+    width: 0.6em;
+    height: 0.06em;
+    margin-top: 0.22em;
+    background: var(--acento);
+    border-radius: 999px;
+  }
+
+  .mitad-color__pantalla {
+    width: min(60%, 17rem);
+    border-radius: 1.6rem;
+    overflow: hidden;
+    box-shadow: 0 1.5rem 4rem -1rem rgb(0 0 0 / 0.35);
+    translate: 0 6%;
+  }
+
+  @media (min-width: 60rem) {
+    .mitad-color__pantalla {
+      width: min(52%, 19rem);
+    }
+  }
+
+  .mitad-color__pantalla img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* La mitad con el texto */
+  .cabeza__texto {
+    padding-block: 0.5rem 1rem;
+  }
+
+  .cabeza__nombre {
+    font-size: var(--t-gigante);
+    letter-spacing: -0.045em;
+    margin-top: 1rem;
+  }
+
+  .cabeza__frase {
+    font-size: var(--t-sub);
+    font-weight: 300;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    max-width: 28ch;
+    margin-top: clamp(1rem, 2vw, 1.75rem);
+  }
+
+  .cabeza__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .boton--app {
+    --fondo: var(--tinta);
+    --texto: var(--cal);
+  }
+
+  .boton--grande {
+    min-height: 3.5rem;
+    padding-inline: 1.8rem;
+    font-size: 1.125rem;
+  }
+
+  .cabeza__aviso {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--color);
+    max-width: 32rem;
+    color: var(--tinta-2);
+  }
+
+  .cabeza__aviso .etiqueta {
+    color: var(--tinta);
+  }
+
+  /* El cuerpo: etiquetas a la izquierda y texto a la derecha */
+  .cuerpo {
+    margin-top: clamp(3rem, 8vw, 7rem);
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+
+  .bloque {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 60rem) {
+    .bloque {
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: start;
+    }
+  }
+
+  .bloque__titulo {
+    color: var(--tinta-2);
+    padding-top: 0.45rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .bloque__titulo::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color);
+    flex: none;
+  }
+
+  .historia :global(p:first-child) {
+    font-size: var(--t-entrada);
+    line-height: 1.55;
+  }
+
+  .lista,
+  .pasos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: 38rem;
+    font-size: 1.0625rem;
+  }
+
+  .lista li,
+  .pasos li {
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--linea);
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 0.75rem;
+  }
+
+  .lista li:last-child,
+  .pasos li:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .lista li::before {
+    content: '';
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-top: 0.55em;
+    border-radius: 50%;
+    background: var(--color);
+  }
+
+  .lista--no li::before {
+    background: transparent;
+    border: 1.5px solid var(--tinta-2);
+    width: 0.65rem;
+    height: 0.65rem;
+  }
+
+  .pasos {
+    counter-reset: paso;
+  }
+
+  .pasos li {
+    counter-increment: paso;
+  }
+
+  .pasos li::before {
+    content: counter(paso, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--tinta-2);
+    padding-top: 0.3em;
+  }
+
+  .capturas ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1rem;
+    align-items: start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+  }
+
+  .capturas li {
+    flex: 0 0 auto;
+    width: min(62vw, 13.5rem);
+    scroll-snap-align: start;
+  }
+
+  .capturas img {
+    width: 100%;
+    height: auto;
+    border-radius: 1.1rem;
+    background: var(--cal-hondo);
+  }
+
+  .capturas__nota {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+  }
+
+  .descarga {
+    display: grid;
+    gap: 2rem;
+    justify-items: start;
+  }
+
+  .datos,
+  .fuentes {
+    margin: 0;
+    display: grid;
+    width: 100%;
+    max-width: 38rem;
+  }
+
+  .datos {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--linea);
+  }
+
+  .datos div {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .datos dt,
+  .fuentes dt {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tinta-2);
+  }
+
+  .datos dd {
+    margin: 0.2rem 0 0;
+    font-size: 1.125rem;
+  }
+
+  .fuentes div {
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--linea);
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .fuentes div:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .fuentes dt {
+    font-family: var(--letra);
+    font-size: 1.0625rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--tinta);
+    font-weight: 500;
+  }
+
+  .fuentes dd {
+    margin: 0;
+    color: var(--tinta-2);
+  }
+
+  .punto-texto {
+    max-width: 38rem;
+    font-size: var(--t-entrada);
+    line-height: 1.5;
+  }
+
+  .codigo {
+    font-size: 1.0625rem;
+  }
+
+  /* Las otras aplicaciones */
+  .otras {
+    margin-top: clamp(4rem, 8vw, 7rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--linea);
+  }
+
+  .otras h2 {
+    margin-bottom: 1rem;
+  }
+
+  .otras ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.5rem;
+  }
+
+  .otras a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: var(--t-sub);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    padding-block: 0.3rem;
+  }
+
+  @media (hover: hover) {
+    .otras a:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--c);
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .otras__punto {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--c);
+  }
+
+  .otras__estado {
+    font-size: 0.85rem;
+    letter-spacing: 0;
+  }
+</style>

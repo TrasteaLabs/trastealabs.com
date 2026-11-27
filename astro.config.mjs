@@ -11,4 +11,6 @@ export default defineConfig({
   devToolbar: { enabled: false },
   // Nada de prefetch ni otras peticiones automáticas.
   prefetch: false,
+  // three.js va en su propio trozo, que solo carga la portada y después del texto.
+  vite: { build: { chunkSizeWarningLimit: 700 } },
 });

@@ -3,13 +3,13 @@
 Actualizado: 27-11-2026
 
 ## Encargo en curso
-001-primera-version · fase: plan
+001-primera-version · fase: construcción
 
 ## Qué hay hecho
 - La carpeta está preparada para trabajar (diseño decidido en `DESIGN.md`, `check` en `tools/check.mjs`). De la web todavía no hay nada.
 
 ## Pendiente
-- Del usuario: aprobar el plan del encargo 001. Después de la entrega, conectar Cloudflare con el repo y probar el 3D en el móvil.
+- Del usuario: después de la entrega, conectar Cloudflare con el repo y probar el 3D en el móvil.
 - Para más adelante: inglés.
 
 ## Decisiones que siguen vigentes

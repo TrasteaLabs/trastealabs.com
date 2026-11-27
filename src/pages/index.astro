@@ -1,9 +1,320 @@
 ---
 import Base from '../layouts/Base.astro';
+import Giro from '../components/Giro.astro';
+import { apps, transicion, textoEstado } from '../lib/apps';
+
+const lista = await apps();
+const publicadas = lista.filter((a) => a.data.estado === 'publicada').length;
+const numeros = ['ninguna', 'una', 'dos', 'tres', 'cuatro'];
 ---
 
-<Base titulo="Trastea Labs" descripcion="Aplicaciones hechas en casa por Álvaro García, en Córdoba.">
-  <section id="primera" class="envoltura" style="padding-top: 8rem">
-    <h1 style="font-size: var(--t-gigante)">Trastea Labs</h1>
+<Base
+  titulo="Trastea Labs"
+  descripcion="Aplicaciones hechas en casa por Álvaro García, en Córdoba, para comprobar hasta dónde llega una persona que no es programadora con la inteligencia artificial."
+>
+  <section id="primera" class="portada envoltura">
+    <div class="portada__simbolo">
+      <Giro />
+    </div>
+    <div class="portada__texto">
+      <p class="etiqueta portada__lugar">Trastea Labs · Córdoba</p>
+      <h1 class="portada__titulo">Hago en casa las aplicaciones que necesito</h1>
+      <p class="portada__entrada">
+        No soy programador. Esto es mi manera de comprobar hasta dónde puede llegar una persona con la inteligencia
+        artificial, haciendo aplicaciones de verdad para su día a día.
+      </p>
+      <p class="portada__promesa">
+        <span class="punto" aria-hidden="true"></span>
+        Mis aplicaciones no recogen ningún dato tuyo y no hace falta registrarse para usarlas.
+      </p>
+      <div class="portada__acciones">
+        <a class="boton" href="/apps/">Ver las aplicaciones <span class="flecha" aria-hidden="true">→</span></a>
+        <a class="boton boton--hueco" href="/sobre-mi/">Quién hay detrás</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="inicio-apps envoltura" aria-labelledby="titulo-apps">
+    <div class="cabeza-seccion">
+      <h2 id="titulo-apps">{numeros[lista.length]} aplicaciones, {numeros[publicadas]} publicada</h2>
+      <a class="enlace-flecha" href="/apps/">Todas, con su historia <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="losetas">
+      {
+        lista.map((app) => (
+          <li>
+            <a
+              class="loseta"
+              href={`/apps/${app.id}/`}
+              style={`--color:${app.data.color};--texto:${app.data.colorTexto};--acento:${app.data.acento}`}
+            >
+              <span class="loseta__fondo" style={`view-transition-name:${transicion(app)}`} />
+              <span class="loseta__arriba">
+                <span class="etiqueta">{textoEstado(app)}</span>
+              </span>
+              <span class="loseta__nombre">{app.data.nombre}</span>
+              <span class="loseta__frase">{app.data.frase}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="inicio-yo envoltura" aria-labelledby="titulo-yo">
+    <p class="etiqueta secundario">Sobre mí</p>
+    <h2 id="titulo-yo" class="inicio-yo__titulo">
+      Llevo trasteando con aparatos desde pequeño. Ahora, con la inteligencia artificial, puedo hacer las cosas que
+      tenía en la cabeza.
+    </h2>
+    <div class="inicio-yo__abajo">
+      <p>
+        El código lo escriben modelos de inteligencia artificial, sobre todo Claude. La investigación que hay detrás de
+        cada aplicación, el diseño y el gusto son míos.
+      </p>
+      <div class="inicio-yo__enlaces">
+        <a class="boton boton--hueco" href="/sobre-mi/">Leer el sobre mí</a>
+        <a class="boton boton--hueco" href="/proyecto/">Cómo es el proyecto</a>
+      </div>
+    </div>
   </section>
 </Base>
+
+<style>
+  .portada {
+    min-height: min(100svh, 62rem);
+    padding-top: calc(var(--cabecera) + clamp(1rem, 3vw, 3rem));
+    padding-bottom: clamp(2rem, 5vw, 4rem);
+    display: grid;
+    gap: clamp(0.5rem, 2vw, 2rem);
+    align-content: center;
+  }
+
+  .portada__simbolo {
+    width: min(68vw, 22rem);
+    margin-inline: auto -0.5rem;
+    margin-block: -1rem -0.5rem;
+  }
+
+  @media (min-width: 56rem) {
+    .portada {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .portada__simbolo {
+      order: 2;
+      width: 100%;
+      max-width: 40rem;
+      margin: 0;
+    }
+  }
+
+  .portada__lugar {
+    color: var(--tinta-2);
+    margin-bottom: 1.4rem;
+  }
+
+  .portada__titulo {
+    font-size: var(--t-gigante);
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    max-width: 12ch;
+  }
+
+  .portada__entrada {
+    font-size: var(--t-entrada);
+    line-height: 1.5;
+    max-width: 34rem;
+    margin-top: clamp(1.5rem, 3vw, 2.4rem);
+  }
+
+  .portada__promesa {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    color: var(--tinta-2);
+    max-width: 34rem;
+  }
+
+  .punto {
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--olivo);
+    translate: 0 -0.1em;
+  }
+
+  .portada__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  /* Las cuatro aplicaciones */
+  .cabeza-seccion {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem 2rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .cabeza-seccion h2 {
+    font-size: var(--t-titulo);
+  }
+
+  .cabeza-seccion h2::first-letter {
+    text-transform: uppercase;
+  }
+
+  .enlace-flecha {
+    font-weight: 500;
+    text-decoration: none;
+    padding-block: 0.5rem;
+  }
+
+  .enlace-flecha span {
+    display: inline-block;
+    transition: translate var(--normal) var(--curva);
+  }
+
+  @media (hover: hover) {
+    .enlace-flecha:hover span {
+      translate: 0.25em 0;
+    }
+  }
+
+  .losetas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  }
+
+  @media (min-width: 72rem) {
+    .losetas {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .loseta {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-height: clamp(15rem, 26vw, 22rem);
+    padding: clamp(1.1rem, 2vw, 1.6rem);
+    color: var(--texto);
+    text-decoration: none;
+    border-radius: var(--r-l);
+    transition: scale var(--rapido) var(--curva);
+  }
+
+  .loseta:active {
+    scale: 0.985;
+  }
+
+  .loseta__fondo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color);
+    border-radius: inherit;
+    transition: scale var(--lento) var(--curva);
+  }
+
+  @media (hover: hover) {
+    .loseta:hover .loseta__fondo {
+      scale: 1.015;
+    }
+
+    .loseta:hover .loseta__nombre::after {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  .loseta__arriba {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    opacity: 0.88;
+  }
+
+  .loseta__nombre {
+    margin-top: auto;
+    font-size: clamp(2.2rem, 1.6rem + 1.8vw, 3.2rem);
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .loseta__nombre::after {
+    content: ' →';
+    display: inline-block;
+    color: var(--acento);
+    opacity: 0;
+    translate: -0.3em 0;
+    transition: opacity var(--normal) var(--curva), translate var(--normal) var(--curva);
+  }
+
+  .loseta__frase {
+    font-size: 0.98rem;
+    line-height: 1.45;
+    opacity: 0.92;
+  }
+
+  .loseta:focus-visible {
+    outline-offset: 3px;
+  }
+
+  /* La entrada al sobre mí */
+  .inicio-yo {
+    margin-top: clamp(4rem, 9vw, 8rem);
+  }
+
+  .inicio-yo .etiqueta {
+    margin-bottom: 1.2rem;
+  }
+
+  .inicio-yo__titulo {
+    font-size: var(--t-titulo);
+    max-width: 22ch;
+    line-height: 1.08;
+  }
+
+  .inicio-yo__abajo {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    max-width: 60rem;
+  }
+
+  @media (min-width: 56rem) {
+    .inicio-yo__abajo {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 3rem;
+    }
+  }
+
+  .inicio-yo__abajo p {
+    font-size: var(--t-entrada);
+    line-height: 1.5;
+    margin: 0;
+    max-width: 34rem;
+  }
+
+  .inicio-yo__enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { apps } from '../../lib/apps';
+
+export async function getStaticPaths() {
+  return (await apps()).map((app) => ({ params: { app: app.id }, props: { app } }));
+}
+const { app } = Astro.props;
+---
+
+<Base titulo={app.data.nombre} descripcion={app.data.frase}>
+  <section id="primera" class="envoltura" style="padding-top: 8rem"><h1>{app.data.nombre}</h1></section>
+</Base>

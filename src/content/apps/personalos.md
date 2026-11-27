@@ -2,7 +2,7 @@
 nombre: PersonalOS
 orden: 3
 estado: en camino
-frase: Un inventario de lo que tengo en casa, de los vehículos y de los papeles, para encontrarlo en segundos.
+frase: Un inventario de lo que tengo en casa, de los vehículos y de los papeles, para saber qué tengo y dónde está cada cosa.
 tarjeta: Un inventario de lo que tengo en casa, con los aparatos, los vehículos y los papeles digitalizados. Es para cuando en la calle necesito saber qué modelo es mi lavavajillas o qué me dijeron en aquella revisión del médico. Empezó como una idea mucho más grande y ahora la tengo aparcada, dándole forma.
 plataforma: Android
 color: '#7A5646'

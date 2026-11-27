@@ -28,7 +28,7 @@ licencia: GPL-3.0
 androidMinimo: Android 12
 hace:
   - La previsión de donde estás y de los sitios que quieras guardar.
-  - Dos widgets para el escritorio, de 4×1 y de 4×2. Pintan lo último que se descargó y no gastan batería descargando por su cuenta.
+  - Dos widgets para el escritorio, de 4×1 y de 4×2. Pintan lo último que se descargó y no descargan nada por su cuenta, así que no gastan batería de más.
   - Los avisos oficiales de AEMET, explicados en claro.
   - Te dice cuánto te puedes fiar de la previsión de cada día.
   - La calidad del aire y los niveles de polen.
@@ -36,7 +36,7 @@ hace:
   - Te avisa cuando hay una versión nueva y la instala cuando tú se lo pides.
 noHace:
   - No tiene cuentas, ni anuncios, ni analíticas, ni rastreo.
-  - No manda tu ubicación exacta. Solo sale hacia Open-Meteo, que da la previsión, y redondeada a dos decimales, que es más o menos un kilómetro.
+  - No manda tu ubicación exacta. Open-Meteo, que da la previsión, la recibe redondeada a dos decimales, que es más o menos un kilómetro. Ni AEMET, ni GitHub, ni el proveedor de inteligencia artificial reciben tu ubicación.
   - No está en la Play Store. Se baja desde GitHub.
   - No hay versión para iPhone.
 punto: Es la primera aplicación que he publicado. La versión 1.0.0 salió el 26 de noviembre de 2026, y los cambios nuevos salen primero como beta para quien quiera probarlos.

@@ -10,7 +10,7 @@ colorTexto: '#F4EEE2'
 acento: '#83DCC5'
 hace:
   - Un servidor pequeño en casa que sabe dónde está mi dinero, con una web para el ordenador y una aplicación para el móvil Android.
-  - Lee los movimientos de mi banco a través de Enable Banking, un servicio autorizado para eso. Esa parte está todavía en prueba.
+  - Lee los movimientos de mi banco a través de Enable Banking, un servicio de banca abierta que conecta con el banco con mi permiso. Esa parte está todavía en prueba.
   - En Android apunta los pagos en el momento, leyendo el aviso que manda el banco.
   - Clasifica cada gasto con reglas, y cuando no lo tiene claro me pregunta en vez de adivinar.
   - El gasto del mes y del año por categorías, los recibos, los préstamos y lo que tenemos en total.

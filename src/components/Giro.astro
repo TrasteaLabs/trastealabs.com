@@ -20,8 +20,12 @@
       if (!caja.classList.contains('giro--listo')) vuelve();
     }, 4000);
 
+    // Sin WebGL2 se queda el SVG y el 3D no se descarga. Los atributos son los mismos que usa giro.ts,
+    // porque el navegador devuelve después este mismo contexto.
     const carga = () =>
-      import('../scripts/giro')
+      !lienzo.getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'low-power' })
+        ? (clearTimeout(reserva), vuelve())
+        : import('../scripts/giro')
         .then(({ montar }) => {
           if (!montar(caja, lienzo, { quieto })) vuelve();
         })

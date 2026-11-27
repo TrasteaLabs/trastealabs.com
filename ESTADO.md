@@ -3,17 +3,22 @@
 Actualizado: 27-11-2026
 
 ## Encargo en curso
-001-primera-version · fase: revisión
+001-primera-version · fase: entregado
 
 ## Qué hay hecho
-- La carpeta está preparada para trabajar (diseño decidido en `DESIGN.md`, `check` en `tools/check.mjs`). De la web todavía no hay nada.
+- Primera versión de la web en `main` (entrega en `docs/encargos/001-primera-version/entrega.md`). Tiene portada con el símbolo en 3D, catálogo, una página por aplicación (Tiempo con descarga), sobre mí, el proyecto, privacidad y 404.
+- `check` en verde, con tests de la colección, sin red hacia GitHub, sin peticiones a otros dominios, voz y enlaces.
 
 ## Pendiente
-- Del usuario: después de la entrega, conectar Cloudflare con el repo y probar el 3D en el móvil.
-- Para más adelante: inglés.
+- Del usuario:
+  - Conectar Cloudflare con el repo y poner el dominio (`docs/publicar.md`).
+  - Probar el 3D en el móvil con la web publicada.
+  - Leer los textos sobre la web.
+  - Decir si Finanzas apunta los pagos leyendo el aviso del banco.
+- Al sacar una versión nueva de Tiempo: volver a compilar la web (paso en `docs/publicar.md`).
+- Para más adelante: inglés, créditos, capturas con datos de prueba de las aplicaciones no publicadas, método, casos de estudio y blog.
 
 ## Decisiones que siguen vigentes
-- Primera versión con portada, catálogo, una página con su historia por cada aplicación (Tiempo con descarga, las demás «en camino»), «Sobre mí» y «El proyecto».
-- Para el encargo siguiente: capturas con datos de prueba de las aplicaciones no publicadas, créditos, método, casos de estudio y blog.
 - Se publica directamente en trastealabs.com y el repo es público desde el primer commit.
 - No se recoge ningún dato de quien visita. De visitas, solo lo que ya cuenta Cloudflare al servir la web.
+- La versión y el tamaño de Tiempo se leen de GitHub al compilar, nunca desde el navegador.

@@ -31,10 +31,23 @@
   --letra: 'Manrope', ui-sans-serif, system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
   --mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --t-nombre: clamp(3rem, 8.5vw, 8rem); /* nombres de aplicación, en 200 */
+  /* El mismo, sin pasar nunca del ancho de su caja: el nombre más largo (PersonalOS) mide 4,8 veces su tamaño.
+     Hace falta que la caja del nombre sea contenedor (container-type: inline-size). Así un nombre no se parte. */
+  --t-nombre-cabe: min(var(--t-nombre), 18cqi);
   --t-grande: clamp(1.7rem, 4.3vw, 4rem); /* el texto grande de la portada */
   --t-titulo: clamp(2.2rem, 5.6vw, 5rem); /* titulares de las páginas interiores */
-  --t-sub: clamp(1.3rem, 1.05rem + 1vw, 1.9rem);
-  --t-entrada: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+  --t-sub: clamp(1.3rem, 1.05rem + 1vw, 1.9rem); /* subtítulos dentro de la página (h2 de la prosa, lemas del catálogo) */
+
+  /* Texto corrido: cuatro tamaños y no más (encargo 005). Se usan igual en todas las páginas.
+     - entrada: el párrafo grande de la cabecera de una página, y solo ahí.
+     - lectura: todo lo que se lee de seguido (historias, prosa, qué hace, en qué punto está). Todos los párrafos
+       de un mismo bloque, iguales: nada de primer párrafo más grande.
+     - secundario: textos cortos que acompañan (la frase de una fila, notas y avisos).
+     - etiqueta: la mono pequeña en mayúsculas. */
+  --t-entrada: clamp(1.3rem, 1.05rem + 1vw, 1.9rem);
+  --t-lectura: 1.125rem;
+  --t-secundario: 1rem;
+  --t-etiqueta: 0.6875rem;
 
   /* Forma y espacio */
   --borde: clamp(18px, 4vw, 44px);
@@ -66,7 +79,7 @@ body {
   margin: 0;
   color: var(--tinta);
   font-family: var(--letra);
-  font-size: 1.0625rem;
+  font-size: var(--t-lectura);
   font-weight: 300;
   line-height: 1.6;
   font-feature-settings: 'kern';
@@ -161,7 +174,7 @@ html.intro.con-carga {
 /* Etiqueta pequeña en mayúsculas, la de la mono */
 .etiqueta {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: var(--t-etiqueta);
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -455,7 +468,7 @@ html.intro.con-carga {
 
 /* Texto largo, para leer */
 .prosa {
-  font-size: 1.125rem;
+  font-size: var(--t-lectura);
   line-height: 1.7;
   max-width: 38rem;
 }
@@ -501,7 +514,7 @@ html.intro.con-carga {
 }
 
 .texto-cabeza .entrada {
-  font-size: var(--t-sub);
+  font-size: var(--t-entrada);
   line-height: 1.3;
   letter-spacing: -0.02em;
   max-width: 34ch;
@@ -598,7 +611,7 @@ html.intro.con-carga {
   position: relative;
   padding-top: 0.5em;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: var(--t-etiqueta);
   letter-spacing: 0.12em;
   color: var(--gris);
 }

@@ -253,6 +253,11 @@ const ambientes = d.ambientes ?? [];
     min-width: 0;
   }
 
+  /* El nombre se mide contra su columna, para que quepa entero en una línea. */
+  .cabeza__txt {
+    container-type: inline-size;
+  }
+
   .cabeza__meta {
     display: flex;
     flex-wrap: wrap;
@@ -264,16 +269,15 @@ const ambientes = d.ambientes ?? [];
   .cabeza h1 {
     margin: 14px 0 clamp(22px, 4vh, 40px);
     font-weight: 200;
-    font-size: var(--t-nombre);
+    font-size: var(--t-nombre-cabe);
     letter-spacing: -0.05em;
     line-height: 0.95;
-    overflow-wrap: anywhere;
   }
 
   .cabeza__idea {
     max-width: 30em;
     margin: 0;
-    font-size: var(--t-sub);
+    font-size: var(--t-entrada);
     line-height: 1.3;
     letter-spacing: -0.02em;
   }
@@ -292,7 +296,7 @@ const ambientes = d.ambientes ?? [];
     padding-top: 16px;
     border-top: 1px solid var(--tinta);
     color: var(--gris);
-    font-size: 0.9375rem;
+    font-size: var(--t-secundario);
     line-height: 1.45;
   }
 
@@ -332,11 +336,6 @@ const ambientes = d.ambientes ?? [];
     .bloque > :not(.rotulo) {
       grid-column: 4 / 13;
     }
-  }
-
-  .historia :global(p:first-child) {
-    font-size: var(--t-entrada);
-    line-height: 1.5;
   }
 
   .lista,
@@ -386,7 +385,7 @@ const ambientes = d.ambientes ?? [];
     content: counter(paso, decimal-leading-zero);
     padding-top: 0.5em;
     font-family: var(--mono);
-    font-size: 0.6875rem;
+    font-size: var(--t-etiqueta);
     letter-spacing: 0.12em;
     color: var(--gris);
   }
@@ -416,10 +415,8 @@ const ambientes = d.ambientes ?? [];
   }
 
   .capturas__entrada {
-    max-width: 40rem;
+    max-width: 38rem;
     margin: 0 0 1.5rem;
-    font-size: var(--t-entrada);
-    line-height: 1.5;
   }
 
   .capturas__nota {
@@ -480,7 +477,7 @@ const ambientes = d.ambientes ?? [];
 
   .datos dt {
     font-family: var(--mono);
-    font-size: 0.6875rem;
+    font-size: var(--t-etiqueta);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--gris);
@@ -513,13 +510,9 @@ const ambientes = d.ambientes ?? [];
   }
 
   .punto-texto {
-    max-width: 40rem;
-    font-size: var(--t-entrada);
-    line-height: 1.5;
-  }
-
-  .codigo {
-    font-size: 1.0625rem;
+    max-width: 38rem;
+    font-size: var(--t-lectura);
+    line-height: 1.7;
   }
 
   /* --- Las otras aplicaciones, en filas como las de la portada --- */
@@ -575,7 +568,7 @@ const ambientes = d.ambientes ?? [];
 
   .otra__lema {
     max-width: 38ch;
-    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    font-size: var(--t-secundario);
     line-height: 1.5;
   }
 
@@ -614,6 +607,11 @@ const ambientes = d.ambientes ?? [];
     .cabeza .marco {
       height: 64vh;
       border-radius: 26px;
+    }
+
+    /* Sin capturas, la tarjeta no ocupa media pantalla para repetir el nombre: se queda en su forma apaisada. */
+    .cabeza .marco--hueco {
+      height: auto;
     }
 
     .otra {

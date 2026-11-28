@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { contacto } from '../../lib/sitio';
+import { contacto, nombreDetras } from '../../lib/sitio';
 import { piezas, enlace } from '../../lib/detras';
 
 const detras = await piezas();
@@ -15,7 +15,7 @@ const detras = await piezas();
     <h1>Lo que me he propuesto con todo esto</h1>
     <p class="entrada">
       Trastea Labs es un experimento. Quiero ver hasta dónde me puede acompañar la inteligencia artificial y cuánto es
-      capaz hoy de convertir la idea que tiene una persona en una aplicación terminada. Esto es lo que tengo claro.
+      capaz hoy de convertir la idea que tiene una persona en un producto final. Esto es lo que tengo claro.
     </p>
   </header>
 
@@ -76,7 +76,7 @@ const detras = await piezas();
   </div>
 
   <section class="detras envoltura" aria-labelledby="t-detras">
-    <h2 class="rotulo etiqueta" id="t-detras">Lo que hay detrás</h2>
+    <h2 class="rotulo etiqueta" id="t-detras">{nombreDetras}</h2>
     <p class="detras__entrada">
       Las aplicaciones son el resultado. Antes de cada una hay una investigación, un plan y una metodología de trabajo que
       se va puliendo.
@@ -102,11 +102,9 @@ const detras = await piezas();
     margin-top: clamp(4rem, 14vh, 8rem);
   }
 
+  /* La frase de la sección va como texto de lectura: la entrada grande es solo la de la cabecera. */
   .detras__entrada {
-    font-size: var(--t-sub);
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-    max-width: 34ch;
+    max-width: 38rem;
     margin: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(2.5rem, 7vh, 4rem);
   }
 
@@ -143,7 +141,7 @@ const detras = await piezas();
 
   .apartado__texto {
     max-width: 38ch;
-    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    font-size: var(--t-secundario);
     line-height: 1.5;
   }
 

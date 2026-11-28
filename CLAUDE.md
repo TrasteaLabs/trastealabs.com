@@ -17,7 +17,7 @@ Se lleva con **Becario** (plugin `becario@alvaro`): lo nuevo o grande empieza co
 ## Cómo está organizado
 - `DESIGN.md` → el diseño de la web, decidido por Álvaro. Es lo que leen la construcción e Impeccable.
 - `src/content/` → las colecciones: `apps/`, `detras/` («Lo que hay detrás») y `blog/`. Sus campos están en `src/content/esquema.mjs` y se registran en `src/content.config.ts`.
-- Páginas de contenido: `/detras/<pieza>/` (sin índice: el índice es la sección de la portada), `/blog/`, `/blog/<entrada>/` y `/rss.xml`. Las imágenes de una entrada van en `public/blog/<entrada>/`.
+- Páginas de contenido: `/detras/` (índice, con entrada en el menú) y `/detras/<pieza>/`, `/blog/`, `/blog/<entrada>/` y `/rss.xml`. El nombre de la sección en el menú está solo en `src/lib/sitio.ts` (`nombreDetras`). Las imágenes de una entrada van en `public/blog/<entrada>/`.
 - `docs/encargos/` → planes y entregas de Becario.
 - `tools/` → el `check` y lo que haga falta para medir.
 
@@ -30,6 +30,7 @@ Se lleva con **Becario** (plugin `becario@alvaro`): lo nuevo o grande empieza co
 - Las claves de firma de las aplicaciones (`~/.weatherapp`, `~/.cuaderno`, `~/.personalos`, `~/.balootv`) no se leen.
 
 ## Trampas
+- El tamaño del texto corrido sale de la escala de `src/styles/global.css` (`--t-entrada`, `--t-lectura`, `--t-secundario`, `--t-etiqueta`). Nada de tamaños sueltos ni de primer párrafo más grande. Los nombres grandes usan `--t-nombre-cabe` dentro de una caja con `container-type: inline-size`, para que no se partan.
 - Todo texto visible sigue la voz de `DESIGN.md`. Se escribe «inteligencia artificial», no las siglas, y no se usan dos puntos en mitad de frase para anunciar lo que viene.
 - Los commits van firmados como `Trastea Labs <hola@trastealabs.com>` (ya está en la configuración local del repo).
 - En Windows, las barras invertidas de un script escrito desde la terminal pueden perderse por el camino. Los scripts se escriben con la herramienta de ficheros y se prueban.

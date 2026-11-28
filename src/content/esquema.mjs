@@ -1,4 +1,5 @@
-// Los campos fijos de cada aplicación. Lo usa la colección de Astro y también los tests.
+// Los campos fijos de cada colección (aplicaciones, «Lo que hay detrás» y el blog).
+// Lo usa la colección de Astro (src/content.config.ts) y también los tests.
 // Publicar una aplicación más adelante es pasar su estado a «publicada» y añadirle capturas y descarga.
 import { z } from 'astro/zod';
 
@@ -48,3 +49,34 @@ export const esquemaApp = z
     if (app.estado === 'en camino' && app.descarga)
       ctx.addIssue({ code: 'custom', path: ['descarga'], message: 'una aplicación en camino no enseña descarga' });
   });
+
+// «Lo que hay detrás»: Becario, Cristal, Consumo e Investigación. Un fichero por pieza en src/content/detras/,
+// con su historia como cuerpo. Las filas de la portada salen de aquí (`nombre`, `tipo` y `texto`).
+export const esquemaDetras = z.object({
+  nombre: z.string().min(1),
+  orden: z.number().int(),
+  /** Qué es: «Plugin», «Lenguaje de diseño», «Método». */
+  tipo: z.string().min(1),
+  /** La frase de su fila en la portada. Aprobada por Álvaro: no se reescribe. */
+  texto: z.string().min(1),
+  /** El arranque de su página. Como en las aplicaciones, empieza siempre por «La idea es». */
+  idea: z.string().startsWith('La idea es '),
+  /** Cómo funciona, en pasos numerados. */
+  pasos: z.array(z.string().min(1)).default([]),
+  /** Qué hace y qué no hace. */
+  hace: z.array(z.string().min(1)).min(1),
+  noHace: z.array(z.string().min(1)).min(1),
+  /** En qué punto está, en una o dos frases. */
+  punto: z.string().min(1),
+  /** Dónde está el código, si es público. */
+  codigo: z.string().url().optional(),
+});
+
+// El blog: una entrada por fichero en src/content/blog/. Las que llevan `borrador: true` no se publican.
+export const esquemaBlog = z.object({
+  titulo: z.string().min(1),
+  fecha: z.coerce.date(),
+  /** Una o dos frases para la lista del blog, los buscadores y el RSS. */
+  resumen: z.string().min(1),
+  borrador: z.boolean().default(false),
+});

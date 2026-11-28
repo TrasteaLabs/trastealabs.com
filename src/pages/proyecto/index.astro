@@ -1,6 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { contacto, detras } from '../../lib/sitio';
+import { contacto } from '../../lib/sitio';
+import { piezas, enlace } from '../../lib/detras';
+
+const detras = await piezas();
 ---
 
 <Base
@@ -81,9 +84,15 @@ import { contacto, detras } from '../../lib/sitio';
     </p>
     {detras.map((f, i) => (
       <article class="apartado" id={f.id} data-entra>
-        <p class="etiqueta secundario">{String(i + 1).padStart(2, '0')} · {f.tipo}</p>
-        <h3>{f.nombre}</h3>
-        <p class="apartado__texto">{f.texto}</p>
+        <p class="etiqueta secundario">{String(i + 1).padStart(2, '0')} · {f.data.tipo}</p>
+        <h3><a href={enlace(f)}>{f.data.nombre}</a></h3>
+        <div class="apartado__texto">
+          <p>{f.data.texto}</p>
+          <a class="ir etiqueta" href={enlace(f)}>
+            Cómo funciona<span class="solo-lector"> {f.data.nombre}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </article>
     ))}
   </section>
@@ -122,11 +131,25 @@ import { contacto, detras } from '../../lib/sitio';
     line-height: 1.1;
   }
 
+  .apartado h3 a {
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .apartado h3 a:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--olivo);
+    }
+  }
+
   .apartado__texto {
-    margin: 0;
     max-width: 38ch;
     font-size: clamp(0.95rem, 1.2vw, 1.1rem);
     line-height: 1.5;
+  }
+
+  .apartado__texto p {
+    margin: 0 0 1.1rem;
   }
 
   @media (min-width: 60rem) {

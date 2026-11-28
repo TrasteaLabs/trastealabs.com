@@ -4,8 +4,10 @@
 // Los textos los eligió Álvaro uno a uno sobre la prueba aprobada y no se reescriben.
 import Base from '../layouts/Base.astro';
 import Tarjeta from '../components/Tarjeta.astro';
+import FilasDetras from '../components/FilasDetras.astro';
 import { apps, transicion, textoEstadoLargo, capturasCabecera } from '../lib/apps';
-import { piezas, enlace } from '../lib/detras';
+import { piezas, frase } from '../lib/detras';
+import { nombreDetras } from '../lib/sitio';
 
 const lista = await apps();
 const detras = await piezas();
@@ -79,26 +81,11 @@ const dos = (n: number) => String(n).padStart(2, '0');
   </section>
 
   <section class="detras" aria-labelledby="t-detras">
-    <h2 class="rotulo etiqueta" id="t-detras">Lo que hay detrás</h2>
+    <h2 class="rotulo etiqueta" id="t-detras">{nombreDetras}</h2>
     <p class="detras__frase grande">
-      Las aplicaciones son el resultado.{' '}
-      <em>Antes de cada una hay una investigación, un plan y una metodología de trabajo que se va puliendo.</em>
+      {frase[0]} <em>{frase[1]}</em>
     </p>
-    <ul class="filas">
-      {
-        detras.map((f, i) => (
-          <li>
-            <a class="fila" href={enlace(f)} data-entra>
-              <span class="etiqueta fila__n">{dos(i + 1)}</span>
-              <b>{f.data.nombre}</b>
-              <span class="etiqueta fila__tipo">{f.data.tipo}</span>
-              <span class="fila__texto">{f.data.texto}</span>
-              <i aria-hidden="true">→</i>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <FilasDetras piezas={detras} />
   </section>
 </Base>
 
@@ -146,7 +133,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
   .portada__pie p {
     max-width: 30ch;
     margin: 0;
-    font-size: 0.9375rem;
+    font-size: var(--t-secundario);
     line-height: 1.45;
   }
 
@@ -337,6 +324,11 @@ const dos = (n: number) => String(n).padStart(2, '0');
     min-width: 0;
   }
 
+  /* El nombre se mide contra su columna, para que quepa entero en una línea. */
+  .app__txt {
+    container-type: inline-size;
+  }
+
   .app:nth-of-type(even) .app__txt {
     order: 2;
   }
@@ -352,16 +344,15 @@ const dos = (n: number) => String(n).padStart(2, '0');
   .app h3 {
     margin: 14px 0 22px;
     font-weight: 200;
-    font-size: var(--t-nombre);
+    font-size: var(--t-nombre-cabe);
     letter-spacing: -0.05em;
     line-height: 0.95;
-    overflow-wrap: anywhere;
   }
 
   .app__lema {
     max-width: 30ch;
     margin: 0;
-    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    font-size: var(--t-lectura);
     line-height: 1.5;
   }
 
@@ -414,78 +405,6 @@ const dos = (n: number) => String(n).padStart(2, '0');
     margin-bottom: 9vh;
   }
 
-  .filas {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .fila {
-    position: relative;
-    display: grid;
-    grid-template-columns: 5ch 1.1fr 0.7fr 1.6fr auto;
-    gap: 20px;
-    align-items: baseline;
-    padding: 30px 0;
-    border-top: 1px solid var(--linea);
-    color: var(--tinta);
-    text-decoration: none;
-  }
-
-  .fila::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: -1px;
-    width: 100%;
-    height: 1px;
-    background: var(--tinta);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.9s var(--curva-linea);
-  }
-
-  .fila b {
-    font-weight: 300;
-    font-size: clamp(1.6rem, 3.4vw, 3rem);
-    letter-spacing: -0.04em;
-    line-height: 1.1;
-    transition: transform 0.7s var(--curva);
-  }
-
-  .fila .etiqueta {
-    color: var(--gris);
-  }
-
-  .fila__texto {
-    max-width: 38ch;
-    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
-    line-height: 1.5;
-  }
-
-  .fila i {
-    font-style: normal;
-    transition: transform 0.7s var(--curva);
-  }
-
-  @media (hover: hover) {
-    .fila:hover::before {
-      transform: scaleX(1);
-    }
-
-    .fila:hover b {
-      transform: translateX(14px);
-    }
-
-    .fila:hover i {
-      transform: translateX(8px);
-    }
-  }
-
-  .fila:focus-visible::before {
-    transform: scaleX(1);
-  }
-
   @media (max-width: 760px) {
     .portada__pie {
       flex-direction: column;
@@ -515,22 +434,6 @@ const dos = (n: number) => String(n).padStart(2, '0');
 
     .app:nth-of-type(even) .app__txt {
       order: 0;
-    }
-
-    .fila {
-      grid-template-columns: 4ch 1fr auto;
-      row-gap: 8px;
-      padding: 24px 0;
-    }
-
-    .fila__tipo {
-      grid-column: 2 / 3;
-      grid-row: 2;
-    }
-
-    .fila__texto {
-      grid-column: 2 / 4;
-      grid-row: 3;
     }
   }
 </style>

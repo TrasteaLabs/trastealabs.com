@@ -1,7 +1,8 @@
-// «Lo que hay detrás» (encargo 003): cuatro piezas con su página, sin índice, y la portada enlazando a ellas.
+// «Lo que hay detrás» (encargo 003): cuatro piezas con su página y la portada enlazando a ellas.
+// Desde el encargo 005 tiene índice en /detras/, entrada en el menú y «qué hace y qué no» en prosa.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { esquemaDetras } from '../src/content/esquema.mjs';
@@ -52,7 +53,6 @@ test('el esquema rechaza un fichero mal hecho', () => {
   assert.equal(esquemaDetras.safeParse({ ...bueno, texto: undefined }).success, false, 'sin texto');
   assert.equal(esquemaDetras.safeParse({ ...bueno, idea: 'Simplificar el trabajo.' }).success, false, 'idea sin «La idea es»');
   assert.equal(esquemaDetras.safeParse({ ...bueno, idea: 'La idea es' }).success, false, 'idea sin el espacio de después');
-  assert.equal(esquemaDetras.safeParse({ ...bueno, hace: [] }).success, false, 'hace vacío');
   assert.equal(esquemaDetras.safeParse({ ...bueno, codigo: 'no es una url' }).success, false, 'codigo que no es una URL');
 });
 
@@ -90,12 +90,46 @@ test('la portada enlaza una vez a cada pieza y ya no a /proyecto/#…; /proyecto
   for (const id of IDS) assert.ok(proyecto.includes(`href="/detras/${id}/"`), `/proyecto/ no enlaza a /detras/${id}/`);
 });
 
-test('no existe página índice /detras/', () => {
+test('«qué hace» y «qué no hace» van en prosa, un párrafo cada uno, sin listas', () => {
   assert.ok(hayDist(), SIN_DIST);
-  assert.equal(
-    paginas().some((p) => p.ruta === '/detras/'),
-    false,
-    'hay una página /detras/',
+  for (const p of todas) {
+    for (const campo of ['queHace', 'queNoHace']) {
+      assert.equal(typeof p.datos[campo], 'string', `${p.id}: falta ${campo}`);
+      assert.ok(p.datos[campo].length > 80, `${p.id}: ${campo} se ha quedado corto`);
+    }
+    assert.equal(p.datos.hace, undefined, `${p.id}: sigue la lista «hace»`);
+    assert.equal(p.datos.noHace, undefined, `${p.id}: sigue la lista «noHace»`);
+    const html = pagina(`/detras/${p.id}/`);
+    const bloques = textosVisibles(html);
+    assert.ok(bloques.includes('Qué hace y qué no'), `/detras/${p.id}/: falta el rótulo «Qué hace y qué no»`);
+    assert.ok(bloques.includes(p.datos.queHace), `/detras/${p.id}/: falta el párrafo de lo que hace`);
+    assert.ok(bloques.includes(p.datos.queNoHace), `/detras/${p.id}/: falta el párrafo de lo que no hace`);
+    assert.doesNotMatch(html, /class="lista/, `/detras/${p.id}/ sigue teniendo listas de viñetas`);
+  }
+});
+
+test('existe el índice /detras/, con la frase de la portada y un enlace a cada pieza', () => {
+  assert.ok(hayDist(), SIN_DIST);
+  const html = pagina('/detras/');
+  const bloques = textosVisibles(html);
+  assert.ok(bloques.includes('Las aplicaciones son el resultado.'), '/detras/: falta el titular');
+  assert.ok(
+    bloques.includes('Antes de cada una hay una investigación, un plan y una metodología de trabajo que se va puliendo.'),
+    '/detras/: falta la entrada',
   );
-  assert.equal(existsSync('dist/detras/index.html'), false);
+  for (const id of IDS) assert.equal(cuenta(html, `href="/detras/${id}/"`), 1, `/detras/ tiene que enlazar una vez a /detras/${id}/`);
+});
+
+test('«Lo que hay detrás» está en el menú y en el pie, entre «Aplicaciones» y «Blog»', () => {
+  assert.ok(hayDist(), SIN_DIST);
+  const html = pagina('/');
+  const menu = html.slice(html.indexOf('<dialog'), html.indexOf('</dialog>'));
+  const pie = html.slice(html.lastIndexOf('<footer'));
+  for (const [donde, trozo] of [['menú', menu], ['pie', pie]]) {
+    const a = trozo.indexOf('href="/apps/"');
+    const d = trozo.indexOf('href="/detras/"');
+    const b = trozo.indexOf('href="/blog/"');
+    assert.ok(a >= 0 && d > a && b > d, `en el ${donde}, /detras/ no va entre /apps/ y /blog/`);
+    assert.ok(trozo.includes('Lo que hay detrás'), `en el ${donde} falta «Lo que hay detrás»`);
+  }
 });

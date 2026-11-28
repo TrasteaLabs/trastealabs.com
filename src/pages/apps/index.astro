@@ -109,6 +109,12 @@ const dos = (n: number) => String(n).padStart(2, '0');
     justify-items: start;
   }
 
+  /* El nombre se mide contra su columna, para que quepa entero en una línea. */
+  .fila__cabeza {
+    container-type: inline-size;
+    width: 100%;
+  }
+
   .fila__meta {
     display: flex;
     flex-wrap: wrap;
@@ -119,10 +125,9 @@ const dos = (n: number) => String(n).padStart(2, '0');
   .fila__nombre {
     margin: 12px 0 14px;
     font-weight: 200;
-    font-size: clamp(2.6rem, 6.2vw, 6rem);
+    font-size: min(clamp(2.6rem, 6.2vw, 6rem), 18cqi);
     letter-spacing: -0.05em;
     line-height: 0.95;
-    overflow-wrap: anywhere;
     transition: transform 0.7s var(--curva);
   }
 
@@ -141,7 +146,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
     max-width: 34rem;
     margin-top: 1rem;
     color: var(--gris);
-    font-size: 1rem;
+    font-size: var(--t-secundario);
     line-height: 1.6;
   }
 
@@ -187,6 +192,16 @@ const dos = (n: number) => String(n).padStart(2, '0');
     }
 
     .fila__texto {
+      grid-column: 1 / 3;
+    }
+
+    /* Sin capturas, en el móvil no se pinta la tarjeta: solo repetiría el nombre al lado del nombre.
+       El nombre se queda con todo el ancho. */
+    .fila :global(.marco--hueco) {
+      display: none;
+    }
+
+    .fila:has(:global(.marco--hueco)) .fila__cabeza {
       grid-column: 1 / 3;
     }
   }

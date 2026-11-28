@@ -11,16 +11,8 @@ pasos:
   - Digo «adelante». Es la única aprobación que doy.
   - Se lanza sola otra sesión que construye el plan por partes, prueba la aplicación en un emulador o en el navegador y pasa una revisión de alguien que no ha escrito el código.
   - Lo deja en la versión principal, escribe una entrega de una página y me avisa con cinco líneas. Lo pruebo y pido retoques hablando normal.
-hace:
-  - Convierte una conversación en un plan corto que otra sesión puede construir sin tenerme delante.
-  - Reparte el trabajo por tareas, cada una con el modelo que Anthropic recomienda para ella.
-  - Prueba lo que construye en un emulador de Android o en el navegador antes de darlo por hecho.
-  - Deja un punto de vuelta atrás antes de cada encargo, para poder deshacerlo entero.
-  - Apunta lo que sale mal en un proyecto para que el siguiente no tropiece en lo mismo.
-noHace:
-  - No decide por mí qué tiene que hacer una aplicación ni cómo tiene que verse.
-  - No toca las claves con las que firmo las aplicaciones ni los datos de casa.
-  - No sirve tal cual para cualquiera. Está hecho a mi manera, para una sola persona y para mi ordenador.
+queHace: Becario convierte una conversación en un plan corto que otra sesión puede construir sin tenerme delante, y reparte el trabajo por tareas, cada una con el modelo que Anthropic recomienda para ella. Prueba lo que construye en un emulador de Android o en el navegador antes de darlo por hecho y deja un punto de vuelta atrás antes de cada encargo, para poder deshacerlo entero. También apunta lo que sale mal en un proyecto para que el siguiente no tropiece en lo mismo.
+queNoHace: No decide por mí qué tiene que hacer una aplicación ni cómo tiene que verse, y no toca las claves con las que firmo las aplicaciones ni los datos de casa. Tampoco sirve tal cual para cualquiera, porque está hecho a mi manera, para una sola persona y para mi ordenador.
 punto: Lo uso en todos mis proyectos, también en esta web, y va por la versión 1.6. De momento el código no es público.
 ---
 

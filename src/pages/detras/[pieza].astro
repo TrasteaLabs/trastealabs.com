@@ -2,10 +2,12 @@
 // La página de cada pieza de «Lo que hay detrás» (Becario, Cristal, Consumo e Investigación).
 // Sigue a la de aplicación a propósito: arriba el número, el tipo, el nombre grande y fino y la idea;
 // debajo, bloques con el rótulo a la izquierda (su historia, cómo funciona, qué hace y qué no, en qué punto está)
-// y al pie las otras tres. No hay página índice /detras/: el índice es la sección de la portada.
+// y al pie las otras tres. El índice está en /detras/ (detras/index.astro).
+// «Qué hace y qué no» va en prosa (encargo 005): un párrafo de lo que hace y otro de lo que no.
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { piezas, enlace } from '../../lib/detras';
+import { nombreDetras } from '../../lib/sitio';
 import EsquemaBecario from '../../components/esquemas/Becario.astro';
 import EsquemaCristal from '../../components/esquemas/Cristal.astro';
 import EsquemaConsumo from '../../components/esquemas/Consumo.astro';
@@ -25,6 +27,8 @@ const { Content } = await render(pieza);
 const dos = (n: number) => String(n).padStart(2, '0');
 // Con «?? []» porque una caché de contenido antigua puede traer piezas sin este campo.
 const pasos = d.pasos ?? [];
+const queHace = d.queHace ?? '';
+const queNoHace = d.queNoHace ?? '';
 const repoCorto = d.codigo?.replace('https://github.com/', '');
 // El esquema animado de «Cómo funciona» de cada pieza (components/esquemas/). Lleva los pasos como pies.
 const esquemas: Record<string, any> = {
@@ -42,7 +46,7 @@ const Esquema = esquemas[pieza.id];
       <p class="cabeza__meta etiqueta">
         <span>{dos(numero)} / {dos(total)}</span>
         <span>{d.tipo}</span>
-        <span>Lo que hay detrás</span>
+        <a href="/detras/">{nombreDetras}</a>
       </p>
       <h1>{d.nombre}</h1>
       <p class="cabeza__idea">{d.idea}</p>
@@ -73,15 +77,17 @@ const Esquema = esquemas[pieza.id];
         )
       }
 
-      <section class="bloque" aria-labelledby="hace" data-entra>
-        <h2 id="hace" class="rotulo etiqueta">Qué hace</h2>
-        <ul class="lista">{d.hace.map((t) => <li>{t}</li>)}</ul>
-      </section>
-
-      <section class="bloque" aria-labelledby="no-hace" data-entra>
-        <h2 id="no-hace" class="rotulo etiqueta">Qué no hace</h2>
-        <ul class="lista lista--no">{d.noHace.map((t) => <li>{t}</li>)}</ul>
-      </section>
+      {
+        (queHace || queNoHace) && (
+          <section class="bloque" aria-labelledby="hace" data-entra>
+            <h2 id="hace" class="rotulo etiqueta">Qué hace y qué no</h2>
+            <div class="prosa hace">
+              {queHace && <p>{queHace}</p>}
+              {queNoHace && <p>{queNoHace}</p>}
+            </div>
+          </section>
+        )
+      }
 
       <section class="bloque" aria-labelledby="punto" data-entra>
         <h2 id="punto" class="rotulo etiqueta">En qué punto está</h2>
@@ -121,6 +127,7 @@ const Esquema = esquemas[pieza.id];
 <style>
   /* --- Arriba: el número, el tipo, el nombre grande y la idea. Sin captura: aquí manda el texto. --- */
   .cabeza {
+    container-type: inline-size;
     padding: calc(var(--cabecera) + clamp(3rem, 12vh, 8rem)) var(--borde) clamp(3.5rem, 10vh, 6.5rem);
   }
 
@@ -135,16 +142,15 @@ const Esquema = esquemas[pieza.id];
   .cabeza h1 {
     margin: 14px 0 clamp(22px, 4vh, 40px);
     font-weight: 200;
-    font-size: var(--t-nombre);
+    font-size: var(--t-nombre-cabe);
     letter-spacing: -0.05em;
     line-height: 0.95;
-    overflow-wrap: anywhere;
   }
 
   .cabeza__idea {
     max-width: 30em;
     margin: 0;
-    font-size: var(--t-sub);
+    font-size: var(--t-entrada);
     line-height: 1.3;
     letter-spacing: -0.02em;
   }
@@ -185,12 +191,10 @@ const Esquema = esquemas[pieza.id];
     }
   }
 
-  .historia :global(p:first-child) {
-    font-size: var(--t-entrada);
-    line-height: 1.5;
+  .hace p:last-child {
+    margin-bottom: 0;
   }
 
-  .lista,
   .pasos {
     max-width: 40rem;
     margin: 0;
@@ -198,7 +202,6 @@ const Esquema = esquemas[pieza.id];
     list-style: none;
   }
 
-  .lista li,
   .pasos li {
     display: grid;
     grid-template-columns: 2.25rem 1fr;
@@ -206,23 +209,8 @@ const Esquema = esquemas[pieza.id];
     border-top: 1px solid var(--linea);
   }
 
-  .lista li:first-child,
   .pasos li:first-child {
     border-top-color: var(--tinta);
-  }
-
-  .lista li::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    margin-top: 0.68em;
-    border-radius: 50%;
-    background: var(--tinta);
-  }
-
-  .lista--no li::before {
-    background: transparent;
-    border: 1px solid var(--gris);
   }
 
   .pasos {
@@ -237,19 +225,15 @@ const Esquema = esquemas[pieza.id];
     content: counter(paso, decimal-leading-zero);
     padding-top: 0.5em;
     font-family: var(--mono);
-    font-size: 0.6875rem;
+    font-size: var(--t-etiqueta);
     letter-spacing: 0.12em;
     color: var(--gris);
   }
 
   .punto-texto {
-    max-width: 40rem;
-    font-size: var(--t-entrada);
-    line-height: 1.5;
-  }
-
-  .codigo {
-    font-size: 1.0625rem;
+    max-width: 38rem;
+    font-size: var(--t-lectura);
+    line-height: 1.7;
   }
 
   /* --- Las otras tres, en filas como las de la portada --- */
@@ -305,7 +289,7 @@ const Esquema = esquemas[pieza.id];
 
   .otra__texto {
     max-width: 38ch;
-    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    font-size: var(--t-secundario);
     line-height: 1.5;
   }
 

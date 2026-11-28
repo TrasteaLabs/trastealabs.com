@@ -30,6 +30,8 @@ No hay fondo «Cal» ni fichas de color. El color propio de cada aplicación ya 
 
 **Geist Mono** (OFL) para las etiquetas pequeñas, en mayúsculas y con aire entre letras.
 
+El texto corrido tiene cuatro tamaños y no más (encargo 005): la entrada de la cabecera de cada página, el texto de lectura, el secundario de las filas y las notas, y la etiqueta. Todos los párrafos de un mismo bloque van iguales. Un nombre nunca se parte por dentro de la palabra: si no cabe, se hace más pequeño.
+
 ## Los puntos
 
 Son el motivo de la web. Un lienzo fijo detrás de todo, con miles de puntos de tinta.

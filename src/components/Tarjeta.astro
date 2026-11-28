@@ -51,7 +51,7 @@ const estilo = [color && `--tinte:${color}`, transicion && `view-transition-name
 ---
 
 <span
-  class:list={['marco', { 'marco--mini': mini, 'marco--dos': capturas.length > 1 }]}
+  class:list={['marco', { 'marco--mini': mini, 'marco--dos': capturas.length > 1, 'marco--hueco': capturas.length === 0 }]}
   style={estilo || undefined}
   data-paralaje={paralaje ? '' : undefined}
 >

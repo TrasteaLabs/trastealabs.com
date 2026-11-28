@@ -1,0 +1,22 @@
+---
+// El índice de «Lo que hay detrás» (encargo 005). Arriba la frase aprobada de la portada, partida en titular y
+// entrada, y debajo las mismas filas que en la portada, cada una a su página. Aquí irán entrando más cosas.
+import Base from '../../layouts/Base.astro';
+import FilasDetras from '../../components/FilasDetras.astro';
+import { piezas, frase } from '../../lib/detras';
+import { nombreDetras } from '../../lib/sitio';
+
+const lista = await piezas();
+---
+
+<Base titulo={nombreDetras} descripcion={`${frase[0]} ${frase[1]}`}>
+  <header id="primera" class="texto-cabeza envoltura">
+    <p class="rotulo etiqueta">{nombreDetras}</p>
+    <h1>{frase[0]}</h1>
+    <p class="entrada">{frase[1]}</p>
+  </header>
+
+  <section class="envoltura" aria-label={nombreDetras}>
+    <FilasDetras piezas={lista} />
+  </section>
+</Base>

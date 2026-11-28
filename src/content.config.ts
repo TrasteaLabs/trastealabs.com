@@ -3,6 +3,7 @@
 // - detras: Becario, Cristal, Consumo e Investigación, en src/content/detras/, con su historia como cuerpo.
 // - blog: una entrada por fichero en src/content/blog/; el nombre del fichero es su dirección.
 // Al cambiar un esquema, cambia también este fichero: así Astro rehace su caché de contenido.
+// Último cambio: encargo 005, «qué hace» y «qué no hace» de `detras` pasan de listas a prosa (queHace, queNoHace).
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { esquemaApp, esquemaDetras, esquemaBlog } from './content/esquema.mjs';

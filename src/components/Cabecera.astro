@@ -438,4 +438,26 @@ const actual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(
       opacity: 0;
     }
   }
+
+  /* En el móvil el número ocupa menos y la flecha (que solo sale al pasar el ratón) no guarda sitio, para que cada
+     sección quepa en una línea, también «Lo que hay detrás». */
+  @media (max-width: 760px) {
+    .menu__lista a {
+      grid-template-columns: 3.5ch 1fr;
+      gap: 12px;
+    }
+
+    .menu__lista i {
+      display: none;
+    }
+
+    /* La sección más larga («Lo que hay detrás», unas 7,2 veces el tamaño de la letra) marca el tope. */
+    .menu__lista {
+      container-type: inline-size;
+    }
+
+    .menu__nombre {
+      font-size: min(clamp(2.4rem, 4vw + 4vh, 6rem), calc(13.5cqi - 7px));
+    }
+  }
 </style>

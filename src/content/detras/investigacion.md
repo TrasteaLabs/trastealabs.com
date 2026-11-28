@@ -10,14 +10,8 @@ pasos:
   - Escribo qué me llevo, qué no y qué costaría, con franqueza.
   - Antes de construir, pruebo la idea en un fichero suelto que se puede tirar.
   - Con eso hago el plan, y la investigación se queda guardada para la siguiente vez.
-hace:
-  - Deja cada dato con su origen, para poder comprobarlo.
-  - Aprende la técnica de las webs y aplicaciones de otros.
-  - Mide en vez de suponer, con el peso, los tiempos y cómo va con el procesador frenado como el de un móvil lento.
-noHace:
-  - No copia el código, las imágenes, los modelos 3D ni las fuentes de pago de nadie.
-  - No sustituye a probar en un móvil de verdad. Frenar el procesador del ordenador no frena la gráfica.
-  - No está todo a la vista. Las notas de cada investigación viven en una carpeta privada y las voy contando aquí poco a poco.
+queHace: La investigación deja cada dato con su origen, para poder comprobarlo, y aprende la técnica de las webs y aplicaciones de otros. Mide en vez de suponer, con el peso, los tiempos y cómo va con el procesador frenado como el de un móvil lento.
+queNoHace: No copia el código, las imágenes, los modelos 3D ni las fuentes de pago de nadie. Tampoco sustituye a probar en un móvil de verdad, porque frenar el procesador del ordenador no frena la gráfica. Y no está todo a la vista. Las notas de cada investigación viven en una carpeta privada y las voy contando aquí poco a poco.
 punto: Es la forma de empezar cada encargo. La página de créditos, con quién ha hecho cada cosa que uso y con qué licencia, está a medio escribir.
 ---
 

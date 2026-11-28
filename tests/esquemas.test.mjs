@@ -69,14 +69,19 @@ test('el panel de Consumo dibujado dice que lleva datos de ejemplo', () => {
   assert.doesNotMatch(fig, /<img\b/, 'el panel se dibuja, no es una captura');
 });
 
-test('Cristal enseña solo las aplicaciones que lo siguen, con su color de la colección', () => {
+test('Cristal se cuenta en láminas numeradas, sin selector de aplicaciones ni desenfoques apilados', () => {
   assert.ok(hayDist(), SIN_DIST);
   const fig = esquemas(pagina('/detras/cristal/'))[0];
-  const elegibles = atributo(fig, 'data-elige');
-  assert.deepEqual(elegibles, ['tiempo', 'cuaderno', 'finanzas']);
-  for (const id of elegibles) {
-    const color = readFileSync(join('src/content/apps', `${id}.md`), 'utf8').match(/^color:\s*'?(#[0-9A-Fa-f]{6})/m)[1];
-    assert.ok(fig.includes(color), `falta el color de ${id} (${color})`);
+  const rotulos = textosVisibles(fig).filter((t) => /^Fig\. \d\d · /.test(t));
+  assert.ok(rotulos.length >= 4 && rotulos.length <= 6, `hacen falta de cuatro a seis láminas y hay ${rotulos.length}`);
+  assert.deepEqual(atributo(fig, 'data-elige'), [], 'sigue el selector de aplicaciones');
+  // Un solo cristal de verdad, en la lámina del material.
+  const css = readFileSync('src/components/esquemas/Cristal.astro', 'utf8');
+  assert.equal((css.match(/^\s*backdrop-filter:\s*blur/gm) ?? []).length, 1, 'el desenfoque va en una sola pieza');
+  assert.match(css, /prefers-reduced-transparency/, 'sin su versión opaca con «reducir transparencia»');
+  // Las figuras de movimiento usan las curvas y duraciones del manual.
+  for (const t of ['cubic-bezier(0.2, 0, 0, 1)', 'cubic-bezier(0.32, 0.72, 0, 1)', 'scale: 0.97', '160ms cubic-bezier(0.23, 1, 0.32, 1)']) {
+    assert.ok(css.includes(t), `falta ${t}`);
   }
 });
 

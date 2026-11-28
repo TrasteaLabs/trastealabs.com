@@ -9,16 +9,8 @@ pasos:
   - Junta la sesión abierta con la que la lanzó, las que ha lanzado ella y sus ayudantes, y cuenta cada respuesta una sola vez.
   - Pesa cada modelo según su precio y lo compara con la semana del límite que da la aplicación.
   - La tarjeta lo enseña con las mismas reglas de Cristal que el resto de mis cosas.
-hace:
-  - Dice qué parte del límite semanal se lleva el trabajo de la sesión abierta, aproximada y con la hora de los datos.
-  - Reparte el gasto por sesión y por modelo, y las filas suman el total.
-  - Enseña los límites reales de la cuenta, el semanal y el de cinco horas, con cuándo se renuevan.
-  - Avisa cuando sus datos se han quedado viejos, con la hora en un tono más cálido.
-noHace:
-  - No habla de dinero. La cuenta es de suscripción y lo que cuenta es el límite.
-  - No enseña nada de lo que se dice en las conversaciones. Solo cifras, títulos de sesión y nombres de encargo.
-  - No da una cifra exacta del límite. Es una aproximación y lo dice.
-  - No guarda un histórico ni hace gráficas por día.
+queHace: Consumo dice qué parte del límite semanal se lleva el trabajo de la sesión abierta, aproximada y con la hora de los datos. Reparte el gasto por sesión y por modelo, y las filas suman el total. Enseña los límites reales de la cuenta, el semanal y el de cinco horas, con cuándo se renuevan, y avisa cuando sus datos se han quedado viejos, con la hora en un tono más cálido.
+queNoHace: No habla de dinero, porque la cuenta es de suscripción y lo que cuenta es el límite. No enseña nada de lo que se dice en las conversaciones, solo cifras, títulos de sesión y nombres de encargo. Tampoco da una cifra exacta del límite. Es una aproximación y lo dice. Y no guarda un histórico ni hace gráficas por día.
 punto: Va por la versión 0.4 y lo tengo abierto mientras trabajo. De momento el código no es público.
 ---
 

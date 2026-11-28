@@ -63,9 +63,10 @@ export const esquemaDetras = z.object({
   idea: z.string().startsWith('La idea es '),
   /** Cómo funciona, en pasos numerados. */
   pasos: z.array(z.string().min(1)).default([]),
-  /** Qué hace y qué no hace. */
-  hace: z.array(z.string().min(1)).min(1),
-  noHace: z.array(z.string().min(1)).min(1),
+  /** Qué hace y qué no hace, en prosa: un párrafo cada uno (encargo 005; antes eran listas). Con valor por defecto
+   *  para que una caché de contenido antigua no rompa la compilación; los ficheros los traen siempre (lo mira un test). */
+  queHace: z.string().default(''),
+  queNoHace: z.string().default(''),
   /** En qué punto está, en una o dos frases. */
   punto: z.string().min(1),
   /** Dónde está el código, si es público. */

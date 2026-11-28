@@ -113,7 +113,7 @@ const trozos = entrada.rendered?.html?.split(/<div data-dibujo="([\w-]+)"><\/div
   .articulo :global(figcaption) {
     margin-top: 0.75rem;
     color: var(--gris);
-    font-size: 0.9375rem;
+    font-size: var(--t-secundario);
     line-height: 1.5;
   }
 
@@ -121,8 +121,6 @@ const trozos = entrada.rendered?.html?.split(/<div data-dibujo="([\w-]+)"><\/div
     margin: 2rem 0;
     padding-left: 1.25rem;
     border-left: 1px solid var(--tinta);
-    font-size: var(--t-entrada);
-    line-height: 1.5;
   }
 
   .articulo :global(code) {

@@ -70,6 +70,8 @@
 
 html {
   background: var(--papel);
+  /* Sin el recuadro azul que el móvil pinta al tocar un enlace o un botón. El foco de teclado se sigue viendo. */
+  -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--cabecera) + 1rem);

@@ -4,7 +4,8 @@
 // - Los pies: cada [data-paso="n"] es un <button>. Al pasar, enfocar o pulsar, se encienden las partes del dibujo
 //   con [data-parte] que incluyen «n». Pulsar lo deja fijo (aria-pressed) hasta volver a pulsar. Al pasar por una
 //   parte del dibujo se enciende también su pie. Con las flechas se va de un pie a otro.
-// - Al entrar se avisa con el evento «esquema:entra», para los que tienen algo más que hacer (Cristal, el antes y después).
+// - Al entrar se avisa con el evento «esquema:entra», para los que tienen algo más que hacer (el antes y después).
+//   Las láminas de Cristal llevan su propio vigía, una a una, porque la figura entera es más alta que la pantalla.
 
 const clases = document.documentElement.classList;
 /** Hay movimiento: lo permite el sistema y no se ha parado. */

@@ -1,9 +1,11 @@
 ---
-// Cómo funciona Cristal: la misma pieza (escena, tarjeta translúcida, cifra y botón en píldora) pintada con el color
-// de cada aplicación que sigue Cristal. Con el selector se cambia de aplicación y se ve que solo cambia el color.
-// Al entrar, la pieza se monta por capas y pasa una vez por las tres aplicaciones. PersonalOS no sale porque
-// todavía lleva su propio diseño. Los colores salen de src/content/apps/*.md (`color`, `colorTexto`, `acento`).
-import { getCollection } from 'astro:content';
+// Cómo funciona Cristal, como las láminas de un manual de diseño (encargo 005). Seis figuras numeradas, una por
+// principio del manual (becario/estilo/cristal.md, versión 1.6): la escena, el material, el contraste, cómo entra
+// una pantalla, cómo responde lo que se pulsa y cómo sube una hoja. Dibujo de línea en papel y tinta; solo la
+// figura del material lleva cristal de verdad, contenido y nítido.
+// Las figuras de movimiento se mueven una vez al verse y con «Repetir», con las duraciones y curvas del manual.
+// Sin movimiento (sin «mov», con «pausa» o con «reducir movimiento») se ve el estado final con sus anotaciones.
+// Debajo, los pasos de siempre como pies.
 import Pies from './Pies.astro';
 
 interface Props {
@@ -11,118 +13,200 @@ interface Props {
 }
 const { pasos } = Astro.props;
 
-const SIGUEN = ['tiempo', 'cuaderno', 'finanzas'];
-const todas = await getCollection('apps');
-const apps = SIGUEN.map((id) => todas.find((a) => a.id === id))
-  .filter((a) => a && a.data.color)
-  .map((a) => ({ id: a!.id, nombre: a!.data.nombre, color: a!.data.color!, texto: a!.data.colorTexto ?? '#FFFFFF', acento: a!.data.acento ?? '#FFFFFF' }));
+// Puntos repartidos con una semilla fija, para que el dibujo salga siempre igual.
+let semilla = 11;
+const azar = () => {
+  semilla = (semilla * 16807) % 2147483647;
+  return (semilla - 1) / 2147483646;
+};
+const r1 = (n: number) => Math.round(n * 10) / 10;
+const puntos = (n: number, x: number, y: number, an: number, al: number, peso: (u: number, v: number) => number = () => 1) => {
+  const fuera: { x: number; y: number }[] = [];
+  while (fuera.length < n) {
+    const u = azar();
+    const v = azar();
+    if (azar() <= peso(u, v)) fuera.push({ x: r1(x + u * an), y: r1(y + v * al) });
+  }
+  return fuera;
+};
 
-// Contraste WCAG entre el texto y la escena, para enseñarlo medido.
-const lum = (hex: string) => {
-  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-};
-const contraste = (a: string, b: string) => {
-  const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
-  return ((x + 0.05) / (y + 0.05)).toFixed(1).replace('.', ',');
-};
-const primera = apps[0]?.id;
+// Fig. 01: la misma pantalla por la mañana y por la noche. Más puntos, menos luz.
+const manana = puntos(26, 44, 22, 72, 148, (_, v) => 0.25 + v * 0.75);
+const noche = puntos(120, 204, 22, 72, 148, (_, v) => 0.45 + v * 0.55);
+// Fig. 03: la escena va de oscura (muchos puntos) a clara (casi ninguno).
+const contraste = puntos(260, 22, 22, 276, 128, (u) => (1 - u) ** 1.6);
+
+const figuras = [
+  { n: '01', titulo: 'La escena' },
+  { n: '02', titulo: 'El material' },
+  { n: '03', titulo: 'El contraste' },
+  { n: '04', titulo: 'Una pantalla entra' },
+  { n: '05', titulo: 'Al pulsar' },
+  { n: '06', titulo: 'La hoja' },
+];
+const rotulo = (i: number) => `Fig. ${figuras[i].n} · ${figuras[i].titulo}`;
+// Las líneas de contenido de una pantalla dibujada, dentro de un móvil de 92 de ancho que empieza en x.
+const lineas = (x: number) => [
+  { x: x + 12, y: 44, an: 46 },
+  { x: x + 12, y: 62, an: 68 },
+  { x: x + 12, y: 74, an: 60 },
+  { x: x + 12, y: 86, an: 64 },
+  { x: x + 12, y: 108, an: 68 },
+  { x: x + 12, y: 120, an: 52 },
+];
 ---
 
-<figure class="esquema cristal" data-esquema data-cristal data-dura="2600">
-  <div class="cristal__cuerpo">
-    <div
-      class="muestra"
-      role="img"
-      aria-label={`La misma tarjeta pintada con el color de ${apps.map((a) => a.nombre).join(', ').replace(/, ([^,]*)$/, ' y $1')}. Cambia el color de la escena. La tarjeta translúcida, el botón en píldora y el contraste mínimo de 4,5 a 1 se quedan igual.`}
-    >
-      {
-        apps.map((a) => (
-          <div class:list={['capa', { activa: a.id === primera }]} data-app={a.id} style={`--c:${a.color};--t:${a.texto};--a:${a.acento}`}>
-            <span class="escena" data-parte="1" />
-            <span class="tarjeta" data-parte="3">
-              <span class="tarjeta__rotulo">
-                <i class="tarjeta__acento" />
-                Hoy
-              </span>
-              <b class="tarjeta__cifra">24</b>
-              <span class="tarjeta__linea" />
-              <span class="tarjeta__linea tarjeta__linea--corta" />
-              <span class="tarjeta__pildora">Ver más</span>
-            </span>
-          </div>
-        ))
-      }
+<figure class="esquema cristal" data-esquema data-cristal data-dura="0">
+  <div class="laminas">
+    <!-- Fig. 01 · La escena -->
+    <div class="lamina">
+      <p class="etiqueta lamina__rotulo">{rotulo(0)}</p>
+      <div
+        class="lamina__dibujo"
+        role="img"
+        aria-label="La misma pantalla dos veces, a las 08:15 y a las 21:40. Detrás hay una escena quieta hecha de luz, que cambia con un fundido cuando cambia el dato, en este caso la hora."
+      >
+        <svg viewBox="0 0 320 220" aria-hidden="true" focusable="false">
+          <rect class="contorno" x="38" y="14" width="84" height="164" rx="14" />
+          <rect class="contorno" x="198" y="14" width="84" height="164" rx="14" />
+          {manana.map((p) => <circle class="punto" cx={p.x} cy={p.y} r="1.3" />)}
+          {noche.map((p) => <circle class="punto" cx={p.x} cy={p.y} r="1.3" />)}
+          <line class="trazo" x1="136" y1="96" x2="182" y2="96" />
+          <polyline class="trazo" points="177,92 182,96 177,100" />
+          <text class="nota" x="159" y="86" text-anchor="middle">fundido</text>
+          <text class="nota" x="80" y="200" text-anchor="middle">08:15</text>
+          <text class="nota" x="240" y="200" text-anchor="middle">21:40</text>
+        </svg>
+      </div>
+      <p class="lamina__pie">Detrás de cada pantalla hay siempre una escena quieta que cambia con el dato.</p>
     </div>
 
-    <div class="leyenda">
-      <div class="selector" role="group" aria-label="Elegir la aplicación">
-        {
-          apps.map((a) => (
-            <button class="selector__app" type="button" data-elige={a.id} aria-pressed={a.id === primera ? 'true' : 'false'} style={`--c:${a.color}`}>
-              <i aria-hidden="true" />
-              {a.nombre}
-            </button>
-          ))
-        }
+    <!-- Fig. 02 · El material: la única con cristal de verdad -->
+    <div class="lamina">
+      <p class="etiqueta lamina__rotulo">{rotulo(1)}</p>
+      <div
+        class="lamina__dibujo material"
+        role="img"
+        aria-label="Tres capas sobre la misma escena de puntos. Arriba, una barra de cristal que desenfoca lo que tiene detrás. En medio, una tarjeta translúcida, sin desenfoque. Abajo, una hoja opaca."
+      >
+        <span class="material__capa material__capa--cristal etiqueta">Cristal · barras fijas</span>
+        <span class="material__capa material__capa--translucido etiqueta">Translúcido · tarjetas</span>
+        <span class="material__capa material__capa--opaco etiqueta">Opaco · hojas y menús</span>
       </div>
+      <p class="lamina__pie">El cristal, con su desenfoque, va solo en lo que está fijo. Lo que se mueve, como una hoja, va opaco.</p>
+    </div>
 
-      <div class="grupo" data-parte="1">
-        <p class="etiqueta grupo__titulo">Cambia con cada aplicación</p>
-        <dl>
-          <div>
-            <dt>Color de la escena</dt>
-            <dd class="etiqueta">
-              {
-                apps.map((a) => (
-                  <span class:list={['v', { activa: a.id === primera }]} data-app={a.id}>
-                    {a.color}
-                  </span>
-                ))
-              }
-            </dd>
-          </div>
-          <div>
-            <dt>Acento</dt>
-            <dd class="etiqueta">
-              {
-                apps.map((a) => (
-                  <span class:list={['v', { activa: a.id === primera }]} data-app={a.id}>
-                    {a.acento}
-                  </span>
-                ))
-              }
-            </dd>
-          </div>
-        </dl>
+    <!-- Fig. 03 · El contraste -->
+    <div class="lamina">
+      <p class="etiqueta lamina__rotulo">{rotulo(2)}</p>
+      <div
+        class="lamina__dibujo"
+        role="img"
+        aria-label="Una escena que va de oscura a clara, con un texto encima. El contraste se mide en el punto más claro que hay detrás del texto, y tiene que llegar a 4,5 a 1."
+      >
+        <svg viewBox="0 0 320 220" aria-hidden="true" focusable="false">
+          <rect class="caja" x="16" y="16" width="288" height="140" rx="12" />
+          {contraste.map((p) => <circle class="punto" cx={p.x} cy={p.y} r="1.3" />)}
+          <text class="muestra-texto" x="170" y="104">Aa</text>
+          <circle class="aro" cx="262" cy="78" r="9" />
+          <line class="trazo" x1="262" y1="66" x2="262" y2="62" />
+          <line class="trazo" x1="262" y1="90" x2="262" y2="94" />
+          <line class="trazo" x1="250" y1="78" x2="246" y2="78" />
+          <line class="trazo" x1="274" y1="78" x2="278" y2="78" />
+          <line class="trazo fino" x1="262" y1="96" x2="262" y2="176" />
+          <text class="nota" x="304" y="190" text-anchor="end">medido aquí</text>
+          <text class="nota nota--tinta" x="304" y="206" text-anchor="end">4,5:1 como mínimo</text>
+          <text class="nota" x="16" y="190">de oscura a clara →</text>
+        </svg>
       </div>
+      <p class="lamina__pie">Pide un contraste mínimo de 4,5 a 1, medido sobre el punto más claro de la escena y no sobre la media.</p>
+    </div>
 
-      <div class="grupo" data-parte="2">
-        <p class="etiqueta grupo__titulo">Igual en todas</p>
-        <dl>
-          <div data-parte="2 3">
-            <dt>Tarjeta translúcida</dt>
-            <dd class="etiqueta">Radio 28</dd>
-          </div>
-          <div data-parte="2 3">
-            <dt>Acción principal</dt>
-            <dd class="etiqueta">En píldora</dd>
-          </div>
-          <div data-parte="2 4">
-            <dt>Contraste del texto</dt>
-            <dd class="etiqueta">
-              {
-                apps.map((a) => (
-                  <span class:list={['v', { activa: a.id === primera }]} data-app={a.id}>
-                    {contraste(a.texto, a.color)}:1
-                  </span>
-                ))
-              }
-              <span class="secundario"> · mínimo 4,5:1</span>
-            </dd>
-          </div>
-        </dl>
+    <!-- Fig. 04 · Una pantalla entra -->
+    <div class="lamina" data-juega>
+      <p class="etiqueta lamina__rotulo">{rotulo(3)}</p>
+      <div
+        class="lamina__dibujo"
+        role="img"
+        aria-label="Un móvil en el que una pantalla nueva entra de lado, desplazada 30 puntos y con un fundido, con la curva estándar de Material 3. Al volver hace el mismo camino al revés."
+      >
+        <svg viewBox="0 0 320 220" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="cristal-pantalla">
+              <rect x="114" y="12" width="92" height="180" rx="14" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#cristal-pantalla)">
+            <g class="vieja">
+              {lineas(114).map((l) => <rect class="linea-gris" x={l.x} y={l.y} width={l.an} height="5" rx="2.5" />)}
+            </g>
+            <g class="nueva">
+              <rect class="fondo" x="114" y="12" width="92" height="180" />
+              <rect class="linea" x="126" y="36" width="34" height="9" rx="4.5" />
+              {lineas(114).slice(1).map((l) => <rect class="linea-gris" x={l.x} y={l.y + 8} width={l.an - 10} height="5" rx="2.5" />)}
+            </g>
+          </g>
+          <rect class="contorno" x="114" y="12" width="92" height="180" rx="14" />
+          <line class="trazo" x1="214" y1="102" x2="236" y2="102" />
+          <polyline class="trazo" points="219,98 214,102 219,106" />
+          <text class="nota" x="242" y="98">eje X</text>
+          <text class="nota" x="242" y="112">30 dp</text>
+          <text class="nota" x="160" y="210" text-anchor="middle">curva 0,2 · 0 · 0 · 1</text>
+        </svg>
       </div>
+      <p class="lamina__pie">Una pantalla nueva entra de lado, con un fundido, y al volver hace el camino al revés. Nunca sube desde abajo.</p>
+      <button class="repetir etiqueta" type="button" hidden>Repetir</button>
+    </div>
+
+    <!-- Fig. 05 · Al pulsar: un botón de verdad -->
+    <div class="lamina">
+      <p class="etiqueta lamina__rotulo">{rotulo(4)}</p>
+      <div class="lamina__dibujo pulsa">
+        <span class="pulsa__sitio">
+          <button class="pulsa__boton" type="button">Pulsar</button>
+        </span>
+        <span class="nota-html etiqueta">Escala 0,97 · 160 ms</span>
+      </div>
+      <p class="lamina__pie">En la web, lo que se pulsa se hunde un poco, sin seguir al dedo. La raya marca su tamaño de siempre.</p>
+    </div>
+
+    <!-- Fig. 06 · La hoja -->
+    <div class="lamina" data-juega>
+      <p class="etiqueta lamina__rotulo">{rotulo(5)}</p>
+      <div
+        class="lamina__dibujo"
+        role="img"
+        aria-label="Un móvil en el que una hoja sube desde el borde de abajo en medio segundo, sin rebote, mientras lo de detrás se vela hasta el 35 por ciento."
+      >
+        <svg viewBox="0 0 320 220" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="cristal-hoja">
+              <rect x="114" y="12" width="92" height="180" rx="14" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#cristal-hoja)">
+            {lineas(114).map((l) => <rect class="linea-gris" x={l.x} y={l.y} width={l.an} height="5" rx="2.5" />)}
+            <rect class="velo" x="114" y="12" width="92" height="180" />
+            <g class="hoja">
+              <path class="hoja__fondo" d="M114 192 V112 Q114 100 126 100 H194 Q206 100 206 112 V192 Z" />
+              <line class="hoja__asa" x1="150" y1="108" x2="170" y2="108" />
+              <rect class="linea" x="126" y="122" width="44" height="7" rx="3.5" />
+              <rect class="linea-gris" x="126" y="140" width="66" height="5" rx="2.5" />
+              <rect class="linea-gris" x="126" y="152" width="54" height="5" rx="2.5" />
+              <rect class="pildora" x="126" y="168" width="40" height="12" rx="6" />
+            </g>
+          </g>
+          <rect class="contorno" x="114" y="12" width="92" height="180" rx="14" />
+          <text class="nota" x="104" y="60" text-anchor="end">velo</text>
+          <text class="nota" x="104" y="74" text-anchor="end">al 35 %</text>
+          <line class="trazo" x1="216" y1="186" x2="216" y2="112" />
+          <polyline class="trazo" points="212,117 216,112 220,117" />
+          <text class="nota" x="224" y="146">500 ms</text>
+          <text class="nota" x="224" y="160">sin rebote</text>
+        </svg>
+      </div>
+      <p class="lamina__pie">La hoja sí sube desde abajo, en medio segundo y sin rebote, y vela un poco lo que queda detrás.</p>
+      <button class="repetir etiqueta" type="button" hidden>Repetir</button>
     </div>
   </div>
 
@@ -132,272 +216,331 @@ const primera = apps[0]?.id;
 <script>
   import { vivo } from '../../scripts/esquemas';
 
-  document.querySelectorAll<HTMLElement>('[data-cristal]').forEach((fig) => {
-    const botones = [...fig.querySelectorAll<HTMLButtonElement>('[data-elige]')];
-    const ids = botones.map((b) => b.dataset.elige ?? '');
-    let tocado = false;
-    const elige = (id: string) => {
-      fig.querySelectorAll<HTMLElement>('[data-app]').forEach((el) => el.classList.toggle('activa', el.dataset.app === id));
-      botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.elige === id)));
-    };
-    botones.forEach((b) =>
-      b.addEventListener('click', () => {
-        tocado = true;
-        elige(b.dataset.elige ?? '');
-      }),
+  // Las figuras de movimiento: con movimiento, empiezan en su estado de antes («antes») y al verse se mueven
+  // una vez. «Repetir» las vuelve a poner al principio sin transición y las deja ir otra vez.
+  const laminas = [...document.querySelectorAll<HTMLElement>('[data-cristal] [data-juega]')];
+  const juega = (l: HTMLElement) => {
+    l.classList.add('quieta', 'antes');
+    void l.offsetWidth;
+    l.classList.remove('quieta');
+    requestAnimationFrame(() => requestAnimationFrame(() => l.classList.remove('antes')));
+  };
+  if (vivo() && 'IntersectionObserver' in window) {
+    const ojo = new IntersectionObserver(
+      (entradas) =>
+        entradas.forEach((e) => {
+          if (!e.isIntersecting) return;
+          ojo.unobserve(e.target);
+          (e.target as HTMLElement).classList.remove('antes');
+        }),
+      { threshold: 0.6 },
     );
-    // Al entrar, una sola vuelta por las aplicaciones, y vuelve a la primera. Si se toca el selector, se para.
-    fig.addEventListener('esquema:entra', () => {
-      if (!vivo()) return;
-      const vuelta = [...ids.slice(1), ids[0]];
-      vuelta.forEach((id, i) =>
-        setTimeout(() => {
-          if (!tocado && vivo()) elige(id);
-        }, 2400 + i * 1700),
+    for (const l of laminas) {
+      // Al estado de antes sin transición, y a vigilar cuando ya está puesto.
+      l.classList.add('quieta', 'antes');
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          l.classList.remove('quieta');
+          ojo.observe(l);
+        }),
       );
-    });
-  });
+      const boton = l.querySelector<HTMLButtonElement>('.repetir');
+      if (!boton) continue;
+      boton.hidden = false;
+      boton.addEventListener('click', () => vivo() && juega(l));
+    }
+  }
 </script>
 
 <style>
   .cristal {
-    max-width: 52rem;
+    max-width: 56rem;
   }
 
-  .cristal__cuerpo {
+  /* --- Las láminas: dos por fila en pantallas anchas, una en el móvil --- */
+  .laminas {
     display: grid;
-    gap: 2rem;
-    align-items: start;
-  }
-
-  .cristal__cuerpo > * {
-    min-width: 0;
+    gap: clamp(2.5rem, 5vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
   }
 
   @media (min-width: 46rem) {
-    .cristal__cuerpo {
-      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-      column-gap: clamp(2rem, 4vw, 3.5rem);
+    .laminas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  /* --- La muestra: un trozo de pantalla con su escena y una tarjeta encima --- */
-  .muestra {
-    position: relative;
-    width: 100%;
-    max-width: 20rem;
-    aspect-ratio: 4 / 5;
-    container-type: inline-size;
-    border-radius: clamp(18px, 2.2vw, 26px);
-    overflow: hidden;
-    background: var(--marco);
-  }
-
-  .capa {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    color: var(--t);
-  }
-
-  .capa:not(.activa) {
-    opacity: 0;
-  }
-
-  /* La escena quieta: el color de la aplicación con una luz suave arriba. */
-  .escena {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(120% 70% at 30% 0%, color-mix(in oklab, var(--c), white 16%) 0%, transparent 70%),
-      var(--c);
-  }
-
-  /* La tarjeta translúcida de Cristal: relleno blanco, borde de luz de 1 px y radio 28 (aquí a escala). */
-  .tarjeta {
+  .lamina {
     position: relative;
     display: grid;
-    justify-items: start;
-    width: 74cqw;
-    padding: 7cqw 7cqw 7.5cqw;
-    border-radius: 9cqw;
-    background: rgb(255 255 255 / 0.12);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+    align-content: start;
+    gap: 0.9rem;
+    padding-top: 14px;
+    border-top: 1px solid var(--tinta);
   }
 
-  .tarjeta__rotulo {
-    display: inline-flex;
-    align-items: center;
-    gap: 2.4cqw;
-    font-size: 4.6cqw;
-    font-weight: 500;
-    opacity: 0.8;
-  }
-
-  .tarjeta__acento {
-    width: 2.6cqw;
-    height: 2.6cqw;
-    border-radius: 50%;
-    background: var(--a);
-  }
-
-  .tarjeta__cifra {
-    margin: 1.5cqw 0 3cqw;
-    font-size: 24cqw;
-    font-weight: 200;
-    line-height: 1;
-    letter-spacing: -0.04em;
-  }
-
-  .tarjeta__linea {
-    width: 100%;
-    height: 2.6cqw;
-    margin-bottom: 2.4cqw;
-    border-radius: 99px;
-    background: currentColor;
-    opacity: 0.3;
-  }
-
-  .tarjeta__linea--corta {
-    width: 62%;
-  }
-
-  .tarjeta__pildora {
-    margin-top: 4cqw;
-    padding: 2.6cqw 6cqw;
-    border-radius: 99px;
-    background: #fff;
-    color: var(--tinta);
-    font-size: 4.4cqw;
-    font-weight: 500;
-  }
-
-  /* --- La leyenda: el selector y lo que cambia y lo que no --- */
-  .leyenda {
-    display: grid;
-    gap: 1.75rem;
-  }
-
-  .selector {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .selector__app {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    padding: 0 18px 0 14px;
-    border: 1px solid var(--linea);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--tinta);
-    font: 400 0.9375rem/1 var(--letra);
-    cursor: pointer;
-    transition:
-      border-color var(--normal) var(--curva),
-      background-color var(--normal) var(--curva);
-  }
-
-  .selector__app i {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--c);
-  }
-
-  .selector__app[aria-pressed='true'] {
-    border-color: var(--tinta);
-    background: color-mix(in oklab, var(--papel), white 45%);
-  }
-
-  @media (hover: hover) {
-    .selector__app:hover {
-      border-color: var(--tinta);
-    }
-  }
-
-  .grupo__titulo {
-    margin: 0 0 0.25rem;
+  .lamina__rotulo {
+    margin: 0;
     color: var(--gris);
   }
 
-  .grupo dl {
-    margin: 0;
+  .lamina__dibujo {
+    position: relative;
+    aspect-ratio: 320 / 220;
   }
 
-  .grupo dl > div {
+  .lamina__dibujo svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .lamina__pie {
+    max-width: 34ch;
+    margin: 0;
+    color: var(--gris);
+    font-size: var(--t-secundario);
+    line-height: 1.5;
+  }
+
+  /* --- El dibujo de línea --- */
+  .contorno,
+  .caja {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .caja {
+    stroke: var(--linea);
+  }
+
+  .trazo {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .trazo.fino {
+    stroke: var(--gris);
+    stroke-dasharray: 2 3;
+  }
+
+  .punto {
+    fill: var(--tinta);
+    opacity: 0.55;
+  }
+
+  .aro {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .nota {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    fill: var(--gris);
+  }
+
+  .nota--tinta {
+    fill: var(--tinta);
+  }
+
+  .muestra-texto {
+    font-family: var(--letra);
+    font-size: 44px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    fill: var(--tinta);
+  }
+
+  .fondo,
+  .hoja__fondo {
+    fill: var(--papel);
+  }
+
+  .hoja__fondo {
+    stroke: var(--tinta);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .hoja__asa {
+    stroke: var(--gris);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .linea,
+  .pildora {
+    fill: var(--tinta);
+  }
+
+  .linea-gris {
+    fill: var(--linea);
+  }
+
+  .velo {
+    fill: var(--tinta);
+    opacity: 0.35;
+  }
+
+  /* --- Fig. 02: el cristal de verdad, sobre una escena de puntos --- */
+  .material {
+    display: grid;
+    align-content: center;
+    gap: 10%;
+    padding: 9% 8%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: radial-gradient(circle, rgb(21 23 28 / 0.55) 1.1px, transparent 1.6px) 0 0 / 11px 11px, var(--papel);
+    box-shadow: inset 0 0 0 1px var(--linea);
+  }
+
+  .material__capa {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 4px 16px;
-    padding-block: 0.7rem;
-    border-top: 1px solid var(--linea);
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    color: var(--tinta);
   }
 
-  .grupo dt {
-    font-size: 1rem;
+  /* La receta del manual: desenfoque y relleno blanco con borde de luz de 1 px. Quieta, como pide Cristal. */
+  .material__capa--cristal {
+    background: rgb(255 255 255 / 0.5);
+    -webkit-backdrop-filter: blur(6px) saturate(1.7);
+    backdrop-filter: blur(6px) saturate(1.7);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7);
   }
 
-  .grupo dd {
-    margin: 0;
+  .material__capa--translucido {
+    border-radius: 12px;
+    background: rgb(255 255 255 / 0.62);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7);
   }
 
-  .v:not(.activa) {
-    display: none;
+  .material__capa--opaco {
+    border-radius: 12px 12px 4px 4px;
+    background: color-mix(in oklab, var(--papel), white 40%);
+    box-shadow: inset 0 0 0 1px var(--linea);
   }
 
-  /* --- El movimiento: el cambio de aplicación funde, y al entrar la pieza se monta por capas --- */
-  :global(html.mov:not(.pausa)) .capa {
-    transition: opacity var(--lento) var(--curva);
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .material__capa--cristal {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: color-mix(in oklab, var(--papel), white 40%);
+      box-shadow: inset 0 0 0 1px var(--tinta);
+    }
   }
 
-  :global(html.mov:not(.pausa)) .cristal:not(.on) :is(.escena, .tarjeta, .tarjeta__cifra, .tarjeta__linea, .tarjeta__pildora, .grupo) {
+  /* --- Fig. 05: un botón que se hunde de verdad. La raya marca su tamaño de siempre. --- */
+  .pulsa {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 1.25rem;
+  }
+
+  .pulsa__sitio {
+    padding: 3px;
+    border: 1px dashed var(--gris);
+    border-radius: 999px;
+  }
+
+  .pulsa__boton {
+    min-width: 9rem;
+    min-height: 3rem;
+    padding: 0 1.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--tinta);
+    color: var(--papel);
+    font: 400 1rem/1 var(--letra);
+    cursor: pointer;
+  }
+
+  /* La capa de estado: un 10 % del color del texto. */
+  .pulsa__boton:active {
+    background: color-mix(in oklab, var(--tinta), var(--papel) 10%);
+  }
+
+  :global(html.mov:not(.pausa)) .pulsa__boton {
+    transition: scale 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  :global(html.mov:not(.pausa)) .pulsa__boton:active {
+    scale: 0.97;
+  }
+
+  .nota-html {
+    color: var(--gris);
+  }
+
+  .repetir {
+    justify-self: start;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tinta);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+  }
+
+  /* --- Fig. 04 y 06: el estado de antes y el movimiento, con las curvas y duraciones del manual --- */
+  .nueva,
+  .hoja {
+    transform-box: fill-box;
+  }
+
+  :global(html.mov:not(.pausa)) .lamina.antes .vieja {
+    opacity: 1;
+  }
+
+  /* Al acabar, la pantalla vieja ya no está. */
+  .vieja {
     opacity: 0;
   }
 
-  :global(html.mov:not(.pausa)) .cristal:not(.on) .tarjeta {
-    transform: translateY(10cqw) scale(0.96);
+  :global(html.mov:not(.pausa)) .lamina.antes .nueva {
+    opacity: 0;
+    transform: translateX(10px);
   }
 
-  :global(html.mov:not(.pausa)) .cristal:not(.on) :is(.tarjeta__cifra, .tarjeta__linea, .tarjeta__pildora) {
-    transform: translateY(3cqw);
+  :global(html.mov:not(.pausa)) .lamina.antes .hoja {
+    transform: translateY(100%);
   }
 
-  :global(html.mov:not(.pausa)) .cristal.on:not(.hecho) .escena {
-    transition: opacity 0.8s var(--curva);
+  :global(html.mov:not(.pausa)) .lamina.antes .velo {
+    opacity: 0;
   }
 
-  :global(html.mov:not(.pausa)) .cristal.on:not(.hecho) .tarjeta {
+  /* Entra: la vieja se apaga rápido y la nueva llega en 400 ms con la curva estándar de Material 3. */
+  :global(html.mov:not(.pausa)) .lamina:not(.quieta) .vieja {
+    transition: opacity 150ms linear 300ms;
+  }
+
+  :global(html.mov:not(.pausa)) .lamina:not(.quieta) .nueva {
     transition:
-      opacity 0.8s var(--curva) 0.35s,
-      transform 1s var(--curva) 0.35s;
+      opacity 200ms linear 400ms,
+      transform 400ms cubic-bezier(0.2, 0, 0, 1) 400ms;
   }
 
-  :global(html.mov:not(.pausa)) .cristal.on:not(.hecho) :is(.tarjeta__cifra, .tarjeta__linea, .tarjeta__pildora) {
-    transition:
-      opacity 0.6s var(--curva) 0.8s,
-      transform 0.8s var(--curva) 0.8s;
+  /* La hoja: 500 ms con la curva de la hoja, sin rebote, y el velo a la vez. */
+  :global(html.mov:not(.pausa)) .lamina:not(.quieta) .hoja {
+    transition: transform 500ms cubic-bezier(0.32, 0.72, 0, 1) 300ms;
   }
 
-  :global(html.mov:not(.pausa)) .cristal.on:not(.hecho) .tarjeta__linea {
-    transition-delay: 0.95s;
-  }
-
-  :global(html.mov:not(.pausa)) .cristal.on:not(.hecho) .tarjeta__pildora {
-    transition-delay: 1.15s;
-  }
-
-  :global(html.mov:not(.pausa)) .cristal.on:not(.hecho) .grupo {
-    transition: opacity 0.8s var(--curva) 1.3s;
-  }
-
-  /* La línea corta y la píldora conservan su opacidad propia al acabar. */
-  :global(html.mov:not(.pausa)) .cristal.on:not(.hecho) .tarjeta__linea {
-    opacity: 0.3;
+  :global(html.mov:not(.pausa)) .lamina:not(.quieta) .velo {
+    transition: opacity 500ms cubic-bezier(0.32, 0.72, 0, 1) 300ms;
   }
 </style>

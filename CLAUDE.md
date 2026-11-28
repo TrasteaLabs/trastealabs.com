@@ -9,13 +9,15 @@ Se lleva con **Becario** (plugin `becario@alvaro`): lo nuevo o grande empieza co
 - `npm install` la primera vez. Node 22.12 o más.
 - `npm run dev` → servidor de desarrollo en http://localhost:4321 (en el navegador integrado, `web-dev` de `.claude/launch.json`).
 - `npm run build` → la web compilada en `dist/`. `npm run preview` la sirve en http://localhost:4322 (`web-compilada`). Lo que se comprueba, sobre la compilada.
-- `npm test` → los tests de `tests/` (necesitan `dist/`; el `check` compila antes). Miran la colección de aplicaciones, que compile sin red hacia GitHub, que nada de `dist/` pida nada a otro dominio, la voz de los textos visibles y los enlaces internos.
+- `npm test` → los tests de `tests/` (necesitan `dist/`; el `check` compila antes). Miran la colección de aplicaciones, «Lo que hay detrás», el blog y el RSS, que compile sin red hacia GitHub, que nada de `dist/` pida nada a otro dominio, la voz de los textos visibles y los enlaces internos.
 - La versión y el tamaño de Tiempo se leen de la API de GitHub al compilar (`src/lib/github.ts`). `TRASTEA_GITHUB_API` cambia la dirección (los tests la apuntan a una que no existe).
 - Medir: `../Estudio/tools/despiece` (procedimiento en `../Estudio/web/despiece.md`) y Lighthouse en móvil simulado, contra la compilada.
 - Publicar: cada push a `main` publica la web en https://trastealabs.com (Cloudflare conectado desde el 27-11-2026; detalles en `docs/publicar.md`).
 
 ## Cómo está organizado
 - `DESIGN.md` → el diseño de la web, decidido por Álvaro. Es lo que leen la construcción e Impeccable.
+- `src/content/` → las colecciones: `apps/`, `detras/` («Lo que hay detrás») y `blog/`. Sus campos están en `src/content/esquema.mjs` y se registran en `src/content.config.ts`.
+- Páginas de contenido: `/detras/<pieza>/` (sin índice: el índice es la sección de la portada), `/blog/`, `/blog/<entrada>/` y `/rss.xml`. Las imágenes de una entrada van en `public/blog/<entrada>/`.
 - `docs/encargos/` → planes y entregas de Becario.
 - `tools/` → el `check` y lo que haga falta para medir.
 

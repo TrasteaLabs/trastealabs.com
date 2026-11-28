@@ -27,6 +27,8 @@ const fecha = (f: Date) => f.toLocaleDateString('es-ES', { day: 'numeric', month
 const repoCorto = d.codigo?.replace('https://github.com/', '');
 const dos = (n: number) => String(n).padStart(2, '0');
 // Arriba, las dos primeras pantallas enteras. Debajo, todas, cada una en su tarjeta.
+// Con «?? []» porque una caché de contenido antigua puede traer aplicaciones sin este campo.
+const ambientes = d.ambientes ?? [];
 const pantallas = d.capturas.filter((c) => c.alto > c.ancho).slice(0, 2);
 ---
 
@@ -93,13 +95,13 @@ const pantallas = d.capturas.filter((c) => c.alto > c.ancho).slice(0, 2);
       }
 
       {
-        d.ambientes.length > 0 && (
+        ambientes.length > 0 && (
           <section class="bloque" aria-labelledby="ambientes" data-entra>
             <h2 id="ambientes" class="rotulo etiqueta">Ambientes</h2>
             <div class="capturas capturas--ambientes">
               <p class="capturas__entrada">El fondo cambia con el tiempo que hace y con la hora del día.</p>
               <ul>
-                {d.ambientes.map((c) => (
+                {ambientes.map((c) => (
                   <li>
                     <Tarjeta capturas={[c]} nombre={d.nombre} color={d.color} pie={c.pie} ampliable />
                   </li>

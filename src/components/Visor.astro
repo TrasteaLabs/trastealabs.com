@@ -1,6 +1,6 @@
 ---
-// El visor de capturas. Al pulsar una captura ampliable (Tarjeta con `ampliable`), el móvil de la tarjeta se
-// levanta y crece hasta el centro de la pantalla, y dentro de él se pasan todas las capturas de la página,
+// El visor de capturas. Al pulsar una captura ampliable (Tarjeta con `ampliable`), el móvil de la tarjeta
+// crece hasta el centro de la pantalla con un zoom suave, sin giro, y dentro de él se pasan todas las capturas de la página,
 // con el dedo, con las flechas o con el teclado. Al cerrar vuelve a la tarjeta desde la que se abrió.
 // Es un <dialog> nativo, así que el navegador se encarga del foco y de Escape. Donde no hay transiciones
 // de vista, o con el movimiento parado, se abre y se cierra sin animación.
@@ -313,22 +313,11 @@
     outline-offset: 3px;
   }
 
-  @keyframes visor-coge {
-    0% {
-      rotate: 0deg;
-    }
-    40% {
-      rotate: -3.5deg;
-    }
-    100% {
-      rotate: 0deg;
-    }
-  }
-
   @media (prefers-reduced-motion: no-preference) {
+    /* Solo un zoom suave de ida y vuelta: cambia el tamaño y el sitio, sin giro. */
     :global(::view-transition-group(captura)) {
-      animation-duration: 0.75s;
-      animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation-duration: 0.7s;
+      animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     /* El móvil pequeño y el grande se cruzan sin deformarse por el camino. */
@@ -336,11 +325,6 @@
     :global(::view-transition-new(captura)) {
       height: 100%;
       object-fit: cover;
-    }
-
-    /* Como si se cogiera con la mano: se ladea un poco al levantarse y se endereza al llegar. */
-    :global(::view-transition-image-pair(captura)) {
-      animation: visor-coge 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
   }
 </style>

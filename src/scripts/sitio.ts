@@ -58,21 +58,36 @@ if (clases.contains('mov')) {
       if (texto) texto.textContent = parado ? 'Reanudar el movimiento' : 'Parar el movimiento';
     });
   };
-  botones.forEach((b) =>
-    b.addEventListener('click', () => {
-      const parado = clases.toggle('pausa');
-      guarda('pausa', parado ? '1' : null);
-      if (parado) puntos?.parar();
-      else if (puntos) puntos.seguir();
-      else {
-        // Se entró con el movimiento parado: el logo en puntos se forma ahora, sin contador.
-        if (esPortada) clases.add('intro');
-        montar();
-      }
-      rotula();
-    }),
-  );
+  const pon = (parado: boolean) => {
+    clases.toggle('pausa', parado);
+    guarda('pausa', parado ? '1' : null);
+    if (parado) {
+      // Parado no queda el logo en puntos congelado detrás del texto: vuelve el de verdad, quieto.
+      // Si el contador estaba en marcha se da por terminado, para que se pueda bajar.
+      if (clases.contains('con-carga')) guarda('carga', '1');
+      clases.remove('intro', 'con-carga');
+      puntos?.parar();
+    } else {
+      // El logo en puntos vuelve (o se forma ahora, sin contador, si se entró con todo parado).
+      if (esPortada) clases.add('intro');
+      if (puntos) puntos.seguir();
+      else montar();
+    }
+    rotula();
+  };
+  botones.forEach((b) => b.addEventListener('click', () => pon(!clases.contains('pausa'))));
   rotula();
+  // Al volver atrás a una página guardada por el navegador, se respeta lo último que se eligió.
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    let parado = false;
+    try {
+      parado = sessionStorage.getItem('pausa') === '1';
+    } catch {
+      return;
+    }
+    if (parado !== clases.contains('pausa')) pon(parado);
+  });
 
   // --- Entrar al llegar ---
   // [data-entra] se anima él mismo (global.css). [data-vista] solo recibe «on» y cada página anima a sus hijos.

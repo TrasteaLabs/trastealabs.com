@@ -202,6 +202,13 @@ export function montarPuntos(
       if (ay < 0) ay += H;
       const tx = bx + (ax - bx) * p;
       const ty = by + (ay - by) * p;
+      if (pausado) {
+        // El cuadro que queda al parar: cada punto, quieto en su sitio de fondo.
+        a.x = tx;
+        a.y = ty;
+        a.vx = a.vy = 0;
+        continue;
+      }
       const k = a.k * rigidez;
       a.vx += (tx - a.x) * k;
       a.vy += (ty - a.y) * k;
@@ -251,7 +258,7 @@ export function montarPuntos(
     const sc = scrollY;
     cuentaCarga(ahora);
     // En la portada, el logo se disuelve en el primer tercio de pantalla que se baja.
-    const p = portada && lista ? suave(Math.max(0, Math.min(1, (sc - H * 0.015) / (H * 0.3)))) : 1;
+    const p = pausado ? 1 : portada && lista ? suave(Math.max(0, Math.min(1, (sc - H * 0.015) / (H * 0.3)))) : 1;
     // Al formarse el logo, el muelle arranca blando para que no haya tirón.
     const blando = lista ? suave(Math.min(1, (performance.now() - tl) / 3200)) : 0;
     // Los puntos no aparecen de golpe al cargar la página.
@@ -262,7 +269,8 @@ export function montarPuntos(
     cx!.fillStyle = TINTA;
 
     // Pasada la portada, los del logo ni se mueven ni se pintan: solo trabaja el resto.
-    if (p < 1 || !lista) {
+    // Parado tampoco se pintan: el logo quieto es el de verdad.
+    if ((p < 1 || !lista) && !pausado) {
       mueve(logo, t, p, sc, blando);
       pinta(logo, (0.4 + (0.92 * (1 - p) * (1 - p) - 0.4) * blando) * nace);
     }
@@ -316,25 +324,33 @@ export function montarPuntos(
   });
 
   // El nombre se dibuja con la letra de la web, así que se espera a tenerla.
+  // Si la letra tarda (mala red) no se espera más de dos segundos y medio: la portada no se queda parada por eso.
   const letras = portada
-    ? Promise.all([document.fonts.load('600 40px Manrope'), document.fonts.load('300 40px Manrope')]).catch(() => {})
+    ? Promise.race([
+        Promise.all([document.fonts.load('600 40px Manrope'), document.fonts.load('300 40px Manrope')]),
+        new Promise((sigue) => setTimeout(sigue, 2500)),
+      ]).catch(() => {})
     : Promise.resolve();
-  letras.then(() => {
-    medidas();
-    anchoPrevio = innerWidth;
-    crear();
-    nacio = performance.now();
-    if (lista) {
-      tl = nacio;
-      alTerminarCarga?.();
-    }
-    arranca();
-  });
+  letras
+    .then(() => {
+      medidas();
+      anchoPrevio = innerWidth;
+      crear();
+      nacio = performance.now();
+      if (lista) {
+        tl = nacio;
+        alTerminarCarga?.();
+      }
+      arranca();
+    })
+    .catch(() => document.documentElement.classList.remove('intro', 'con-carga'));
 
   return {
     parar() {
       pausado = true;
       frena();
+      // Un último cuadro, ya sin el logo, para que no se quede clavado en el lienzo.
+      if (W > 1 && H > 1) cuadro(performance.now());
     },
     seguir() {
       pausado = false;

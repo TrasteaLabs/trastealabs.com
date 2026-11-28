@@ -19,11 +19,10 @@ export const esquemaApp = z
     tarjeta: z.string().min(1),
     /** Para qué aparato es. */
     plataforma: z.string().min(1),
-    /** El color de la aplicación (fondo de su mitad) y el del texto que va encima. */
-    color,
-    colorTexto: color,
-    /** Un segundo color de la aplicación, para detalles. */
-    acento: color,
+    /** Los colores de la aplicación. Desde el rediseño la web no los usa, así que no son obligatorios. */
+    color: color.optional(),
+    colorTexto: color.optional(),
+    acento: color.optional(),
     capturas: z
       .array(z.object({ src: z.string().startsWith('/'), alt: z.string().min(1), ancho: z.number(), alto: z.number() }))
       .default([]),

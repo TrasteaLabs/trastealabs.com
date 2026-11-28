@@ -14,4 +14,4 @@ export const textoEstado = (app: App) => (app.data.estado === 'publicada' ? 'Pub
 
 /** El estado con el aparato detrás, como sale en la portada: «Publicada · Android». */
 export const textoEstadoLargo = (app: App) =>
-  app.data.estado === 'publicada' ? `Publicada · ${app.data.plataforma.split(' ')[0]}` : 'En camino';
+  app.data.estado === 'publicada' ? `Publicada · ${app.data.plataforma.split(' ')[0].replace(/[,.;]$/, '')}` : 'En camino';

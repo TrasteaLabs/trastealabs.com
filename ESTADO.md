@@ -3,7 +3,11 @@
 Actualizado: 28-11-2026
 
 ## Encargo en curso
-002-rediseno · fase: entregado
+003-detras-y-blog · fase: construcción
+
+Plan en `docs/encargos/003-detras-y-blog/plan.md`. Páginas propias de Becario, Cristal, Consumo e Investigación, y el blog con su primera entrada.
+
+El anterior, 002-rediseno, está entregado.
 
 Entrega en `docs/encargos/002-rediseno/entrega.md`. Vuelta atrás: etiqueta `antes-002`.
 

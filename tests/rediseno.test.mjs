@@ -36,7 +36,7 @@ import { textosVisibles } from '../tools/voz.mjs';
 
 const PORTADA = [
   'Llevo toda la vida trasteando con la tecnología. Ahora trasteo con la inteligencia artificial.',
-  'Siempre he tenido muchas ideas en la cabeza. Ahora la inteligencia artificial me ayuda a construirlas. Trastea Labs es mi portfolio digital, donde enseño las aplicaciones y el método de trabajo que sigo con esta nueva tecnología.',
+  'Siempre he tenido muchas ideas en la cabeza. Ahora la inteligencia artificial me ayuda a construirlas. Trastea Labs es mi portfolio digital, donde enseño las aplicaciones y el método de trabajo que sigo con esta tecnología.',
   'Las aplicaciones son el resultado. Antes de cada una hay una investigación, un plan y una metodología de trabajo que se va puliendo.',
   '04 aplicaciones',
   '02 plugins',

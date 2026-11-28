@@ -3,6 +3,10 @@
 // unas pocas miradas por dentro, lo que me llevo (lleno) y lo que no (hueco), la prueba en un fichero suelto
 // (la caja de raya) y el plan, con los puntos ya en fila. Al entrar, los puntos de cada etapa salen de la anterior.
 // Se dibuja dos veces, en horizontal para pantallas anchas y en vertical para el móvil, con los mismos datos.
+// Desde el encargo 006, acabada la entrada, el embudo no se queda quieto. Unos pocos puntos van saliendo todo el
+// rato por la izquierda, pasan por las etapas y los que llegan se ordenan en la fila del plan y se van. Lo dibuja el
+// script de abajo, solo con movimiento, con el esquema en pantalla y la pestaña a la vista. Sin movimiento se ve el
+// dibujo quieto de siempre.
 import Pies from './Pies.astro';
 
 interface Props {
@@ -82,7 +86,7 @@ const dibujo = (f: (typeof formas)[keyof typeof formas]) => {
 const dos = (n: number) => String(n).padStart(2, '0');
 ---
 
-<figure class="esquema investigacion" data-esquema data-dura="5400">
+<figure class="esquema investigacion" data-esquema data-dura="5400" data-embudo={JSON.stringify(etapas.map((l) => l.map((p) => ({ u: p.u, v: p.v, h: p.hueco ? 1 : 0 }))))}>
   <div
     class="embudo"
     role="img"
@@ -93,7 +97,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
         const f = formas[nombre];
         const d = dibujo(f);
         return (
-          <svg class:list={['embudo__svg', `embudo__svg--${nombre}`]} viewBox={`0 0 ${f.ancho} ${f.alto}`} aria-hidden="true" focusable="false">
+          <svg class:list={['embudo__svg', `embudo__svg--${nombre}`]} data-forma={nombre} viewBox={`0 0 ${f.ancho} ${f.alto}`} aria-hidden="true" focusable="false">
             <polyline class="borde" points={d.linea(arriba)} pathLength="1" />
             <polyline class="borde" points={d.linea(abajo)} pathLength="1" />
             {d.separadores.map(([a, b]) => (
@@ -131,7 +135,170 @@ const dos = (n: number) => String(n).padStart(2, '0');
 </figure>
 
 <script>
-  import '../../scripts/esquemas';
+  import { vivo } from '../../scripts/esquemas';
+
+  // El flujo del embudo. Cada punto sale por la izquierda hacia una referencia. La mitad se queda ahí y se apaga.
+  // Los demás pasan por «por dentro» y por «qué me llevo», donde unos pocos se quedan huecos y se apagan, y el
+  // resto entra en la caja de la prueba y acaba en la fila del plan, que avanza despacio hasta el final.
+  // Todo en coordenadas del embudo (u a lo largo, de 0 a 1000; v a lo ancho, de 0 a 300), como el dibujo.
+  type UV = { u: number; v: number; h?: number };
+  type Clave = { t: number; u: number; v: number; recto?: boolean };
+  type Viajero = { el: SVGCircleElement; claves: Clave[]; nace: number; dura: number; hueco: number | null };
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const VELOCIDAD = 80; // unidades del embudo por segundo
+  const CADA = 1.5; // segundos entre un punto y el siguiente
+  const formas: Record<string, (u: number, v: number) => [number, number]> = {
+    horizontal: (u, v) => [u, v],
+    vertical: (u, v) => [20 + v * 0.75, 10 + u * 0.72],
+  };
+  const suave = (f: number) => 0.5 - Math.cos(Math.PI * f) / 2;
+  const uno = <T,>(lista: T[]) => lista[Math.floor(Math.random() * lista.length)];
+
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-embudo]')) {
+    const etapas = JSON.parse(fig.dataset.embudo ?? '[]') as UV[][];
+    if (etapas.length < 5) continue;
+    const llevo = etapas[2].filter((p) => !p.h);
+    const no = etapas[2].filter((p) => p.h);
+    const filaU = etapas[4].map((p) => p.u);
+    const svgs = [...fig.querySelectorAll<SVGSVGElement>('svg[data-forma]')];
+
+    let capa: SVGGElement | null = null;
+    let forma: (u: number, v: number) => [number, number] = formas.horizontal;
+    let viajeros: Viajero[] = [];
+    let siguiente = 0;
+    let marcha = 0;
+    let visible = false;
+
+    // El recorrido de un punto, como una lista de paradas con su hora.
+    const recorrido = (): { claves: Clave[]; hueco: number | null } => {
+      const ref = uno(etapas[0]);
+      const paradas: (UV & { recto?: boolean })[] = [{ u: -10, v: ref.v + (Math.random() - 0.5) * 40 }, ref];
+      let hueco: number | null = null;
+      if (Math.random() < 0.55) {
+        paradas.push(uno(etapas[1]));
+        if (Math.random() < 0.3) {
+          paradas.push(uno(no));
+          hueco = paradas.length - 1;
+        } else {
+          paradas.push(uno(llevo), uno(etapas[3]), { u: filaU[0], v: 150 }, { u: 995, v: 150, recto: true });
+        }
+      }
+      const claves: Clave[] = [{ t: 0, ...paradas[0] }];
+      let t = 0;
+      for (let i = 1; i < paradas.length; i++) {
+        const a = paradas[i - 1];
+        const b = paradas[i];
+        const lejos = Math.hypot(b.u - a.u, b.v - a.v);
+        // La fila del plan avanza más despacio y a ritmo constante, como una cola.
+        t += b.recto ? lejos / (VELOCIDAD * 0.4) : Math.max(1.4, lejos / VELOCIDAD);
+        claves.push({ t, u: b.u, v: b.v, recto: b.recto });
+        if (!b.recto) {
+          t += 0.5 + Math.random() * 0.6;
+          claves.push({ t, u: b.u, v: b.v });
+        }
+      }
+      return { claves, hueco: hueco === null ? null : claves.findIndex((c) => c.u === paradas[hueco!].u && c.v === paradas[hueco!].v) };
+    };
+
+    const donde = (claves: Clave[], t: number) => {
+      let i = 0;
+      while (i < claves.length - 2 && claves[i + 1].t <= t) i++;
+      const a = claves[i];
+      const b = claves[i + 1] ?? a;
+      const tramo = b.t - a.t;
+      const f = tramo > 0 ? Math.min(1, Math.max(0, (t - a.t) / tramo)) : 1;
+      const e = b.recto ? f : suave(f);
+      return { u: a.u + (b.u - a.u) * e, v: a.v + (b.v - a.v) * e };
+    };
+
+    const vacia = () => {
+      viajeros.forEach((v) => v.el.remove());
+      viajeros = [];
+    };
+
+    // La capa del flujo va en el dibujo que se ve (horizontal o vertical, según el ancho).
+    const prepara = () => {
+      const svg = svgs.find((s) => s.getBoundingClientRect().width > 0);
+      if (!svg) return false;
+      if (capa?.ownerSVGElement !== svg) {
+        vacia();
+        capa?.remove();
+        capa = document.createElementNS(NS, 'g');
+        capa.setAttribute('class', 'flujo');
+        svg.append(capa);
+        forma = formas[svg.dataset.forma ?? 'horizontal'] ?? formas.horizontal;
+      }
+      return true;
+    };
+
+    const nace = (ahora: number) => {
+      const { claves, hueco } = recorrido();
+      const el = document.createElementNS(NS, 'circle');
+      el.setAttribute('class', 'flujo__p');
+      el.setAttribute('r', '4');
+      el.setAttribute('opacity', '0');
+      capa!.append(el);
+      viajeros.push({ el, claves, nace: ahora, dura: claves[claves.length - 1].t + 1, hueco: hueco === null ? null : claves[hueco].t });
+    };
+
+    const paso = (ms: number) => {
+      marcha = 0;
+      if (!vivo() || !visible || document.hidden) return para();
+      if (!prepara()) return;
+      const ahora = ms / 1000;
+      if (!siguiente) siguiente = ahora;
+      while (ahora >= siguiente) {
+        nace(ahora);
+        siguiente += CADA * (0.75 + Math.random() * 0.5);
+      }
+      viajeros = viajeros.filter((v) => {
+        const t = ahora - v.nace;
+        if (t >= v.dura) {
+          v.el.remove();
+          return false;
+        }
+        const { u, v: vv } = donde(v.claves, t);
+        const [x, y] = forma(u, vv);
+        // Aparece al salir y se apaga al final, sin saltos.
+        const fin = v.dura - t;
+        const op = Math.min(1, t / 0.8, fin);
+        v.el.setAttribute('cx', x.toFixed(1));
+        v.el.setAttribute('cy', y.toFixed(1));
+        v.el.setAttribute('opacity', Math.max(0, op).toFixed(2));
+        if (v.hueco !== null && t >= v.hueco) v.el.classList.add('flujo__p--hueco');
+        return true;
+      });
+      marcha = requestAnimationFrame(paso);
+    };
+
+    const arranca = () => {
+      if (marcha || !vivo() || !visible || document.hidden || !fig.classList.contains('hecho')) return;
+      if (!fig.classList.contains('fluye')) fig.classList.add('fluye');
+      siguiente = 0;
+      marcha = requestAnimationFrame(paso);
+    };
+    function para() {
+      if (marcha) cancelAnimationFrame(marcha);
+      marcha = 0;
+      siguiente = 0;
+      vacia();
+      // Parado o sin movimiento, vuelve el dibujo quieto de siempre.
+      // (Solo si la tiene: quitar una clase que no está también avisa al vigía y daría vueltas sin fin.)
+      if (!vivo() && fig.classList.contains('fluye')) fig.classList.remove('fluye');
+    }
+
+    if (!('IntersectionObserver' in window)) continue;
+    new IntersectionObserver((e) => {
+      visible = e[e.length - 1].isIntersecting;
+      if (visible) arranca();
+      else para();
+    }).observe(fig);
+    document.addEventListener('visibilitychange', () => (document.hidden ? para() : arranca()));
+    // Empieza al acabar la entrada («hecho») y sigue al reanudar el movimiento.
+    new MutationObserver(() => (vivo() ? arranca() : para())).observe(fig, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(() => (vivo() ? arranca() : para())).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  }
 </script>
 
 <style>
@@ -275,5 +442,27 @@ const dos = (n: number) => String(n).padStart(2, '0');
 
   :global(html.mov:not(.pausa)) .investigacion.on:not(.hecho) .fila {
     transition: stroke-dashoffset 0.8s var(--curva) calc(var(--t) + 0.6s);
+  }
+
+  /* --- El flujo (encargo 006): los puntos del dibujo se quedan de fondo y los que viajan van en tinta --- */
+  .investigacion.fluye .p {
+    opacity: 0.3;
+    transition: opacity 1.2s var(--curva);
+  }
+
+  .investigacion.fluye [data-parte].activo .p {
+    opacity: 1;
+  }
+
+  .investigacion :global(.flujo__p) {
+    fill: var(--tinta);
+    transition: fill 0.6s;
+  }
+
+  .investigacion :global(.flujo__p--hueco) {
+    fill: var(--papel);
+    stroke: var(--tinta);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
   }
 </style>

@@ -4,13 +4,8 @@ orden: 2
 tipo: Lenguaje de diseño
 texto: Las reglas de diseño que siguen todas las aplicaciones, para que formen parte de un mismo ecosistema.
 idea: La idea es que todas mis aplicaciones se sientan de la misma casa sin ser iguales. Cada una tiene su color y su escena, pero todas hablan igual y piden el mismo contraste para que se lean bien.
-pasos:
-  - Cada aplicación tiene su propio fichero de diseño, que dice cómo aplica Cristal y qué es solo suyo, como el color o su momento especial.
-  - Antes de tocar una pantalla, la sesión que construye mira la aplicación en marcha, ese fichero y el manual, en ese orden.
-  - Para ver cómo es cada pieza hay una guía visual que se puede tocar, con la aplicación que mejor la tiene de ejemplo.
-  - Cada aplicación pasa tres pruebas de diseño en su comprobación, de voz, de contraste y de lo que está prohibido.
-queHace: Cristal fija lo que es de la casa, como la letra (Google Sans Flex, salvo en la tele, que lleva la suya), la voz y cómo se escriben las cifras y las horas. A cada aplicación le deja su color, su escena y un momento especial propio, como la temperatura que cuenta desde la última vez que abriste Tiempo. Pide un contraste mínimo de 4,5 a 1, medido sobre el punto más claro de la escena y no sobre la media. Y sustituye los avisos alarmistas por la causa y una salida, y las esperas en blanco por el hueco de lo que va a llegar.
-queNoHace: No impone un color común, porque cada aplicación tiene el suyo. Tampoco trae piezas de código hechas, así que cada aplicación lleva las decisiones del manual a su propio código. En las webs de presentación, como esta, no manda más allá de la voz y la accesibilidad. Y no cambia sin mí, porque lo que es gusto lo apruebo yo.
+queHace: Cristal fija lo que comparten todas mis aplicaciones, como la letra o la forma de hablarte, para que se reconozcan como de la misma casa. Pide que, cuando algo falla, la aplicación te diga por qué y qué puedes hacer, sin sustos, y que mientras algo tarda te enseñe el hueco de lo que va a llegar en vez de una pantalla en blanco. Cada aplicación se comprueba antes de salir, y hay una guía con ejemplos que se pueden tocar para ver cómo queda cada pieza.
+queNoHace: No obliga a que todas se vean iguales, y cada una se guarda algo solo suyo, como la temperatura de Tiempo, que al abrirlo sale de la que viste la última vez y llega hasta la de ahora. Tampoco trae piezas hechas para copiar de una aplicación a otra, así que cada una lo lleva a su manera. Y no cambia sin mí, porque lo que es cuestión de gusto lo decido yo.
 punto: Va por la versión 1.6, del 26 de noviembre de 2026. Tiempo, Cuaderno y Finanzas lo siguen, y PersonalOS todavía lleva su propio diseño. De momento el manual no es público.
 ---
 

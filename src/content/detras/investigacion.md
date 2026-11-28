@@ -8,14 +8,14 @@ pasos:
   - Busco referencias de lo que quiero hacer y elijo las que más me gustan, aunque sean de algo mucho más grande.
   - Se miran por dentro con las herramientas que hagan falta, y cada dato dice de dónde sale.
   - Escribo qué me llevo, qué no y qué costaría, con franqueza.
-  - Antes de construir, pruebo la idea en un fichero suelto que se puede tirar.
+  - Antes de construir, pruebo la idea en una maqueta suelta que luego se tira.
   - Con eso hago el plan, y la investigación se queda guardada para la siguiente vez.
-queHace: La investigación deja cada dato con su origen, para poder comprobarlo, y aprende la técnica de las webs y aplicaciones de otros. Mide en vez de suponer, con el peso, los tiempos y cómo va con el procesador frenado como el de un móvil lento.
-queNoHace: No copia el código, las imágenes, los modelos 3D ni las fuentes de pago de nadie. Tampoco sustituye a probar en un móvil de verdad, porque frenar el procesador del ordenador no frena la gráfica. Y no está todo a la vista. Las notas de cada investigación viven en una carpeta privada y las voy contando aquí poco a poco.
+queHace: Me ahorra tropiezos, porque cuando empiezo a construir ya sé qué funciona y lo que cuesta. Lo que se puede medir se mide en vez de suponerlo, como lo que pesa una web o lo que tarda en abrirse en un móvil lento.
+queNoHace: No copia el trabajo de nadie. De otras webs y aplicaciones aprendo cómo están hechas, pero sus imágenes y su código se quedan donde están. Tampoco sustituye a probar en un móvil de verdad, porque simular un móvil lento en el ordenador no es lo mismo. Y las notas de cada investigación las guardo para mí y las voy contando aquí poco a poco.
 punto: Es la forma de empezar cada encargo. La página de créditos, con quién ha hecho cada cosa que uso y con qué licencia, está a medio escribir.
 ---
 
-Yo no he inventado nada. Casi todo lo que hago empieza mirando lo que ya existe, en repos de GitHub, en Reddit, en las guías de Anthropic y en las aplicaciones y webs que me gustan. Lo mío es elegir y juntar.
+Yo no he inventado nada. Casi todo lo que hago empieza mirando lo que ya existe, en proyectos publicados en GitHub, en Reddit, en las guías de Anthropic y en las aplicaciones y webs que me gustan. Lo mío es elegir y juntar.
 
 Esta web es el mejor ejemplo. Antes de escribir una línea, la referencia que más me gustaba, lusion.co, se miró por dentro con una herramienta hecha para eso. Abre la web en el Chrome de mi ordenador y saca su estructura, sus colores, su letra, lo que se mueve y cuánto dura, el 3D y el peso. Así supe que pesaba 12 MB, que pintaba casi medio millón de triángulos en cada fotograma y que llevaba Google Analytics, y pude decidir qué me llevaba y qué no.
 

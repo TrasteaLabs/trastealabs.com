@@ -1,0 +1,73 @@
+---
+// La pista de que hay más abajo (encargo 006): la misma de la portada, una etiqueta y una raya fina que baja
+// despacio. Va al pie de una cabecera que llena la primera pantalla, dentro de su relleno de abajo, así que no
+// pisa texto ni botones. La cabecera tiene que llevar position: relative.
+// Se desvanece en cuanto se empieza a bajar («bajada», scripts/sitio.ts). Sin movimiento la raya se queda quieta.
+// En pantallas táctiles el texto cambia a «Desliza» (sitio.ts, [data-pista]).
+---
+
+<div class="pista etiqueta" aria-hidden="true"><span data-pista>Sigue bajando</span><i class="pista__raya"></i></div>
+
+<style>
+  .pista {
+    position: absolute;
+    right: var(--borde);
+    bottom: clamp(14px, 2.6vh, 26px);
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    color: var(--gris);
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 0.6s;
+  }
+
+  .pista__raya {
+    display: block;
+    width: 1px;
+    height: 30px;
+    background: var(--tinta);
+    transform-origin: top;
+  }
+
+  :global(html.bajada) .pista {
+    opacity: 0;
+  }
+
+  :global(html.mov:not(.pausa)) .pista__raya {
+    animation: pista-baja 2.6s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+  }
+
+  /* La raya crece hacia abajo y luego se recoge hacia abajo, sin salirse de su sitio ni rebotar. */
+  @keyframes pista-baja {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    50% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    50.01% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+
+  /* En una pantalla muy baja (un móvil tumbado) no hay sitio para ella sin pisar nada. */
+  @media (max-height: 32rem) {
+    .pista {
+      display: none;
+    }
+  }
+
+  /* Sin movimiento no se funde: desaparece sin más. */
+  :global(html:not(.mov)) .pista,
+  :global(html.pausa) .pista {
+    transition: none;
+  }
+</style>

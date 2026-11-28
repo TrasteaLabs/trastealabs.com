@@ -7,6 +7,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Tarjeta from '../../components/Tarjeta.astro';
 import Visor from '../../components/Visor.astro';
+import Pista from '../../components/Pista.astro';
 import { apps, transicion, textoEstado, capturasCabecera } from '../../lib/apps';
 import { ultimaVersion, megas } from '../../lib/github';
 
@@ -68,6 +69,7 @@ const ambientes = d.ambientes ?? [];
         ampliable
         transicion={transicion(app)}
       />
+      <Pista />
     </header>
 
     <div class="cuerpo">
@@ -239,7 +241,9 @@ const ambientes = d.ambientes ?? [];
 
 <style>
   /* --- Arriba: el nombre, la idea y la captura --- */
+  /* Llena la primera pantalla y lleva al pie la pista de que hay más abajo (Pista.astro, encargo 006). */
   .cabeza {
+    position: relative;
     display: grid;
     grid-template-columns: 1.15fr 1fr;
     align-items: center;

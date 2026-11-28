@@ -5,13 +5,13 @@
 // figura del material lleva cristal de verdad, contenido y nítido.
 // Las figuras de movimiento se mueven una vez al verse y con «Repetir», con las duraciones y curvas del manual.
 // Sin movimiento (sin «mov», con «pausa» o con «reducir movimiento») se ve el estado final con sus anotaciones.
-// Debajo, los pasos de siempre como pies.
+// Desde el encargo 006 no lleva pasos debajo. Cada lámina dice lo suyo en su pie y lo demás está en «qué hace».
 import Pies from './Pies.astro';
 
 interface Props {
-  pasos: string[];
+  pasos?: string[];
 }
-const { pasos } = Astro.props;
+const { pasos = [] } = Astro.props;
 
 // Puntos repartidos con una semilla fija, para que el dibujo salga siempre igual.
 let semilla = 11;
@@ -78,7 +78,7 @@ const lineas = (x: number) => [
           <text class="nota" x="240" y="200" text-anchor="middle">21:40</text>
         </svg>
       </div>
-      <p class="lamina__pie">Detrás de cada pantalla hay siempre una escena quieta que cambia con el dato.</p>
+      <p class="lamina__pie">La misma pantalla por la mañana y por la noche. Lo que cambia es la luz de detrás, con un fundido.</p>
     </div>
 
     <!-- Fig. 02 · El material: la única con cristal de verdad -->
@@ -210,7 +210,7 @@ const lineas = (x: number) => [
     </div>
   </div>
 
-  <figcaption><Pies pasos={pasos} /></figcaption>
+  {pasos.length > 0 && <figcaption><Pies pasos={pasos} /></figcaption>}
 </figure>
 
 <script>

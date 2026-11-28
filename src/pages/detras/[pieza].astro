@@ -12,6 +12,7 @@ import EsquemaBecario from '../../components/esquemas/Becario.astro';
 import EsquemaCristal from '../../components/esquemas/Cristal.astro';
 import EsquemaConsumo from '../../components/esquemas/Consumo.astro';
 import EsquemaInvestigacion from '../../components/esquemas/Investigacion.astro';
+import Pista from '../../components/Pista.astro';
 
 export async function getStaticPaths() {
   const lista = await piezas();
@@ -31,6 +32,7 @@ const queHace = d.queHace ?? '';
 const queNoHace = d.queNoHace ?? '';
 const repoCorto = d.codigo?.replace('https://github.com/', '');
 // El esquema animado de «Cómo funciona» de cada pieza (components/esquemas/). Lleva los pasos como pies.
+// Cristal no lleva pasos desde el encargo 006: sus láminas ya cuentan cada cosa con su pie.
 const esquemas: Record<string, any> = {
   becario: EsquemaBecario,
   cristal: EsquemaCristal,
@@ -50,6 +52,7 @@ const Esquema = esquemas[pieza.id];
       </p>
       <h1>{d.nombre}</h1>
       <p class="cabeza__idea">{d.idea}</p>
+      <Pista />
     </header>
 
     <div class="cuerpo">
@@ -59,7 +62,7 @@ const Esquema = esquemas[pieza.id];
       </section>
 
       {
-        pasos.length > 0 && (
+        (Esquema || pasos.length > 0) && (
           <section class="bloque" aria-labelledby="como" data-entra>
             <h2 id="como" class="rotulo etiqueta">Cómo funciona</h2>
             {Esquema ? (
@@ -126,7 +129,11 @@ const Esquema = esquemas[pieza.id];
 
 <style>
   /* --- Arriba: el número, el tipo, el nombre grande y la idea. Sin captura: aquí manda el texto. --- */
+  /* La cabecera llena la primera pantalla y lleva al pie la pista de que hay más abajo (encargo 006). */
   .cabeza {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
     container-type: inline-size;
     padding: calc(var(--cabecera) + clamp(3rem, 12vh, 8rem)) var(--borde) clamp(3.5rem, 10vh, 6.5rem);
   }

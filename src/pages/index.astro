@@ -97,7 +97,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
       {
         detras.map((f, i) => (
           <li>
-            <a class="fila" href="/proyecto/" data-entra>
+            <a class="fila" href={`/proyecto/#${f.id}`} data-entra>
               <span class="etiqueta fila__n">{dos(i + 1)}</span>
               <b>{f.nombre}</b>
               <span class="etiqueta fila__tipo">{f.tipo}</span>

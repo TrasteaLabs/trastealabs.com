@@ -47,15 +47,6 @@
   --rapido: 160ms;
   --normal: 300ms;
   --lento: 500ms;
-
-  /* PROVISIONAL: nombres de la primera versión, hasta que cada página pase al aspecto nuevo. */
-  --cal: var(--papel);
-  --cal-hondo: var(--marco);
-  --tinta-2: var(--gris);
-  --t-gigante: var(--t-nombre);
-  --t-display: var(--t-titulo);
-  --r-l: 18px;
-  --curva-estandar: var(--curva);
 }
 
 *,

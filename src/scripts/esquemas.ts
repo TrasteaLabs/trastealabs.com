@@ -57,6 +57,23 @@ for (const fig of figuras) {
   }
 }
 
+// --- Parar el movimiento a mitad ---
+// Al pulsar «Parar el movimiento», lo que estaba entrando salta a su estado final (las transiciones ya
+// lanzadas no se cortan solas al cambiar el CSS).
+new MutationObserver(() => {
+  if (!clases.contains('pausa')) return;
+  for (const fig of figuras) {
+    for (const a of fig.getAnimations({ subtree: true })) {
+      try {
+        a.finish();
+      } catch {
+        a.cancel();
+      }
+    }
+    if (fig.classList.contains('on')) fig.classList.add('hecho');
+  }
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
 // --- Entrar al llegar ---
 // Al acabar la entrada («hecho», a los data-dura milisegundos) se quitan sus retardos, para que encender
 // una parte con los pies responda al momento.

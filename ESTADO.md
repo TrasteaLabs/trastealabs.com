@@ -1,24 +1,25 @@
 # Estado del proyecto
 
-Actualizado: 28-11-2026
+Actualizado: 28-11-2026 (encargo 004)
 
 ## Encargo en curso
-003-detras-y-blog · fase: entregado
+004-animaciones-detras · fase: entregado
 
-Entrega en `docs/encargos/003-detras-y-blog/entrega.md`. Vuelta atrás: etiqueta `antes-003`.
+Entrega en `docs/encargos/004-animaciones-detras/entrega.md`. Vuelta atrás: etiqueta `antes-004`.
 
 ## Qué hay hecho
 - **Web publicada en https://trastealabs.com** con el rediseño del 28-11-2026. Fondo blanco roto, letra fina y puntos de fondo. Portada con carga y contador, logo de puntos, las cuatro aplicaciones y «Lo que hay detrás». Catálogo, páginas de aplicación (Tiempo con descarga), sobre mí, el proyecto, privacidad y el 404.
 - **«Lo que hay detrás».** Becario, Cristal, Consumo e Investigación tienen su página en `/detras/<pieza>/`, salida de la colección `src/content/detras/`. Las filas de la portada y de `/proyecto/` llevan a ellas.
+- **Esquemas de «cómo funciona».** Cada página de «detrás» y la entrada del blog llevan un dibujo animado hecho a mano (`src/components/esquemas/`, `src/scripts/esquemas.ts`), con los pasos como pies que se pulsan.
 - **Blog** en `/blog/`, con «Blog» en el menú y el pie, la primera entrada («Cómo se ha hecho esta web») y el canal `/rss.xml`.
-- **Capturas.** Tarjeta apaisada común y visor que abre el móvil en grande (`Tarjeta.astro`, `Visor.astro`). Tiempo con capturas a 720 px, widgets y «Ambientes».
-- `check` en verde (31 tests): colecciones, sin red hacia GitHub, sin peticiones a otros dominios, voz, enlaces, textos aprobados, «detrás», blog y RSS.
+- **Capturas.** Tarjeta apaisada común y visor que abre el móvil en grande con un zoom suave (`Tarjeta.astro`, `Visor.astro`). La tarjeta de cada aplicación lleva las mismas capturas en la portada, el catálogo y su página, y viaja entre ellas. Tiempo con capturas a 720 px, widgets y «Ambientes».
+- `check` en verde (38 tests): colecciones, sin red hacia GitHub, sin peticiones a otros dominios, voz, enlaces, textos aprobados, «detrás», blog y RSS.
 - Cloudflare (Worker `trastealabs`) publica cada push a `main`. «Usar siempre HTTPS» está activado.
 
 ## Pendiente
 - Del usuario:
-  - Leer los textos nuevos del 003, que son borradores (la lista, página por página, está en su entrega).
-  - Mirar la web en el móvil (carga, logo de puntos, fluidez al bajar y el visor de capturas).
+  - Leer los textos nuevos del 003 y los rótulos nuevos del 004 (las listas están en sus entregas).
+  - Mirar en el móvil los esquemas animados y el viaje de la tarjeta de Tiempo de la portada a su página.
   - Leer la «idea» de Finanzas y la frase nueva de Privacidad, que son borradores del 002.
   - Decidir si se quiere `www` redirigiendo a la dirección sin `www`.
   - Decir si Finanzas apunta los pagos leyendo el aviso del banco.

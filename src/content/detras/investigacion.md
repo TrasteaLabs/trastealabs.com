@@ -27,6 +27,6 @@ Esta web es el mejor ejemplo. Antes de escribir una línea, la referencia que m�
 
 Lo mismo con la letra. Se compararon doce candidatas libres con el logo al lado, mirando que tuvieran todos los signos del español y cuánto pesaban. No me convenció ninguna, y de una segunda hoja con otras doce salió Manrope, la que estás leyendo.
 
-No es solo para el diseño. Lo que Cuaderno cuenta sobre el desarrollo de un bebé sale de guías oficiales de salud y de estudios reconocidos, y antes de rehacer el panel de [Consumo](/detras/consumo/) se contó a mano lo que gastaban las sesiones para ver dónde fallaba.
+Fuera del diseño hago lo mismo. Lo que Cuaderno cuenta sobre el desarrollo de un bebé sale de guías oficiales de salud y de estudios reconocidos, y antes de rehacer el panel de [Consumo](/detras/consumo/) se contó a mano lo que gastaban las sesiones para ver dónde fallaba.
 
 Y aquí lo voy contando. La primera entrada del [blog](/blog/) cuenta cómo se ha hecho esta web, con lo que se investigó antes de cada paso.

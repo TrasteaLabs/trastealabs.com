@@ -27,7 +27,7 @@ export const GET: APIRoute = async ({ site }) => {
     <title>Trastea Labs · Blog</title>
     <link>${url('/blog/')}</link>
     <atom:link href="${url('/rss.xml')}" rel="self" type="application/rss+xml" />
-    <description>Lo que voy construyendo con la inteligencia artificial, contado por Álvaro García desde Córdoba.</description>
+    <description>Lo que voy construyendo con la inteligencia artificial y lo que aprendo por el camino. Desde Córdoba y en castellano.</description>
     <language>es-ES</language>
     <lastBuildDate>${ultima.toUTCString()}</lastBuildDate>
 ${items}

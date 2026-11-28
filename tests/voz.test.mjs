@@ -12,6 +12,7 @@ test('las reglas cazan un texto malo de ejemplo', () => {
     'Hecho con cariño en Córdoba.',
     'Descubre la nueva forma de ver el tiempo.',
     'No es solo una aplicación, es una forma de vida.',
+    'No es solo para el diseño. Lo que cuenta es otra cosa.',
     'Cargando…',
     '¡Ups! Algo ha ido mal.',
     'Llegará pronto a la tienda.',

@@ -23,7 +23,7 @@ El plan era una web cuidada con una sola pieza en 3D, el símbolo de Trastea Lab
   <figcaption>La primera versión, del 27 de noviembre. Fondo crema, titular grande y el símbolo en 3D.</figcaption>
 </figure>
 
-Se construyó y se publicó la misma tarde del 27 de noviembre. Funcionaba y sacaba buena nota en las pruebas de velocidad. Pero al verla publicada no me gustó. El fondo crema me parecía demasiado de inteligencia artificial, el titular enorme y las tarjetas me sobraban, y la sentía muy estática.
+Se construyó y se publicó la misma tarde del 27 de noviembre. Funcionaba, y en Lighthouse, la prueba de Google para webs, sacaba 100 en accesibilidad y casi 90 en velocidad en el móvil. Pero al verla publicada no me gustó. El fondo crema me parecía demasiado de inteligencia artificial, el titular enorme y las tarjetas me sobraban, y la sentía muy estática.
 
 ## El rediseño
 
@@ -54,7 +54,7 @@ La revisión del rediseño cazó un fallo que yo no habría visto. Al pulsar «P
 
 ## Lo que no salió a la primera
 
-Lo último antes de este blog fue el visor de capturas. En la página de cada aplicación, al pulsar una captura, el móvil crece hasta el centro y dentro se pasan todas. La primera versión iba a tirones, porque el fondo de detrás se desenfocaba mientras el móvil crecía y desenfocar algo que se mueve cuesta mucho. Se quitó el desenfoque, la imagen se prepara antes de empezar y ahora va fluido.
+Lo último antes de este blog fue el visor de capturas. En la página de cada aplicación, al pulsar una captura, el móvil crece hasta el centro y dentro se pasan todas. La primera versión iba a tirones, porque el fondo de detrás se desenfocaba mientras el móvil crecía y desenfocar algo que se mueve cuesta mucho. Se quitó el desenfoque, la imagen se prepara antes de empezar y en el ordenador ya va mucho más fluido. En el móvil todavía tengo que probarlo.
 
 Lo curioso es que [Cristal](/detras/cristal/), el lenguaje de diseño de mis aplicaciones, ya tiene esa regla. Lo que se desenfoca no se mueve. Me la salté en mi propia web y el visor me lo recordó.
 

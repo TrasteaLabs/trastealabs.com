@@ -9,8 +9,8 @@ pasos:
   - Junta todo lo que pertenece al mismo trabajo, también lo que se ha encargado a otras sesiones, y cuenta cada respuesta una sola vez.
   - Pesa cada modelo según lo que cuesta y lo compara con el límite de la semana.
   - La tarjeta lo enseña con las mismas reglas de Cristal que el resto de mis cosas.
-queHace: Me ayuda a repartir el uso de la semana entre proyectos sin llevarme sustos. De un vistazo sé cuánto se está llevando lo que tengo entre manos, cuánto me queda y cuándo se renueva, y si los datos se han quedado viejos me lo dice. Así decido a tiempo si sigo o si dejo algo para otro día.
-queNoHace: No habla de dinero, porque pago una cuota fija y lo que se acaba es el uso de la semana. No enseña nada de lo que hablo con la inteligencia artificial, solo cifras. Y no guarda lo de semanas pasadas, así que no sirve para comparar un mes con otro.
+queHace: Me dice cuánto llevo gastado del uso de la semana y cuánto me queda. Veo qué parte se lleva cada proyecto y cuándo se renueva, y si los datos están desactualizados me avisa. Con eso decido si sigo con algo o lo dejo para otro día.
+queNoHace: No mide dinero, porque pago una cuota fija. Lo que se gasta es el uso de la semana. Tampoco enseña nada de lo que hablo con la inteligencia artificial, solo cifras. Y no guarda las semanas anteriores, así que no sirve para comparar un mes con otro.
 punto: Va por la versión 0.4 y lo tengo abierto mientras trabajo. De momento el código no es público.
 ---
 

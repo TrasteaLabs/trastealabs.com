@@ -11,7 +11,7 @@ interface Props {
   colorTema?: string;
 }
 
-const { titulo, descripcion, colorTema = '#f4eee2' } = Astro.props;
+const { titulo, descripcion, colorTema = '#ebebe7' } = Astro.props;
 const tituloCompleto = titulo === 'Trastea Labs' ? titulo : `${titulo} · Trastea Labs`;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 ---

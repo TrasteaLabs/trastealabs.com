@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Giro from '../components/Giro.astro';
 import { apps, transicion, textoEstado } from '../lib/apps';
 
 const lista = await apps();
@@ -17,7 +16,7 @@ const titular = `${mayuscula(numero(lista.length))} ${lista.length === 1 ? 'apli
 >
   <section id="primera" class="portada envoltura">
     <div class="portada__simbolo">
-      <Giro />
+      <img src="/logo/trastea-simbolo-color.svg" alt="" width="295" height="295" />
     </div>
     <div class="portada__texto">
       <h1 class="portada__titulo">Hago en casa las aplicaciones que necesito</h1>

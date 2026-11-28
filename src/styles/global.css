@@ -3,7 +3,7 @@
 @font-face {
   font-family: 'Manrope';
   src: url('/fuentes/manrope-latin.woff2') format('woff2');
-  font-weight: 300 600;
+  font-weight: 200 800;
   font-style: normal;
   font-display: swap;
 }
@@ -11,44 +11,51 @@
 @font-face {
   font-family: 'Geist Mono';
   src: url('/fuentes/geist-mono-latin.woff2') format('woff2');
-  font-weight: 450;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
   /* Color (DESIGN.md) */
-  --cal: #f4eee2;
-  --cal-hondo: #ebe3d3;
-  --tinta: #1f2430;
-  --tinta-2: #555a64; /* texto secundario sobre cal, 6:1 */
-  --olivo: #7c8b4a; /* detalles y texto grande */
-  --albero: #e3a93c; /* acento, nunca texto sobre claro */
-  --linea: color-mix(in srgb, var(--tinta) 14%, transparent);
+  --papel: #ebebe7;
+  --tinta: #15171c;
+  --gris: #666763; /* texto secundario sobre papel, 4,8:1 */
+  --gris-hondo: #585955; /* lo mismo sobre el fondo del marco */
+  --marco: #dcdcd7;
+  --olivo: #7a8a48; /* solo detalle */
+  --albero: #e0a83a; /* solo detalle, nunca texto sobre claro */
+  --linea: rgb(21 23 28 / 0.16);
 
   /* Letra */
   --letra: 'Manrope', ui-sans-serif, system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
   --mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  --t-gigante: clamp(3rem, 1.5rem + 5.4vw, 7.5rem);
-  --t-display: clamp(2.6rem, 1.5rem + 4.6vw, 6rem);
-  --t-titulo: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
-  --t-sub: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
-  --t-entrada: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  --t-nombre: clamp(3rem, 8.5vw, 8rem); /* nombres de aplicación, en 200 */
+  --t-grande: clamp(1.7rem, 4.3vw, 4rem); /* el texto grande de la portada */
+  --t-titulo: clamp(2.2rem, 5.6vw, 5rem); /* titulares de las páginas interiores */
+  --t-sub: clamp(1.3rem, 1.05rem + 1vw, 1.9rem);
+  --t-entrada: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
 
   /* Forma y espacio */
-  --r-s: 10px;
-  --r-m: 14px;
-  --r-l: 18px;
-  --borde: clamp(1rem, 0.4rem + 2.6vw, 3rem);
-  --ancho: 92rem;
-  --cabecera: 4.5rem;
+  --borde: clamp(18px, 4vw, 44px);
+  --ancho: 110rem;
+  --cabecera: 5.25rem;
 
   /* Movimiento: arranca rápido y frena largo */
-  --curva: cubic-bezier(0.23, 1, 0.32, 1);
-  --curva-estandar: cubic-bezier(0.2, 0, 0, 1);
+  --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --curva-linea: cubic-bezier(0.6, 0, 0.2, 1);
   --rapido: 160ms;
-  --normal: 280ms;
-  --lento: 400ms;
+  --normal: 300ms;
+  --lento: 500ms;
+
+  /* PROVISIONAL: nombres de la primera versión, hasta que cada página pase al aspecto nuevo. */
+  --cal: var(--papel);
+  --cal-hondo: var(--marco);
+  --tinta-2: var(--gris);
+  --t-gigante: var(--t-nombre);
+  --t-display: var(--t-titulo);
+  --r-l: 18px;
+  --curva-estandar: var(--curva);
 }
 
 *,
@@ -58,6 +65,7 @@
 }
 
 html {
+  background: var(--papel);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--cabecera) + 1rem);
@@ -65,23 +73,23 @@ html {
 
 body {
   margin: 0;
-  background: var(--cal);
   color: var(--tinta);
   font-family: var(--letra);
   font-size: 1.0625rem;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.6;
-  font-size-adjust: from-font;
   font-feature-settings: 'kern';
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 main {
   flex: 1;
+  position: relative;
 }
 
 img,
@@ -95,7 +103,7 @@ h1,
 h2,
 h3 {
   font-weight: 300;
-  line-height: 1.02;
+  line-height: 1.05;
   letter-spacing: -0.035em;
   margin: 0;
   text-wrap: balance;
@@ -113,39 +121,71 @@ p {
 a {
   color: inherit;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.22em;
   transition: text-decoration-color var(--rapido) var(--curva), color var(--rapido) var(--curva);
 }
 
 @media (hover: hover) {
   a:hover {
-    text-decoration-color: var(--albero);
+    text-decoration-color: var(--olivo);
   }
 }
 
 :focus-visible {
   outline: 2px solid var(--tinta);
-  outline-offset: 2px;
+  outline-offset: 3px;
   border-radius: 4px;
 }
 
 .oscuro :focus-visible {
-  outline-color: var(--cal);
+  outline-color: var(--papel);
 }
 
 ::selection {
-  background: var(--albero);
-  color: var(--tinta);
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+/* El lienzo de los puntos: fijo, detrás de todo y decorativo. */
+.lienzo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  z-index: -1;
+  pointer-events: none;
 }
 
 /* Etiqueta pequeña en mayúsculas, la de la mono */
 .etiqueta {
   font-family: var(--mono);
-  font-size: 0.75rem;
-  font-weight: 450;
-  letter-spacing: 0.08em;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  line-height: 1.4;
+  line-height: 1.5;
+}
+
+/* Rótulo de sección: etiqueta gris con una raya delante */
+.rotulo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+  color: var(--gris);
+}
+
+.rotulo::before {
+  content: '';
+  flex: none;
+  width: 34px;
+  height: 1px;
+  background: var(--gris);
+}
+
+.secundario {
+  color: var(--gris);
 }
 
 .envoltura {
@@ -173,7 +213,7 @@ a {
   top: -4rem;
   z-index: 20;
   background: var(--tinta);
-  color: var(--cal);
+  color: var(--papel);
   padding: 0.6rem 1rem;
   border-radius: 999px;
   text-decoration: none;
@@ -186,48 +226,31 @@ a {
 /* Botones en píldora. Al pulsar se hunden un poco. */
 .boton {
   --fondo: var(--tinta);
-  --texto: var(--cal);
+  --texto: var(--papel);
   display: inline-flex;
   align-items: center;
-  gap: 0.6em;
+  gap: 0.7em;
   min-height: 3rem;
-  padding: 0.75rem 1.4rem;
+  padding: 0.75rem 1.5rem;
   border: 1px solid var(--fondo);
   border-radius: 999px;
   background: var(--fondo);
   color: var(--texto);
-  font: 500 1rem/1.2 var(--letra);
-  letter-spacing: -0.01em;
+  font: 400 1rem/1.2 var(--letra);
+  letter-spacing: -0.005em;
   text-decoration: none;
   cursor: pointer;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  transition: scale var(--rapido) var(--curva), background-color var(--normal) var(--curva), color var(--normal) var(--curva);
-}
-
-.boton::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: currentColor;
-  opacity: 0;
-  z-index: -1;
-  transition: opacity var(--rapido) var(--curva);
+  transition: scale var(--lento) var(--curva), background-color var(--normal) var(--curva), color var(--normal) var(--curva);
 }
 
 @media (hover: hover) {
-  .boton:hover::after {
-    opacity: 0.08;
+  .boton:hover {
+    scale: 1.03;
   }
 }
 
 .boton:active {
   scale: 0.97;
-}
-
-.boton:active::after {
-  opacity: 0.1;
 }
 
 .boton--hueco {
@@ -237,13 +260,96 @@ a {
 }
 
 .boton .flecha {
-  transition: translate var(--normal) var(--curva);
+  transition: translate var(--lento) var(--curva);
 }
 
 @media (hover: hover) {
   .boton:hover .flecha {
     translate: 0.2em 0;
   }
+}
+
+/* Enlace de etiqueta con raya debajo, el de «Su historia →» */
+.ir {
+  display: inline-flex;
+  gap: 10px;
+  padding-bottom: 5px;
+  color: var(--tinta);
+  text-decoration: none;
+  border-bottom: 1px solid var(--tinta);
+}
+
+.ir span {
+  transition: translate var(--lento) var(--curva);
+}
+
+@media (hover: hover) {
+  a:hover > .ir span,
+  .ir:hover span {
+    translate: 5px 0;
+  }
+}
+
+/* Estado de una aplicación: un punto y su texto */
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.estado::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gris);
+}
+
+.estado--ok::before {
+  background: var(--olivo);
+}
+
+/* El marco de móvil de las capturas. Dentro va la captura o, si aún no hay, el nombre. */
+.marco {
+  position: relative;
+  display: block;
+  height: min(72vh, 640px);
+  aspect-ratio: 9 / 19;
+  border-radius: 34px;
+  overflow: hidden;
+  background: var(--marco);
+  box-shadow: 0 40px 80px -40px rgb(21 23 28 / 0.45), 0 0 0 1px rgb(21 23 28 / 0.06);
+}
+
+.marco > * {
+  position: absolute;
+  inset: -8% 0;
+  display: grid;
+  place-items: center;
+  transform: translateY(var(--y, 0px));
+}
+
+.marco img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.marco__hueco {
+  align-content: center;
+  text-align: center;
+  line-height: 1.8;
+  color: var(--gris-hondo);
+}
+
+.marco__hueco b {
+  display: block;
+  font: 200 2.75rem / 1.3 var(--letra);
+  letter-spacing: -0.04em;
+  text-transform: none;
+  color: var(--tinta);
 }
 
 /* Texto largo, para leer */
@@ -259,8 +365,8 @@ a {
 
 .prosa h2 {
   font-size: var(--t-sub);
-  margin: 2.2em 0 0.7em;
-  letter-spacing: -0.025em;
+  margin: 2.4em 0 0.7em;
+  letter-spacing: -0.03em;
   line-height: 1.15;
 }
 
@@ -275,47 +381,51 @@ a {
 }
 
 .prosa li::marker {
-  color: var(--tinta-2);
-}
-
-.secundario {
-  color: var(--tinta-2);
+  color: var(--gris);
 }
 
 /* Páginas de texto (sobre mí, el proyecto, privacidad) */
 .texto-cabeza {
-  padding-top: calc(var(--cabecera) + clamp(2rem, 6vw, 5rem));
-  padding-bottom: clamp(2.5rem, 6vw, 5rem);
+  padding-top: calc(var(--cabecera) + clamp(3rem, 12vh, 8rem));
+  padding-bottom: clamp(3rem, 9vh, 6rem);
 }
 
 .texto-cabeza h1 {
-  font-size: var(--t-display);
-  max-width: 15ch;
-  margin-top: 1.2rem;
+  font-size: var(--t-titulo);
+  font-weight: 200;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  max-width: 14ch;
+  margin-top: 1.75rem;
 }
 
 .texto-cabeza .entrada {
   font-size: var(--t-sub);
-  font-weight: 300;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  max-width: 32ch;
-  margin-top: clamp(1.25rem, 3vw, 2rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  max-width: 34ch;
+  margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
 }
 
 .texto-cuerpo {
   display: grid;
   gap: 1rem;
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--linea);
+}
+
+.texto-cuerpo > * {
+  min-width: 0;
 }
 
 @media (min-width: 60rem) {
   .texto-cuerpo {
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(1.5rem, 4vw, 4rem);
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 20px;
   }
 
   .texto-cuerpo > .prosa {
-    grid-column: 2;
+    grid-column: 4 / 13;
   }
 }
 
@@ -327,39 +437,37 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
 }
 
-/* Aparecer al entrar en pantalla, solo si se permite el movimiento y el navegador lo sabe hacer sin JavaScript */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .aparece {
-      animation: aparece linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-  }
+/* Entrar al llegar. Solo con JavaScript y con el movimiento permitido (clase «mov» en <html>);
+   sin eso, todo está a la vista desde el principio. Lo enciende src/scripts/sitio.ts. */
+html.mov [data-entra] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s, transform 1.1s var(--curva);
+  transition-delay: calc(var(--k, 0) * 90ms);
+}
 
+html.mov [data-entra].on {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
 
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation-duration: 280ms;
-    animation-timing-function: var(--curva-estandar);
+    animation-duration: 320ms;
+    animation-timing-function: var(--curva);
   }
 
   ::view-transition-group(*) {
-    animation-duration: 520ms;
+    animation-duration: 620ms;
     animation-timing-function: var(--curva);
-  }
-}
-
-@keyframes aparece {
-  from {
-    opacity: 0;
-    translate: 0 1.5rem;
   }
 }
 
@@ -372,10 +480,13 @@ a {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
   }
 
+  .boton:hover,
   .boton:active {
     scale: none;
   }

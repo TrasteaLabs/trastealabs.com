@@ -3,6 +3,7 @@
 // (el lienzo de Base.astro; aquí está el logo de verdad, que se ve sin JavaScript o sin movimiento).
 // Los textos los eligió Álvaro uno a uno sobre la prueba aprobada y no se reescriben.
 import Base from '../layouts/Base.astro';
+import Tarjeta from '../components/Tarjeta.astro';
 import { apps, transicion, textoEstadoLargo } from '../lib/apps';
 import { detras } from '../lib/sitio';
 
@@ -63,24 +64,13 @@ const dos = (n: number) => String(n).padStart(2, '0');
                 <span aria-hidden="true">→</span>
               </a>
             </div>
-            <div class="marco" data-paralaje style={`view-transition-name:${transicion(app)}`}>
-              {d.capturas.length > 0 ? (
-                <div>
-                  <img
-                    src={d.capturas[0].src}
-                    alt={d.capturas[0].alt}
-                    width={d.capturas[0].ancho}
-                    height={d.capturas[0].alto}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              ) : (
-                <div class="marco__hueco etiqueta" aria-hidden="true">
-                  <b>{d.nombre}</b>captura en camino
-                </div>
-              )}
-            </div>
+            <Tarjeta
+              capturas={d.capturas.slice(0, 1)}
+              nombre={d.nombre}
+              color={d.color}
+              paralaje
+              transicion={transicion(app)}
+            />
           </article>
         );
       })
@@ -378,10 +368,6 @@ const dos = (n: number) => String(n).padStart(2, '0');
     margin-top: 26px;
   }
 
-  .app .marco {
-    justify-self: center;
-  }
-
   :global(html.mov) .app__txt > * {
     opacity: 0;
     transform: translateY(34px);
@@ -401,14 +387,14 @@ const dos = (n: number) => String(n).padStart(2, '0');
     --k: 3;
   }
 
-  :global(html.mov) .app .marco {
+  :global(html.mov) .app :global(.marco) {
     opacity: 0;
     transform: translateY(90px);
     transition: opacity 1s, transform 1.4s var(--curva);
   }
 
   :global(html.mov) .app:global(.on) .app__txt > *,
-  :global(html.mov) .app:global(.on) .marco {
+  :global(html.mov) .app:global(.on) :global(.marco) {
     opacity: 1;
     transform: none;
   }
@@ -528,11 +514,6 @@ const dos = (n: number) => String(n).padStart(2, '0');
 
     .app:nth-of-type(even) .app__txt {
       order: 0;
-    }
-
-    .app .marco {
-      height: 64vh;
-      border-radius: 26px;
     }
 
     .fila {

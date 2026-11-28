@@ -1,6 +1,7 @@
 ---
 // El catálogo: una fila por aplicación, con su marco en pequeño, su lema y por qué la hice. Cada fila lleva a su página.
 import Base from '../../layouts/Base.astro';
+import Tarjeta from '../../components/Tarjeta.astro';
 import { apps, transicion, textoEstado } from '../../lib/apps';
 
 const lista = await apps();
@@ -28,24 +29,15 @@ const dos = (n: number) => String(n).padStart(2, '0');
         return (
           <li>
             <a class="fila" href={`/apps/${app.id}/`} data-entra>
-              <span class="marco marco--mini" style={`view-transition-name:${transicion(app)}`}>
-                {d.capturas.length > 0 ? (
-                  <span>
-                    <img
-                      src={d.capturas[0].src}
-                      alt=""
-                      width={d.capturas[0].ancho}
-                      height={d.capturas[0].alto}
-                      loading={i === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                    />
-                  </span>
-                ) : (
-                  <span class="marco__hueco etiqueta" aria-hidden="true">
-                    <b>{d.nombre}</b>
-                  </span>
-                )}
-              </span>
+              <Tarjeta
+                capturas={d.capturas.slice(0, 1)}
+                nombre={d.nombre}
+                color={d.color}
+                mini
+                adorno
+                urgente={i === 0}
+                transicion={transicion(app)}
+              />
               <span class="fila__cabeza">
                 <span class="fila__meta etiqueta">
                   <span>
@@ -106,20 +98,9 @@ const dos = (n: number) => String(n).padStart(2, '0');
   }
 
   /* El marco de la portada, en pequeño. Sin captura lleva solo el nombre. */
-  .marco--mini {
-    height: clamp(11rem, 30vh, 17rem);
-    border-radius: 18px;
-    box-shadow: 0 24px 40px -28px rgb(21 23 28 / 0.45), 0 0 0 1px rgb(21 23 28 / 0.06);
+  .fila :global(.marco--mini) {
+    width: clamp(11rem, 20vw, 17rem);
     transition: transform 0.9s var(--curva);
-  }
-
-  .marco--mini > * {
-    inset: 0;
-  }
-
-  .marco--mini :global(b) {
-    font-size: 0.9375rem;
-    letter-spacing: -0.02em;
   }
 
   .fila__cabeza,
@@ -177,7 +158,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
       transform: translateX(14px);
     }
 
-    .fila:hover .marco--mini {
+    .fila:hover :global(.marco--mini) {
       transform: translateY(-8px);
     }
   }
@@ -193,15 +174,10 @@ const dos = (n: number) => String(n).padStart(2, '0');
       gap: 20px;
     }
 
-    .marco--mini {
+    .fila :global(.marco--mini) {
       grid-column: 2;
       grid-row: 1;
-      height: 9.5rem;
-      border-radius: 14px;
-    }
-
-    .marco--mini :global(b) {
-      font-size: 0.75rem;
+      width: 8.5rem;
     }
 
     .fila__cabeza {

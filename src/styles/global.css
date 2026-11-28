@@ -319,34 +319,90 @@ html.intro.con-carga {
   background: var(--olivo);
 }
 
-/* El marco de móvil de las capturas. Dentro va la captura o, si aún no hay, el nombre. */
+/* La tarjeta de las capturas (components/Tarjeta.astro). Apaisada y siempre igual. Dentro va el móvil entero,
+   una pieza suelta como el widget o, si aún no hay captura, el nombre de la aplicación. */
 .marco {
   position: relative;
-  display: block;
-  height: min(72vh, 640px);
-  aspect-ratio: 9 / 19;
-  border-radius: 34px;
-  overflow: hidden;
-  background: var(--marco);
-  box-shadow: 0 40px 80px -40px rgb(21 23 28 / 0.45), 0 0 0 1px rgb(21 23 28 / 0.06);
-}
-
-.marco > * {
-  position: absolute;
-  inset: -8% 0;
   display: grid;
   place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  container-type: size;
+  border-radius: clamp(18px, 2.2vw, 30px);
+  overflow: hidden;
+  background: radial-gradient(
+    130% 100% at 14% 0%,
+    color-mix(in oklab, var(--tinte, var(--marco)) 20%, var(--marco)) 0%,
+    var(--marco) 64%
+  );
+  box-shadow: inset 0 0 0 1px rgb(21 23 28 / 0.05);
+}
+
+.marco--dos {
+  grid-template-columns: auto auto;
+  place-content: center;
+  gap: 7cqw;
+}
+
+.marco > :not(.marco__pie) {
   transform: translateY(var(--y, 0px));
 }
 
-.marco img {
+.marco--dos > .movil:first-child {
+  transform: translateY(calc(var(--y, 0px) - 3cqh));
+}
+
+.marco--dos > .movil:nth-child(2) {
+  transform: translateY(calc(var(--y, 0px) + 5cqh));
+}
+
+/* El móvil: la captura entera, con un canto fino. */
+.movil {
+  display: block;
+  height: 84cqh;
+  aspect-ratio: var(--forma, 9 / 20);
+  border-radius: 9.5% / 4.3%;
+  overflow: hidden;
+  background: #0f1114;
+  box-shadow: 0 0 0 3px #0f1114, 0 0 0 4px rgb(255 255 255 / 0.2), 0 30px 50px -30px rgb(21 23 28 / 0.6);
+}
+
+.marco--dos > .movil {
+  height: 78cqh;
+}
+
+.movil img {
+  display: block;
   width: 100%;
   height: 100%;
   max-width: none;
   object-fit: cover;
 }
 
+/* Una pieza que no es una pantalla entera, como el widget. */
+.pieza {
+  display: block;
+  width: 72cqw;
+  border-radius: clamp(12px, 1.5vw, 22px);
+  overflow: hidden;
+  box-shadow: 0 30px 50px -30px rgb(21 23 28 / 0.6);
+}
+
+.pieza img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.marco__pie {
+  position: absolute;
+  left: clamp(12px, 1.5vw, 20px);
+  bottom: clamp(10px, 1.3vw, 16px);
+  color: var(--gris-hondo);
+}
+
 .marco__hueco {
+  display: grid;
   align-content: center;
   text-align: center;
   line-height: 1.8;
@@ -359,6 +415,20 @@ html.intro.con-carga {
   letter-spacing: -0.04em;
   text-transform: none;
   color: var(--tinta);
+}
+
+/* En pequeño, para el catálogo. */
+.marco--mini {
+  border-radius: 14px;
+}
+
+.marco--mini .movil {
+  box-shadow: 0 0 0 2px #0f1114, 0 14px 24px -16px rgb(21 23 28 / 0.6);
+}
+
+.marco--mini .marco__hueco b {
+  font-size: 0.9375rem;
+  letter-spacing: -0.02em;
 }
 
 /* Texto largo, para leer */

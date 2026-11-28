@@ -1,0 +1,82 @@
+---
+// La tarjeta de las capturas. Todas tienen la misma forma apaisada, y dentro va el móvil entero (o dos),
+// una pieza suelta como el widget o, si la aplicación aún no tiene capturas, su nombre.
+// Los estilos están en global.css (.marco), porque la usan la portada, el catálogo y la página de aplicación.
+interface Captura {
+  src: string;
+  alt: string;
+  ancho: number;
+  alto: number;
+  pie?: string;
+}
+
+interface Props {
+  capturas?: Captura[];
+  nombre: string;
+  /** El color de la aplicación, que tiñe muy poco el fondo. */
+  color?: string;
+  pie?: string;
+  /** En pequeño, para el catálogo. Va dentro de un enlace, así que todo son `span`. */
+  mini?: boolean;
+  paralaje?: boolean;
+  /** Nombre de la transición de vista, si la tarjeta viaja de una página a otra. */
+  transicion?: string;
+  /** La primera imagen de la página se pide ya; las demás, al acercarse. */
+  urgente?: boolean;
+  /** En el catálogo la imagen es de adorno, porque el nombre ya está al lado. */
+  adorno?: boolean;
+  textoHueco?: string;
+}
+
+const {
+  capturas = [],
+  nombre,
+  color,
+  pie,
+  mini = false,
+  paralaje = false,
+  transicion,
+  urgente = false,
+  adorno = false,
+  textoHueco = 'captura en camino',
+} = Astro.props;
+
+const estilo = [color && `--tinte:${color}`, transicion && `view-transition-name:${transicion}`].filter(Boolean).join(';');
+---
+
+<span
+  class:list={['marco', { 'marco--mini': mini, 'marco--dos': capturas.length > 1 }]}
+  style={estilo || undefined}
+  data-paralaje={paralaje ? '' : undefined}
+>
+  {
+    capturas.length > 0 ? (
+      capturas.map((c) => {
+        const imagen = (
+          <img
+            src={c.src}
+            alt={adorno ? '' : c.alt}
+            width={c.ancho}
+            height={c.alto}
+            loading={urgente ? 'eager' : 'lazy'}
+            fetchpriority={urgente ? 'high' : undefined}
+            decoding={urgente ? 'sync' : 'async'}
+          />
+        );
+        return c.alto > c.ancho ? (
+          <span class="movil" style={`--forma:${c.ancho}/${c.alto}`}>
+            {imagen}
+          </span>
+        ) : (
+          <span class="pieza">{imagen}</span>
+        );
+      })
+    ) : (
+      <span class="marco__hueco etiqueta" aria-hidden="true">
+        <b>{nombre}</b>
+        {!mini && textoHueco}
+      </span>
+    )
+  }
+  {pie && <span class="marco__pie etiqueta">{pie}</span>}
+</span>

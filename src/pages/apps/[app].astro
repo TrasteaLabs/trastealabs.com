@@ -5,6 +5,7 @@
 // cambiar su estado y añadirle capturas y descarga en su fichero de src/content/apps/.
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Tarjeta from '../../components/Tarjeta.astro';
 import { apps, transicion, textoEstado } from '../../lib/apps';
 import { ultimaVersion, megas } from '../../lib/github';
 
@@ -24,6 +25,8 @@ const version = publicada && d.repoApi ? await ultimaVersion(d.repoApi) : null;
 const fecha = (f: Date) => f.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 const repoCorto = d.codigo?.replace('https://github.com/', '');
 const dos = (n: number) => String(n).padStart(2, '0');
+// Arriba, las dos primeras pantallas enteras. Debajo, todas, cada una en su tarjeta.
+const pantallas = d.capturas.filter((c) => c.alto > c.ancho).slice(0, 2);
 ---
 
 <Base titulo={d.nombre} descripcion={d.frase}>
@@ -53,25 +56,14 @@ const dos = (n: number) => String(n).padStart(2, '0');
           )
         }
       </div>
-      <div class="marco" data-paralaje style={`view-transition-name:${transicion(app)}`}>
-        {
-          d.capturas.length > 0 ? (
-            <div>
-              <img
-                src={d.capturas[0].src}
-                alt={d.capturas[0].alt}
-                width={d.capturas[0].ancho}
-                height={d.capturas[0].alto}
-                fetchpriority="high"
-              />
-            </div>
-          ) : (
-            <div class="marco__hueco etiqueta" aria-hidden="true">
-              <b>{d.nombre}</b>captura en camino
-            </div>
-          )
-        }
-      </div>
+      <Tarjeta
+        capturas={pantallas.length > 0 ? pantallas : d.capturas.slice(0, 1)}
+        nombre={d.nombre}
+        color={d.color}
+        paralaje
+        urgente
+        transicion={transicion(app)}
+      />
     </header>
 
     <div class="cuerpo">
@@ -85,14 +77,14 @@ const dos = (n: number) => String(n).padStart(2, '0');
           <section class="bloque" aria-labelledby="capturas" data-entra>
             <h2 id="capturas" class="rotulo etiqueta">Capturas</h2>
             <div class="capturas">
-              <p class="secundario capturas__nota">Sacadas de su demo, con datos inventados.</p>
               <ul>
                 {d.capturas.map((c) => (
                   <li>
-                    <img src={c.src} alt={c.alt} width={c.ancho} height={c.alto} loading="lazy" decoding="async" />
+                    <Tarjeta capturas={[c]} nombre={d.nombre} color={d.color} pie={c.pie} />
                   </li>
                 ))}
               </ul>
+              <p class="capturas__nota etiqueta">Con datos de ejemplo</p>
             </div>
           </section>
         )
@@ -281,9 +273,6 @@ const dos = (n: number) => String(n).padStart(2, '0');
     line-height: 1.45;
   }
 
-  .cabeza .marco {
-    justify-self: center;
-  }
 
   /* --- El cuerpo: rótulo a la izquierda y contenido a la derecha, con una raya entre bloques --- */
   .cuerpo {
@@ -380,33 +369,32 @@ const dos = (n: number) => String(n).padStart(2, '0');
   }
 
   .capturas ul {
-    display: flex;
-    gap: 20px;
-    align-items: start;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: clamp(12px, 1.4vw, 20px);
     margin: 0;
-    padding: 0 0 2.5rem;
+    padding: 0;
     list-style: none;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-  }
-
-  .capturas li {
-    flex: 0 0 auto;
-    width: min(62vw, 14rem);
-    scroll-snap-align: start;
-  }
-
-  .capturas img {
-    width: 100%;
-    height: auto;
-    border-radius: 22px;
-    background: var(--marco);
-    box-shadow: 0 30px 50px -34px rgb(21 23 28 / 0.45), 0 0 0 1px rgb(21 23 28 / 0.06);
   }
 
   .capturas__nota {
-    margin-bottom: 1.25rem;
-    font-size: 0.9375rem;
+    margin: 1.1rem 0 0;
+    color: var(--gris);
+  }
+
+  @media (max-width: 760px) {
+    .capturas ul {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 86%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 0.75rem;
+    }
+
+    .capturas li {
+      scroll-snap-align: start;
+    }
   }
 
   .descarga {

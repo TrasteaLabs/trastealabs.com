@@ -24,7 +24,7 @@ export const esquemaApp = z
     colorTexto: color.optional(),
     acento: color.optional(),
     capturas: z
-      .array(z.object({ src: z.string().startsWith('/'), alt: z.string().min(1), ancho: z.number(), alto: z.number() }))
+      .array(z.object({ src: z.string().startsWith('/'), alt: z.string().min(1), ancho: z.number(), alto: z.number(), pie: z.string().optional() }))
       .default([]),
     descarga: z.string().url().optional(),
     /** Dirección de la API de GitHub de su repo, para leer versión y tamaño al compilar. */

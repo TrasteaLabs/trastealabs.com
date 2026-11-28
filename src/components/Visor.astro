@@ -1,31 +1,82 @@
 ---
-// El visor de capturas. Al pulsar una captura ampliable (Tarjeta con `ampliable`), crece desde su sitio hasta
-// ocupar la pantalla, y al cerrar vuelve a él. Es un <dialog> nativo, así que el navegador se encarga del foco
-// y de Escape. Donde no hay transiciones de vista, o con el movimiento parado, se abre y se cierra sin animación.
+// El visor de capturas. Al pulsar una captura ampliable (Tarjeta con `ampliable`), el móvil de la tarjeta se
+// levanta y crece hasta el centro de la pantalla, y dentro de él se pasan todas las capturas de la página,
+// con el dedo, con las flechas o con el teclado. Al cerrar vuelve a la tarjeta de la captura que se está viendo.
+// Es un <dialog> nativo, así que el navegador se encarga del foco y de Escape. Donde no hay transiciones
+// de vista, o con el movimiento parado, se abre y se cierra sin animación.
 ---
 
-<dialog class="visor" id="visor" aria-label="Captura ampliada" closedby="any">
-  <figure class="visor__caja">
-    <img class="visor__imagen" alt="" />
-    <figcaption class="visor__pie etiqueta"></figcaption>
-  </figure>
+<dialog class="visor" id="visor" aria-label="Capturas en grande" closedby="any">
+  <div class="visor__movil">
+    <div class="visor__carril" tabindex="0" aria-label="Capturas, se pasan hacia los lados"></div>
+  </div>
+  <div class="visor__barra etiqueta">
+    <button class="visor__paso" type="button" data-paso="-1" aria-label="Captura anterior">←</button>
+    <p class="visor__pie" aria-live="polite"></p>
+    <button class="visor__paso" type="button" data-paso="1" aria-label="Captura siguiente">→</button>
+  </div>
   <button class="visor__cerrar etiqueta" type="button" data-cerrar>Cerrar</button>
 </dialog>
 
 <script>
   const visor = document.getElementById('visor') as HTMLDialogElement | null;
-  const grande = visor?.querySelector<HTMLImageElement>('.visor__imagen');
+  const movil = visor?.querySelector<HTMLElement>('.visor__movil');
+  const carril = visor?.querySelector<HTMLElement>('.visor__carril');
   const pie = visor?.querySelector<HTMLElement>('.visor__pie');
+  const pasos = [...(visor?.querySelectorAll<HTMLButtonElement>('[data-paso]') ?? [])];
   const raiz = document.documentElement.classList;
   const botones = [...document.querySelectorAll<HTMLElement>('[data-amplia]')];
-  let origen: HTMLElement | null = null;
+  const dos = (n: number) => String(n).padStart(2, '0');
+
+  // Las capturas de la página, sin repetir (la de arriba vuelve a salir en la galería).
+  const capturas: { src: string; alt: string; pie: string; boton: HTMLElement }[] = [];
+  for (const boton of botones) {
+    const img = boton.querySelector('img');
+    const src = img?.getAttribute('src');
+    if (!img || !src) continue;
+    const ya = capturas.find((c) => c.src === src);
+    // De una captura repetida se queda la tarjeta que trae pie, que es la de la galería.
+    if (ya) {
+      if (!ya.pie && boton.dataset.pie) Object.assign(ya, { pie: boton.dataset.pie, boton });
+    } else capturas.push({ src, alt: img.alt, pie: boton.dataset.pie ?? '', boton });
+  }
+
+  let montado = false;
+  let actual = 0;
   let viajando = false;
 
-  // La captura pequeña y la grande comparten nombre durante el cambio, y el navegador hace el viaje.
-  // El nombre solo lo lleva una cada vez: antes de dárselo a una se le quita a todas.
+  const monta = () => {
+    if (montado || !carril) return;
+    montado = true;
+    for (const c of capturas) {
+      const img = document.createElement('img');
+      img.src = c.src;
+      img.alt = c.alt;
+      img.decoding = 'async';
+      img.draggable = false;
+      carril.append(img);
+    }
+  };
+
+  const pinta = () => {
+    const c = capturas[actual];
+    if (pie && c) pie.textContent = `${dos(actual + 1)} / ${dos(capturas.length)}${c.pie ? ` · ${c.pie}` : ''}`;
+    pasos.forEach((b) => (b.disabled = Number(b.dataset.paso) < 0 ? actual === 0 : actual === capturas.length - 1));
+  };
+
+  const va = (i: number, suave: boolean) => {
+    if (!carril) return;
+    actual = Math.max(0, Math.min(capturas.length - 1, i));
+    const quieto = !suave || !raiz.contains('mov') || raiz.contains('pausa');
+    carril.scrollTo({ left: actual * carril.clientWidth, behavior: quieto ? 'instant' : 'smooth' });
+    pinta();
+  };
+
+  // La tarjeta y el móvil grande comparten nombre durante el cambio, y el navegador hace el viaje.
+  // El nombre solo lo lleva uno cada vez: antes de dárselo a uno se le quita a todos.
   const nombra = (el: HTMLElement | null) => {
     botones.forEach((b) => (b.style.viewTransitionName = ''));
-    if (grande) grande.style.viewTransitionName = '';
+    if (movil) movil.style.viewTransitionName = '';
     if (el) el.style.viewTransitionName = 'captura';
   };
 
@@ -47,33 +98,54 @@
   };
 
   const abre = (boton: HTMLElement) => {
-    const img = boton.querySelector('img');
-    if (!visor || !grande || !img || visor.open) return;
-    origen = boton;
-    grande.src = img.currentSrc || img.src;
-    grande.alt = img.alt;
-    grande.width = img.naturalWidth || img.width;
-    grande.height = img.naturalHeight || img.height;
-    visor.classList.toggle('visor--pieza', img.naturalWidth > img.naturalHeight);
-    grande.style.borderRadius = boton.classList.contains('pieza') ? boton.style.borderRadius : '';
-    if (pie) pie.textContent = boton.dataset.pie ?? '';
-    viaja(boton, grande, () => visor.showModal());
+    const src = boton.querySelector('img')?.getAttribute('src');
+    const i = capturas.findIndex((c) => c.src === src);
+    if (!visor || !movil || visor.open || i < 0) return;
+    monta();
+    viaja(boton, movil, () => {
+      visor.showModal();
+      va(i, false);
+      carril?.focus({ preventScroll: true });
+    });
   };
 
   const cierra = () => {
-    if (!visor?.open || !grande) return;
-    viaja(grande, origen, () => visor.close());
+    if (!visor?.open || !movil) return;
+    // Vuelve a la tarjeta de la captura que se está viendo, que puede no ser la que se abrió.
+    const destino = capturas[actual]?.boton ?? null;
+    viaja(movil, destino, () => {
+      visor.close();
+      destino?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    });
   };
 
   botones.forEach((b) => b.addEventListener('click', () => abre(b)));
+  pasos.forEach((b) => b.addEventListener('click', () => va(actual + Number(b.dataset.paso), true)));
+
+  // Al pasar con el dedo, la cuenta sigue a la captura que queda en el centro.
+  carril?.addEventListener('scroll', () => {
+    const i = Math.round(carril.scrollLeft / Math.max(1, carril.clientWidth));
+    if (i !== actual && capturas[i]) {
+      actual = i;
+      pinta();
+    }
+  });
+
+  visor?.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    va(actual + (e.key === 'ArrowLeft' ? -1 : 1), true);
+  });
+
   // Escape y el toque fuera llegan como «cancel»: se cierra con el mismo viaje de vuelta.
   visor?.addEventListener('cancel', (e) => {
     e.preventDefault();
     cierra();
   });
   visor?.addEventListener('click', (e) => {
-    if (e.target === visor || e.target === grande || (e.target as HTMLElement).closest('[data-cerrar]')) cierra();
+    if (e.target === visor || (e.target as HTMLElement).closest('[data-cerrar]')) cierra();
   });
+  addEventListener('resize', () => visor?.open && va(actual, false));
 </script>
 
 <style>
@@ -95,82 +167,148 @@
 
   .visor[open] {
     display: grid;
-    place-items: center;
+    grid-template-rows: 1fr auto;
+    justify-items: center;
+    align-items: center;
+    gap: clamp(12px, 2.4vh, 22px);
   }
 
   .visor::backdrop {
-    background: rgb(21 23 28 / 0.78);
+    background: rgb(21 23 28 / 0.8);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
   }
 
-  .visor__caja {
+  /* El móvil: el mismo canto que el de las tarjetas, más grueso porque aquí se ve de cerca. */
+  .visor__movil {
+    --alto: min(100dvh - 13.5rem, (100vw - 56px) * 1603 / 720, 52rem);
+    height: var(--alto);
+    aspect-ratio: 720 / 1603;
+    border-radius: 9.5% / 4.3%;
+    overflow: hidden;
+    background: #0f1114;
+    box-shadow:
+      0 0 0 calc(var(--alto) * 0.011) #0f1114,
+      0 0 0 calc(var(--alto) * 0.011 + 1px) rgb(255 255 255 / 0.22),
+      0 50px 90px -30px rgb(0 0 0 / 0.75);
+  }
+
+  .visor__carril {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    outline: 0;
+  }
+
+  .visor__carril::-webkit-scrollbar {
+    display: none;
+  }
+
+  .visor__carril :global(img) {
+    flex: none;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    user-select: none;
+  }
+
+  .visor__barra {
     display: grid;
-    justify-items: center;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
     gap: 14px;
-    margin: 0;
-    min-height: 0;
-  }
-
-  .visor__imagen {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: min(92vw, 34rem);
-    max-height: calc(100dvh - 9.5rem);
-    border-radius: clamp(20px, 3vh, 34px);
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 40px 80px -30px rgb(0 0 0 / 0.7);
-    cursor: zoom-out;
-  }
-
-  .visor--pieza .visor__imagen {
-    max-width: min(92vw, 52rem);
-    border-radius: clamp(14px, 2vw, 26px);
+    width: min(100%, 24rem);
+    color: rgb(244 244 241 / 0.78);
   }
 
   .visor__pie {
-    color: rgb(244 244 241 / 0.72);
+    margin: 0;
+    text-align: center;
   }
 
-  .visor__pie:empty {
-    display: none;
+  .visor__paso,
+  .visor__cerrar {
+    min-height: 44px;
+    border: 1px solid rgb(244 244 241 / 0.32);
+    border-radius: 999px;
+    background: rgb(21 23 28 / 0.4);
+    color: #f4f4f1;
+    font: inherit;
+    cursor: pointer;
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      opacity 0.3s;
+  }
+
+  .visor__paso {
+    width: 44px;
+    padding: 0;
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  .visor__paso:disabled {
+    opacity: 0.3;
+    cursor: default;
   }
 
   .visor__cerrar {
     position: absolute;
     top: clamp(14px, 2.4vh, 22px);
     right: clamp(14px, 2.4vw, 28px);
-    min-height: 44px;
     padding: 0 20px;
-    border: 1px solid rgb(244 244 241 / 0.32);
-    border-radius: 999px;
-    background: rgb(21 23 28 / 0.4);
-    color: #f4f4f1;
-    cursor: pointer;
-    transition: background-color 0.3s, border-color 0.3s;
   }
 
-  .visor__cerrar:hover {
-    background: rgb(244 244 241 / 0.14);
-    border-color: rgb(244 244 241 / 0.6);
+  @media (hover: hover) {
+    .visor__paso:not(:disabled):hover,
+    .visor__cerrar:hover {
+      background: rgb(244 244 241 / 0.14);
+      border-color: rgb(244 244 241 / 0.6);
+    }
   }
 
+  .visor__paso:focus-visible,
   .visor__cerrar:focus-visible {
     outline: 2px solid #f4f4f1;
     outline-offset: 3px;
   }
 
+  @keyframes visor-coge {
+    0% {
+      rotate: 0deg;
+    }
+    40% {
+      rotate: -3.5deg;
+    }
+    100% {
+      rotate: 0deg;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     :global(::view-transition-group(captura)) {
-      animation-duration: 0.6s;
+      animation-duration: 0.75s;
       animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    /* La pequeña y la grande son la misma imagen: se cruzan sin que ninguna se deforme por el camino. */
+    /* El móvil pequeño y el grande se cruzan sin deformarse por el camino. */
     :global(::view-transition-old(captura)),
     :global(::view-transition-new(captura)) {
       height: 100%;
       object-fit: cover;
+    }
+
+    /* Como si se cogiera con la mano: se ladea un poco al levantarse y se endereza al llegar. */
+    :global(::view-transition-image-pair(captura)) {
+      animation: visor-coge 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
   }
 </style>

@@ -9,7 +9,7 @@ Entrega en `docs/encargos/002-rediseno/entrega.md`. Vuelta atrás: etiqueta `ant
 
 ## Qué hay hecho
 - **Rediseño completo en `main` y publicado en https://trastealabs.com.** Fondo blanco roto, letra fina y puntos de fondo. La portada tiene carga con contador, el logo hecho de puntos, las cuatro aplicaciones y «Lo que hay detrás». El catálogo, las páginas de aplicación (Tiempo con descarga), sobre mí, el proyecto, privacidad y el 404 van con el mismo aspecto. El 3D ya no está.
-- **Capturas.** Todas van en la misma tarjeta apaisada (`src/components/Tarjeta.astro`) y en la página de aplicación se amplían al pulsarlas (`Visor.astro`). Tiempo tiene capturas nuevas a 720 px, los dos widgets y un bloque «Ambientes» (campo `ambientes` de su fichero). Los originales y cómo repetirlas están en la oficina, en `tmp/capturas/nuevas/`.
+- **Capturas.** Todas van en la misma tarjeta apaisada (`src/components/Tarjeta.astro`) y en la página de aplicación, al pulsar una, el móvil crece hasta el centro y dentro se pasan todas (`Visor.astro`). Tiempo tiene capturas nuevas a 720 px, un escritorio con los dos widgets y un bloque «Ambientes» (campo `ambientes` de su fichero). Los originales y cómo repetirlas están en la oficina, en `tmp/capturas/nuevas/`.
 - `check` en verde, con tests de la colección, sin red hacia GitHub, sin peticiones a otros dominios, voz, enlaces y los textos aprobados del rediseño.
 - Cloudflare (Worker `trastealabs`) publica cada push a `main`. «Usar siempre HTTPS» está activado.
 

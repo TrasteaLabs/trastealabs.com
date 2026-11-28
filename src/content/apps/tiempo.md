@@ -21,16 +21,11 @@ capturas:
     ancho: 720
     alto: 1603
     pie: El día
-  - src: /apps/tiempo/widget-4x2.webp
-    alt: El widget grande de Tiempo, con 24 grados en Madrid, una frase con el parte del día, la máxima y la mínima, y las seis horas siguientes.
-    ancho: 1000
-    alto: 633
-    pie: El widget grande
-  - src: /apps/tiempo/widget-4x1.webp
-    alt: El widget pequeño de Tiempo, con 24 grados y despejado en Madrid, la máxima y la mínima, y las tres horas siguientes.
-    ancho: 1000
-    alto: 296
-    pie: El widget pequeño
+  - src: /apps/tiempo/widgets.webp
+    alt: El escritorio de un móvil con los dos widgets de Tiempo, el grande con el parte del día y las seis horas siguientes y el pequeño con la temperatura y tres horas, encima de otras aplicaciones.
+    ancho: 720
+    alto: 1603
+    pie: Los widgets
   - src: /apps/tiempo/ajustes.webp
     alt: Los ajustes de Tiempo, con el registro de actualizaciones y el aviso de que hay una versión nueva para instalar.
     ancho: 720

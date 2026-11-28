@@ -1,7 +1,7 @@
 ---
 // El visor de capturas. Al pulsar una captura ampliable (Tarjeta con `ampliable`), el móvil de la tarjeta se
 // levanta y crece hasta el centro de la pantalla, y dentro de él se pasan todas las capturas de la página,
-// con el dedo, con las flechas o con el teclado. Al cerrar vuelve a la tarjeta de la captura que se está viendo.
+// con el dedo, con las flechas o con el teclado. Al cerrar vuelve a la tarjeta desde la que se abrió.
 // Es un <dialog> nativo, así que el navegador se encarga del foco y de Escape. Donde no hay transiciones
 // de vista, o con el movimiento parado, se abre y se cierra sin animación.
 ---
@@ -44,19 +44,29 @@
   let montado = false;
   let actual = 0;
   let viajando = false;
+  let origen: HTMLElement | null = null;
 
+  // Cada captura tiene su hueco desde el principio, pero la imagen solo se pone cuando toca: la que se abre,
+  // antes de empezar y ya descodificada, y las demás cuando el móvil ha llegado. Así el viaje no da tirones.
+  const huecos: HTMLImageElement[] = [];
   const monta = () => {
     if (montado || !carril) return;
     montado = true;
     for (const c of capturas) {
       const img = document.createElement('img');
-      img.src = c.src;
       img.alt = c.alt;
-      img.decoding = 'async';
       img.draggable = false;
+      huecos.push(img);
       carril.append(img);
     }
   };
+  const carga = (i: number) => {
+    const img = huecos[i];
+    if (!img || img.getAttribute('src')) return Promise.resolve();
+    img.src = capturas[i].src;
+    return img.decode().catch(() => {});
+  };
+  const cargaTodas = () => capturas.forEach((_, i) => carga(i));
 
   const pinta = () => {
     const c = capturas[actual];
@@ -80,10 +90,20 @@
     if (el) el.style.viewTransitionName = 'captura';
   };
 
-  const viaja = (desde: HTMLElement | null, hasta: HTMLElement | null, cambia: () => void) => {
+  // Las tarjetas con nombre propio (la de arriba viaja entre páginas) lo sueltan mientras dura este viaje.
+  // Si no, el navegador las pinta por encima del fondo oscuro y se ve un recuadro claro detrás del móvil.
+  const conNombre = [...document.querySelectorAll<HTMLElement>('.marco')]
+    .filter((m) => m.style.viewTransitionName)
+    .map((m) => ({ m, nombre: m.style.viewTransitionName }));
+
+  const viaja = (desde: HTMLElement | null, hasta: HTMLElement | null, cambia: () => void, despues?: () => void) => {
     const animado = 'startViewTransition' in document && raiz.contains('mov') && !raiz.contains('pausa');
-    if (!animado || viajando) return cambia();
+    if (!animado || viajando) {
+      cambia();
+      return despues?.();
+    }
     viajando = true;
+    conNombre.forEach(({ m }) => (m.style.viewTransitionName = 'none'));
     nombra(desde);
     const viaje = document.startViewTransition(() => {
       nombra(hasta);
@@ -92,6 +112,8 @@
     const acaba = () => {
       viajando = false;
       nombra(null);
+      conNombre.forEach(({ m, nombre }) => (m.style.viewTransitionName = nombre));
+      despues?.();
     };
     viaje.finished.then(acaba, acaba);
     viaje.ready.catch(() => {});
@@ -100,22 +122,33 @@
   const abre = (boton: HTMLElement) => {
     const src = boton.querySelector('img')?.getAttribute('src');
     const i = capturas.findIndex((c) => c.src === src);
-    if (!visor || !movil || visor.open || i < 0) return;
+    if (!visor || !movil || visor.open || i < 0 || viajando) return;
     monta();
-    viaja(boton, movil, () => {
-      visor.showModal();
-      va(i, false);
-      carril?.focus({ preventScroll: true });
-    });
+    origen = boton;
+    const sale = () =>
+      viaja(
+        boton,
+        movil,
+        () => {
+          visor.showModal();
+          va(i, false);
+          carril?.focus({ preventScroll: true });
+          // El móvil se ha cogido: su hueco en la tarjeta se queda vacío hasta que vuelve.
+          boton.style.visibility = 'hidden';
+        },
+        cargaTodas,
+      );
+    // Como mucho espera un momento a la imagen, que casi siempre ya está en memoria.
+    Promise.race([carga(i), new Promise((r) => setTimeout(r, 250))]).then(sale);
   };
 
   const cierra = () => {
     if (!visor?.open || !movil) return;
-    // Vuelve a la tarjeta de la captura que se está viendo, que puede no ser la que se abrió.
-    const destino = capturas[actual]?.boton ?? null;
+    // Vuelve a la tarjeta desde la que se abrió, sin mover la página, aunque se haya pasado a otra captura.
+    const destino = origen;
     viaja(movil, destino, () => {
       visor.close();
-      destino?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      if (destino) destino.style.visibility = '';
     });
   };
 
@@ -174,9 +207,8 @@
   }
 
   .visor::backdrop {
-    background: rgb(21 23 28 / 0.8);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    /* Sin desenfoque: recalcularlo en cada fotograma es lo que hacía que el viaje fuera a tirones. */
+    background: rgb(21 23 28 / 0.9);
   }
 
   /* El móvil: el mismo canto que el de las tarjetas, más grueso porque aquí se ve de cerca. */
@@ -190,7 +222,7 @@
     box-shadow:
       0 0 0 calc(var(--alto) * 0.011) #0f1114,
       0 0 0 calc(var(--alto) * 0.011 + 1px) rgb(255 255 255 / 0.22),
-      0 50px 90px -30px rgb(0 0 0 / 0.75);
+      0 24px 40px -20px rgb(0 0 0 / 0.6);
   }
 
   .visor__carril {

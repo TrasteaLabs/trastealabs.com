@@ -11,3 +11,7 @@ export async function apps(): Promise<App[]> {
 export const transicion = (app: App) => `app-${app.id}`;
 
 export const textoEstado = (app: App) => (app.data.estado === 'publicada' ? 'Publicada' : 'En camino');
+
+/** El estado con el aparato detrás, como sale en la portada: «Publicada · Android». */
+export const textoEstadoLargo = (app: App) =>
+  app.data.estado === 'publicada' ? `Publicada · ${app.data.plataforma.split(' ')[0]}` : 'En camino';

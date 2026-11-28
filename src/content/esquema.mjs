@@ -11,6 +11,10 @@ export const esquemaApp = z
     estado: z.enum(['publicada', 'en camino']),
     /** Qué es, en una frase. */
     frase: z.string().min(1),
+    /** El lema de la portada y del catálogo. Elegido por Álvaro: no se reescribe. */
+    lema: z.string().min(1),
+    /** El arranque de su página. Empieza siempre por «La idea es», a propósito. */
+    idea: z.string().startsWith('La idea es '),
     /** El texto corto de la tarjeta del catálogo. */
     tarjeta: z.string().min(1),
     /** Para qué aparato es. */

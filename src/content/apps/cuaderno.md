@@ -3,6 +3,8 @@ nombre: Cuaderno
 orden: 2
 estado: en camino
 frase: El cuaderno de mi hija, con sus recuerdos, su día a día, las citas y el sueño.
+lema: Lo que importa de tu bebé, a su ritmo y con sitio para los recuerdos.
+idea: La idea es apuntar solo lo que de verdad importa. Cada niño tiene su ritmo, así que Cuaderno sigue el de tu bebé en el sueño, la alimentación y el desarrollo, y guarda los recuerdos que algún día veréis juntos.
 tarjeta: Fue la primera que empecé, cuando iba a ser padre. Es el cuaderno de mi hija, con sus recuerdos por un lado y su día a día por otro, las citas y el sueño. Lo que cuenta sobre el desarrollo de un bebé sale de guías oficiales de salud, y nada de lo que guardas se comparte con nadie.
 plataforma: Android, y en el navegador para el iPhone
 color: '#3F6B4C'

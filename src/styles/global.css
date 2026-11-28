@@ -148,6 +148,7 @@ a {
 
 /* El lienzo de los puntos: fijo, detrás de todo y decorativo. */
 .lienzo {
+  display: none;
   position: fixed;
   inset: 0;
   width: 100%;
@@ -155,6 +156,10 @@ a {
   max-width: none;
   z-index: -1;
   pointer-events: none;
+}
+
+html.mov .lienzo {
+  display: block;
 }
 
 /* Etiqueta pequeña en mayúsculas, la de la mono */

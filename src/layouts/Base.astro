@@ -1,30 +1,31 @@
 ---
-// Plantilla común: cabecera con el menú, el contenido de cada página y el pie.
+// Plantilla común: el lienzo de los puntos, la cabecera con el menú, el contenido de cada página y el pie.
 import '../styles/global.css';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
+import Carga from '../components/Carga.astro';
 
 interface Props {
   titulo: string;
   descripcion: string;
-  /** Color de la barra del navegador en el móvil. */
-  colorTema?: string;
+  /** La portada lleva el logo en puntos y, la primera vez de cada visita, la carga con contador. */
+  portada?: boolean;
 }
 
-const { titulo, descripcion, colorTema = '#ebebe7' } = Astro.props;
+const { titulo, descripcion, portada = false } = Astro.props;
 const tituloCompleto = titulo === 'Trastea Labs' ? titulo : `${titulo} · Trastea Labs`;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" data-portada={portada ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />
-    <meta name="theme-color" content={colorTema} />
+    <meta name="theme-color" content="#ebebe7" />
     <meta name="color-scheme" content="light" />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -39,14 +40,49 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:locale" content="es_ES" />
     <!-- Para las transiciones entre páginas: no se pinta hasta tener la primera pantalla. -->
     <link rel="expect" href="#primera" blocking="render" />
+    <!--
+      Antes de pintar nada se decide qué se va a mover, para que no haya parpadeos. Clases en <html>:
+      «js», hay JavaScript. «mov», además se permite el movimiento. «pausa», quien visita lo ha parado.
+      «intro», portada con el logo en puntos. «con-carga», portada con contador (la primera vez de cada visita).
+      Si a los cinco segundos el resto del código no ha llegado («vivo»), se vuelve a la web quieta.
+    -->
+    <script is:inline>
+      (() => {
+        const raiz = document.documentElement;
+        const c = raiz.classList;
+        const lee = (clave) => {
+          try {
+            return sessionStorage.getItem(clave) === '1';
+          } catch {
+            return false;
+          }
+        };
+        c.add('js');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        c.add('mov');
+        if (lee('pausa')) c.add('pausa');
+        else if (raiz.hasAttribute('data-portada')) {
+          c.add('intro');
+          if (!lee('carga')) c.add('con-carga');
+        }
+        setTimeout(() => {
+          if (!c.contains('vivo')) c.remove('mov', 'intro', 'con-carga');
+        }, 5000);
+      })();
+    </script>
     <slot name="cabeza" />
   </head>
   <body>
+    <canvas class="lienzo" id="lienzo" aria-hidden="true"></canvas>
+    {portada && <Carga />}
     <a class="saltar" href="#contenido">Saltar al contenido</a>
     <Cabecera />
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
     <Pie />
+    <script>
+      import '../scripts/sitio';
+    </script>
   </body>
 </html>

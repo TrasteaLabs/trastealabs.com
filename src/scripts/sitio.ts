@@ -1,0 +1,198 @@
+// Lo que se mueve en la web, fuera del lienzo: las entradas al llegar, el texto que entra por líneas,
+// el movimiento lento de las capturas, la cabecera al bajar y el botón de parar el movimiento.
+// El script de <head> (Base.astro) ya ha puesto en <html> las clases «js», «mov» (movimiento permitido),
+// «intro» (portada con el logo en puntos) y «con-carga» (portada con contador). Aquí se confirma con «vivo».
+import { montarPuntos, type Puntos } from './puntos';
+
+const raiz = document.documentElement;
+const clases = raiz.classList;
+const esPortada = raiz.hasAttribute('data-portada');
+const guarda = (clave: string, valor: string | null) => {
+  try {
+    if (valor === null) sessionStorage.removeItem(clave);
+    else sessionStorage.setItem(clave, valor);
+  } catch {
+    // Sin almacenamiento (modo privado estricto) la web funciona igual, solo que no recuerda.
+  }
+};
+
+clases.add('vivo');
+
+// La cabecera: el logo se retira al bajar para no pisar lo que se lee.
+const alBajar = () => clases.toggle('bajada', scrollY > 48);
+addEventListener('scroll', alBajar, { passive: true });
+alBajar();
+
+// La pista de la portada cambia en pantallas táctiles.
+if (matchMedia('(pointer: coarse)').matches)
+  document.querySelectorAll('[data-pista]').forEach((el) => (el.textContent = 'Desliza'));
+
+if (clases.contains('mov')) {
+  // --- Los puntos ---
+  const lienzo = document.getElementById('lienzo') as HTMLCanvasElement | null;
+  let puntos: Puntos | null = null;
+  const terminaCarga = () => {
+    guarda('carga', '1');
+    clases.add('formado');
+  };
+  const montar = () => {
+    if (puntos || !lienzo) return;
+    puntos = montarPuntos(lienzo, {
+      portada: esPortada && clases.contains('intro'),
+      carga: clases.contains('con-carga'),
+      alTerminarCarga: terminaCarga,
+    });
+    // Sin lienzo no hay logo en puntos: vuelve el de verdad y se quita el contador.
+    if (!puntos) clases.remove('intro', 'con-carga');
+  };
+  if (!clases.contains('pausa')) montar();
+
+  // --- Parar y reanudar el movimiento ---
+  const botones = document.querySelectorAll<HTMLButtonElement>('[data-movimiento]');
+  const rotula = () => {
+    const parado = clases.contains('pausa');
+    botones.forEach((b) => {
+      b.hidden = false;
+      b.setAttribute('aria-pressed', String(parado));
+      const texto = b.querySelector('[data-texto]');
+      if (texto) texto.textContent = parado ? 'Reanudar el movimiento' : 'Parar el movimiento';
+    });
+  };
+  botones.forEach((b) =>
+    b.addEventListener('click', () => {
+      const parado = clases.toggle('pausa');
+      guarda('pausa', parado ? '1' : null);
+      if (parado) puntos?.parar();
+      else if (puntos) puntos.seguir();
+      else {
+        // Se entró con el movimiento parado: el logo en puntos se forma ahora, sin contador.
+        if (esPortada) clases.add('intro');
+        montar();
+      }
+      rotula();
+    }),
+  );
+  rotula();
+
+  // --- Entrar al llegar ---
+  // [data-entra] se anima él mismo (global.css). [data-vista] solo recibe «on» y cada página anima a sus hijos.
+  const ojo = new IntersectionObserver(
+    (entradas) =>
+      entradas.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('on');
+        ojo.unobserve(e.target);
+      }),
+    { threshold: 0.18 },
+  );
+  document.querySelectorAll('[data-entra], [data-vista]').forEach((el) => ojo.observe(el));
+
+  // --- Texto que entra por líneas ---
+  // Se parte en las líneas que de verdad ocupa, cada una sube desde detrás de su borde, y al acabar
+  // vuelve el HTML original para que el texto se recoloque solo si cambia el ancho.
+  document.querySelectorAll<HTMLElement>('[data-lineas]').forEach((texto) => {
+    const original = texto.innerHTML;
+    const zona = texto.closest('[data-vista]');
+    const partir = () => {
+      texto.innerHTML = original;
+      const palabras: [string, boolean][] = [];
+      texto.childNodes.forEach((nodo) => {
+        const gris = nodo.nodeType === 1;
+        (nodo.textContent ?? '')
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean)
+          .forEach((w) => palabras.push([w, gris]));
+      });
+      texto.textContent = '';
+      const sueltas = palabras.map(([w, gris]) => {
+        const i = document.createElement('i');
+        i.style.cssText = 'font-style:normal;display:inline-block';
+        i.textContent = w;
+        if (gris) i.dataset.g = '';
+        texto.append(i, ' ');
+        return i;
+      });
+      const filas: HTMLElement[][] = [];
+      let alto: number | null = null;
+      sueltas.forEach((el) => {
+        if (el.offsetTop !== alto) {
+          filas.push([]);
+          alto = el.offsetTop;
+        }
+        filas[filas.length - 1].push(el);
+      });
+      texto.textContent = '';
+      filas.forEach((fila, n) => {
+        const linea = document.createElement('span');
+        linea.className = 'l';
+        const dentro = document.createElement('span');
+        dentro.style.setProperty('--i', String(n));
+        fila.forEach((el, j) => {
+          if (j) dentro.append(' ');
+          if ('g' in el.dataset) {
+            const em = document.createElement('em');
+            em.textContent = el.textContent;
+            dentro.append(em);
+          } else dentro.append(el.textContent ?? '');
+        });
+        linea.append(dentro, ' ');
+        texto.append(linea);
+      });
+      texto.classList.add('partido');
+    };
+    let hecho = false;
+    const deshacer = () => {
+      hecho = true;
+      texto.classList.remove('partido');
+      texto.innerHTML = original;
+    };
+    const cuandoEntre = () => {
+      if (hecho) return;
+      const ultima = texto.querySelector<HTMLElement>('.l:last-child > span');
+      if (!ultima) return deshacer();
+      ultima.addEventListener('transitionend', deshacer, { once: true });
+      setTimeout(deshacer, 4000);
+    };
+    document.fonts.ready.then(() => {
+      if (zona?.classList.contains('on')) return;
+      partir();
+      let anchoPrevio = innerWidth;
+      addEventListener('resize', () => {
+        if (hecho || innerWidth === anchoPrevio || zona?.classList.contains('on')) return;
+        anchoPrevio = innerWidth;
+        partir();
+      });
+      if (zona) {
+        const mira = new MutationObserver(() => {
+          if (!zona.classList.contains('on')) return;
+          mira.disconnect();
+          cuandoEntre();
+        });
+        mira.observe(zona, { attributes: true, attributeFilter: ['class'] });
+      }
+    });
+  });
+
+  // --- Las capturas se mueven un poco más despacio que la página ---
+  const marcos = [...document.querySelectorAll<HTMLElement>('[data-paralaje]')];
+  if (marcos.length) {
+    let pedido = 0;
+    const coloca = () => {
+      pedido = 0;
+      const H = innerHeight;
+      marcos.forEach((m) => {
+        const r = m.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > H + 100) return;
+        const d = (r.top + r.height / 2 - H / 2) / H;
+        m.style.setProperty('--y', (d * -r.height * 0.07).toFixed(1) + 'px');
+      });
+    };
+    const pide = () => {
+      if (!pedido) pedido = requestAnimationFrame(coloca);
+    };
+    addEventListener('scroll', pide, { passive: true });
+    addEventListener('resize', pide);
+    pide();
+  }
+}

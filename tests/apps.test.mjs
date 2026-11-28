@@ -37,6 +37,18 @@ test('el esquema no deja publicar sin descarga ni enseñar descarga en camino', 
   assert.equal(esquemaApp.safeParse(sinFrase).success, false);
 });
 
+test('cada aplicación tiene su lema y su idea, y la idea empieza por «La idea es»', () => {
+  for (const a of todas) {
+    assert.ok(typeof a.datos.lema === 'string' && a.datos.lema.length > 20, `${a.id}: falta el lema`);
+    assert.ok(typeof a.datos.idea === 'string' && a.datos.idea.length > 60, `${a.id}: falta la idea`);
+    assert.match(a.datos.idea, /^La idea es /, `${a.id}: la idea no empieza por «La idea es»`);
+  }
+  const tiempo = todas.find((a) => a.id === 'tiempo').datos;
+  assert.equal(esquemaApp.safeParse({ ...tiempo, lema: undefined }).success, false);
+  assert.equal(esquemaApp.safeParse({ ...tiempo, idea: undefined }).success, false);
+  assert.equal(esquemaApp.safeParse({ ...tiempo, idea: 'Simplificar el tiempo de hoy.' }).success, false);
+});
+
 test('en la web, Tiempo lleva a su última versión y las «en camino» no enseñan descarga', () => {
   assert.ok(hayDist(), SIN_DIST);
   const porRuta = new Map(paginas().map((p) => [p.ruta, p.html]));

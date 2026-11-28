@@ -1,0 +1,75 @@
+---
+// La carga de la portada: un contador grande de 0 a 100, la palabra «Trasteando» y una línea que avanza.
+// Solo se ve la primera vez de cada visita (clase «con-carga» en <html>, que pone el script de Base.astro).
+// Es decorativa: mientras cuenta, la página ya está entera debajo. El número lo mueve src/scripts/puntos.ts.
+---
+
+<div class="carga" id="carga" aria-hidden="true">
+  <div class="carga__n"><span id="carga-n">0</span></div>
+  <div class="carga__palabra etiqueta">Trasteando</div>
+</div>
+
+<style is:global>
+  .carga {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 8;
+    pointer-events: none;
+  }
+
+  html.con-carga .carga {
+    display: block;
+  }
+
+  /* Mientras cuenta, la página no se desplaza. */
+  html.con-carga:not(.formado) {
+    overflow: hidden;
+  }
+
+  .carga__n {
+    position: absolute;
+    left: clamp(14px, 3.4vw, 40px);
+    bottom: 10px;
+    font-weight: 200;
+    font-size: clamp(7rem, 24vw, 19rem);
+    letter-spacing: -0.07em;
+    line-height: 0.86;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .carga__n span {
+    display: block;
+    transition: transform 1.8s cubic-bezier(0.65, 0, 0.15, 1), opacity 1.4s 0.2s;
+  }
+
+  .carga__palabra {
+    position: absolute;
+    right: var(--borde);
+    bottom: 30px;
+    color: var(--gris);
+    transition: opacity 0.5s;
+  }
+
+  .carga::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: calc(var(--c, 0) * 100%);
+    background: var(--tinta);
+    transition: opacity 0.6s 0.3s;
+  }
+
+  html.formado .carga__n span {
+    transform: translateY(-108%);
+    opacity: 0;
+  }
+
+  html.formado .carga__palabra,
+  html.formado .carga::after {
+    opacity: 0;
+  }
+</style>

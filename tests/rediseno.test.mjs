@@ -86,3 +86,15 @@ test('la portada no nombra a Claude ni lleva ya el titular de la primera versió
   assert.doesNotMatch(todo, /Claude/);
   assert.doesNotMatch(todo, /Hago en casa las aplicaciones que necesito/);
 });
+
+test('cada página de aplicación arranca con su idea, tal cual, y el catálogo lleva los lemas', () => {
+  assert.ok(hayDist(), SIN_DIST);
+  for (const [id, idea] of Object.entries(IDEAS)) {
+    const bloques = textosVisibles(pagina(`/apps/${id}/`));
+    assert.ok(bloques.includes(idea), `falta la idea en /apps/${id}/, tal cual`);
+    // La idea va arriba: antes que la historia.
+    assert.ok(bloques.indexOf(idea) < bloques.indexOf('Su historia'), `/apps/${id}/: la idea no va antes de la historia`);
+  }
+  const catalogo = textosVisibles(pagina('/apps/')).join('\n');
+  for (const lema of Object.values(LEMAS)) assert.ok(catalogo.includes(lema), `falta en el catálogo: «${lema}»`);
+});

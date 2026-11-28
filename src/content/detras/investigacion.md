@@ -15,7 +15,7 @@ queNoHace: No copio el trabajo de nadie. De otras webs y aplicaciones aprendo c�
 punto: Es la forma de empezar cada encargo. La página de créditos, con quién ha hecho cada cosa que uso y con qué licencia, está a medio escribir.
 ---
 
-Yo no he inventado nada. Casi todo lo que hago empieza mirando lo que ya existe, en proyectos publicados en GitHub, en Reddit, en las guías de Anthropic y en las aplicaciones y webs que me gustan. Lo mío es elegir y juntar.
+Casi todo lo que hago empieza mirando lo que ya existe, en proyectos publicados en GitHub, en Reddit, en las guías de Anthropic y en las aplicaciones y webs que me gustan. Yo pongo la idea y busco la inspiración.
 
 Esta web es el mejor ejemplo. Antes de escribir una línea, la referencia que más me gustaba, lusion.co, se miró por dentro con una herramienta hecha para eso. Abre la web en el Chrome de mi ordenador y saca su estructura, sus colores, su letra, lo que se mueve y cuánto dura, el 3D y el peso. Así supe que pesaba 12 MB, que pintaba casi medio millón de triángulos en cada fotograma y que llevaba Google Analytics, y pude decidir qué me llevaba y qué no.
 

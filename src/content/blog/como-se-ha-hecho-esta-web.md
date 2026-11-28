@@ -1,7 +1,7 @@
 ---
 titulo: Cómo se ha hecho esta web
 fecha: 2026-11-28
-resumen: La primera versión salió en una tarde y no me gustó. Esta es la historia de la web, desde lo que miré antes de empezar hasta lo que no salió a la primera.
+resumen: La primera versión salió en una tarde y no me gustó. Aquí cuento qué miré antes de empezar, cómo la hice y qué no salió a la primera.
 ---
 
 Tiempo ya estaba publicada, pero la única forma de bajársela era encontrar su repo en GitHub. Me faltaba un sitio donde enseñar las aplicaciones, contar por qué nació cada una y quién hay detrás. Y como Trastea Labs es un experimento para ver hasta dónde llego con la inteligencia artificial, la web también tenía que hacerse así, con Claude escribiendo el código y yo decidiendo todo lo demás.
@@ -32,7 +32,7 @@ Por el camino se quedaron cosas fuera. Rechacé dos pruebas más vistosas porque
 
 La portada que se quedó es la que ves ahora. El logo está dibujado con miles de puntos que se apartan del puntero, y al bajar se disuelve y solo queda un resto muy tenue de fondo. El símbolo en 3D se quitó entero, con su librería.
 
-## Lo que no se negocia
+## Lo que tenía claro desde el principio
 
 Hay cosas que decidí al principio y que el rediseño no ha cambiado. La web no carga nada de otros dominios, ni fuentes, ni analíticas, ni vídeos, así que nadie más se entera de que la visitas salvo Cloudflare, que es quien la sirve. No pone cookies ni recoge ningún dato tuyo.
 

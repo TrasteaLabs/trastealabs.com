@@ -16,7 +16,7 @@ queNoHace: No decide por mí qué tiene que hacer una aplicación ni cómo tiene
 punto: Lo uso en todos mis proyectos, también en esta web, y de momento no es público. Hoy está hecho a mi medida, pero la idea, cuando lo publique, es que se adapte a cualquier persona. El primer paso será una entrevista para conocer cómo lo vas a usar. A partir de ahí se irá adaptando a ti, porque aprende de cómo lo usas y de lo que necesitas, de los errores que salen en tus proyectos y de cómo van cambiando las recomendaciones de Anthropic, igual que hace hoy conmigo.
 ---
 
-Becario funciona dentro de Claude Code, la herramienta con la que Claude programa en mi ordenador. Lo empecé a principios de noviembre de 2026 y lo hice pensando en lo que creo que tiene que hacer una inteligencia artificial cuando trabaja en mis proyectos. Por fuera es una conversación y un «adelante». Por dentro lleva mucha investigación.
+Becario funciona dentro de Claude Code, la herramienta con la que Claude programa en mi ordenador. Lo empecé a principios de noviembre de 2026 y lo hice pensando en lo que creo que tiene que hacer una inteligencia artificial cuando trabaja en mis proyectos. Para mí es una conversación y decir «adelante». Detrás hay mucha investigación.
 
 Intento aplicar lo que he aprendido en casi seis años de consultor financiero en una multinacional a cómo uso estas herramientas. Dentro, Becario reparte el trabajo por tareas. La conversación la lleva el modelo que mejor razona, la construcción la hace el que Anthropic recomienda para programar, lo rutinario va a uno más ligero y al final otro revisa el trabajo sin haberlo escrito.
 

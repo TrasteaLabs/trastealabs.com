@@ -3,6 +3,8 @@ nombre: Tiempo
 orden: 1
 estado: publicada
 frase: Una aplicación del tiempo para Android que te dice de un vistazo qué tiempo hace y qué tiempo va a hacer, también en un widget.
+lema: El tiempo de hoy, simple por fuera y preciso por dentro.
+idea: La idea es simplificar. Abrirla y tener el parte del día, si hace frío y si llueve, sin nada más. Por dentro combina varios modelos de previsión para acertar lo máximo posible.
 tarjeta: Casi ninguna aplicación del tiempo me decía lo que yo quería saber al abrirla, que es si me llevo chaqueta o no. Así que hice la mía, sin anuncios y sin recoger ningún dato.
 plataforma: Android 12 o superior
 color: '#3D5A8A'

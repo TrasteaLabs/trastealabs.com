@@ -1,312 +1,554 @@
 ---
+// La portada: una página larga que va enseñando cosas al bajar. Arriba, el logo dibujado con puntos
+// (el lienzo de Base.astro; aquí está el logo de verdad, que se ve sin JavaScript o sin movimiento).
+// Los textos los eligió Álvaro uno a uno sobre la prueba aprobada y no se reescriben.
 import Base from '../layouts/Base.astro';
-import Giro from '../components/Giro.astro';
-import { apps, transicion, textoEstado } from '../lib/apps';
+import { apps, transicion, textoEstadoLargo } from '../lib/apps';
+import { detras } from '../lib/sitio';
 
 const lista = await apps();
-const publicadas = lista.filter((a) => a.data.estado === 'publicada').length;
-const numeros = ['ninguna', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
-const numero = (n: number) => numeros[n] ?? String(n);
-const mayuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const titular = `${mayuscula(numero(lista.length))} ${lista.length === 1 ? 'aplicación' : 'aplicaciones'}, ${numero(publicadas)} ${publicadas === 1 ? 'publicada' : 'publicadas'}`;
+const dos = (n: number) => String(n).padStart(2, '0');
 ---
 
 <Base
   titulo="Trastea Labs"
-  descripcion="Aplicaciones hechas en casa por Álvaro García, en Córdoba, para comprobar hasta dónde llega una persona que no es programadora con la inteligencia artificial."
+  descripcion="Trastea Labs es el portfolio digital de Álvaro García, de Córdoba. Enseña sus aplicaciones y el método de trabajo que sigue con la inteligencia artificial."
+  portada
 >
-  <section id="primera" class="portada envoltura">
-    <div class="portada__simbolo">
-      <Giro />
-    </div>
-    <div class="portada__texto">
-      <h1 class="portada__titulo">Hago en casa las aplicaciones que necesito</h1>
-      <p class="portada__entrada">
-        No soy programador. Esto es mi manera de comprobar hasta dónde puede llegar una persona con la inteligencia
-        artificial, haciendo aplicaciones de verdad para su día a día.
-      </p>
-      <p class="portada__promesa">
-        <span class="punto" aria-hidden="true"></span>
-        Mis aplicaciones no recogen ningún dato tuyo y no hace falta registrarse para usarlas.
-      </p>
-      <div class="portada__acciones">
-        <a class="boton" href="/apps/">Ver las aplicaciones <span class="flecha" aria-hidden="true">→</span></a>
-        <a class="boton boton--hueco" href="/sobre-mi/">Quién hay detrás</a>
-      </div>
+  <section id="primera" class="portada">
+    <h1 class="portada__marca">
+      <img src="/logo/trastea-apilado-color.svg" alt="Trastea Labs" width="651" height="386" />
+    </h1>
+    <div class="portada__pie">
+      <p>Llevo toda la vida trasteando con la tecnología. Ahora trasteo con la inteligencia artificial.</p>
+      <div class="portada__pista etiqueta" aria-hidden="true"><span data-pista>Sigue bajando</span><i class="baja"></i></div>
     </div>
   </section>
 
-  <section class="inicio-apps envoltura" aria-labelledby="titulo-apps">
-    <div class="cabeza-seccion">
-      <h2 id="titulo-apps">{titular}</h2>
-      <a class="enlace-flecha" href="/apps/">Todas, con su historia <span aria-hidden="true">→</span></a>
+  <section class="idea" aria-labelledby="t-idea" data-vista>
+    <h2 class="idea__rotulo rotulo etiqueta" id="t-idea">Qué es Trastea Labs</h2>
+    <p class="idea__texto grande" data-lineas>
+      Siempre he tenido muchas ideas en la cabeza. Ahora la inteligencia artificial me ayuda a construirlas.{' '}
+      <em>
+        Trastea Labs es mi portfolio digital, donde enseño las aplicaciones y el método de trabajo que sigo con esta
+        nueva tecnología.
+      </em>
+    </p>
+    <div class="cifras">
+      <p style="--i:0"><b>{dos(lista.length)}</b> <span class="etiqueta">aplicaciones</span></p>
+      <p style="--i:1"><b>02</b> <span class="etiqueta">plugins</span></p>
     </div>
-    <ul class="losetas">
+  </section>
+
+  <section class="apps" aria-labelledby="t-apps">
+    <h2 class="rotulo etiqueta" id="t-apps">Aplicaciones</h2>
+    {
+      lista.map((app, i) => {
+        const d = app.data;
+        const publicada = d.estado === 'publicada';
+        return (
+          <article class="app" data-vista>
+            <div class="app__txt">
+              <p class="app__meta etiqueta">
+                <span>
+                  {dos(i + 1)} / {dos(lista.length)}
+                </span>
+                <span class:list={['estado', { 'estado--ok': publicada }]}>{textoEstadoLargo(app)}</span>
+              </p>
+              <h3>{d.nombre}</h3>
+              <p class="app__lema">{d.lema}</p>
+              <a class="ir etiqueta" href={`/apps/${app.id}/`}>
+                {publicada ? 'Su historia y la descarga' : 'Su historia'}
+                <span class="solo-lector"> de {d.nombre}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="marco" data-paralaje style={`view-transition-name:${transicion(app)}`}>
+              {d.capturas.length > 0 ? (
+                <div>
+                  <img
+                    src={d.capturas[0].src}
+                    alt={d.capturas[0].alt}
+                    width={d.capturas[0].ancho}
+                    height={d.capturas[0].alto}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              ) : (
+                <div class="marco__hueco etiqueta" aria-hidden="true">
+                  <b>{d.nombre}</b>captura en camino
+                </div>
+              )}
+            </div>
+          </article>
+        );
+      })
+    }
+  </section>
+
+  <section class="detras" aria-labelledby="t-detras">
+    <h2 class="rotulo etiqueta" id="t-detras">Lo que hay detrás</h2>
+    <p class="detras__frase grande">
+      Las aplicaciones son el resultado.{' '}
+      <em>Antes de cada una hay una investigación, un plan y una metodología de trabajo que se va puliendo.</em>
+    </p>
+    <ul class="filas">
       {
-        lista.map((app) => (
+        detras.map((f, i) => (
           <li>
-            <a
-              class="loseta"
-              href={`/apps/${app.id}/`}
-              style={`--color:${app.data.color};--texto:${app.data.colorTexto};--acento:${app.data.acento}`}
-            >
-              <span class="loseta__fondo" style={`view-transition-name:${transicion(app)}`} />
-              <span class="loseta__arriba">
-                <span class="etiqueta">{textoEstado(app)}</span>
-              </span>
-              <span class="loseta__nombre">{app.data.nombre}</span>
-              <span class="loseta__frase">{app.data.frase}</span>
+            <a class="fila" href={`/proyecto/#${f.id}`} data-entra>
+              <span class="etiqueta fila__n">{dos(i + 1)}</span>
+              <b>{f.nombre}</b>
+              <span class="etiqueta fila__tipo">{f.tipo}</span>
+              <span class="fila__texto">{f.texto}</span>
+              <i aria-hidden="true">→</i>
             </a>
           </li>
         ))
       }
     </ul>
   </section>
-
-  <section class="inicio-yo envoltura" aria-labelledby="titulo-yo">
-    <h2 id="titulo-yo" class="inicio-yo__titulo">
-      Llevo trasteando con aparatos desde pequeño. Ahora, con la inteligencia artificial, puedo hacer las cosas que
-      tenía en la cabeza.
-    </h2>
-    <div class="inicio-yo__abajo">
-      <p>
-        El código lo escriben modelos de inteligencia artificial, sobre todo Claude. La investigación que hay detrás de
-        cada aplicación, el diseño y el gusto son míos.
-      </p>
-      <div class="inicio-yo__enlaces">
-        <a class="boton boton--hueco" href="/sobre-mi/">Leer el sobre mí</a>
-        <a class="boton boton--hueco" href="/proyecto/">Cómo es el proyecto</a>
-      </div>
-    </div>
-  </section>
 </Base>
 
 <style>
+  /* --- Primera pantalla: el logo y la frase --- */
   .portada {
-    min-height: min(100svh, 62rem);
-    padding-top: calc(var(--cabecera) + clamp(1rem, 3vw, 3rem));
-    padding-bottom: clamp(2rem, 5vw, 4rem);
-    display: grid;
-    gap: clamp(0.5rem, 2vw, 2rem);
-    align-content: center;
-  }
-
-  .portada__simbolo {
-    width: min(68vw, 22rem);
-    margin-inline: auto -0.5rem;
-    margin-block: -1rem -0.5rem;
-  }
-
-  @media (min-width: 56rem) {
-    .portada {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-      align-items: center;
-    }
-
-    .portada__simbolo {
-      order: 2;
-      width: 100%;
-      max-width: 40rem;
-      margin: 0;
-    }
-  }
-
-  .portada__titulo {
-    font-size: var(--t-gigante);
-    letter-spacing: -0.045em;
-    line-height: 0.98;
-    max-width: 12ch;
-  }
-
-  .portada__entrada {
-    font-size: var(--t-entrada);
-    line-height: 1.5;
-    max-width: 34rem;
-    margin-top: clamp(1.5rem, 3vw, 2.4rem);
-  }
-
-  .portada__promesa {
-    display: flex;
-    gap: 0.75rem;
-    align-items: baseline;
-    color: var(--tinta-2);
-    max-width: 34rem;
-  }
-
-  .punto {
-    flex: none;
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: var(--olivo);
-    translate: 0 -0.1em;
-  }
-
-  .portada__acciones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2rem;
-  }
-
-  /* Las cuatro aplicaciones */
-  .cabeza-seccion {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: end;
-    gap: 1rem 2rem;
-    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-  }
-
-  .cabeza-seccion h2 {
-    font-size: var(--t-titulo);
-  }
-
-  .cabeza-seccion h2::first-letter {
-    text-transform: uppercase;
-  }
-
-  .enlace-flecha {
-    font-weight: 500;
-    text-decoration: none;
-    padding-block: 0.5rem;
-  }
-
-  .enlace-flecha span {
-    display: inline-block;
-    transition: translate var(--normal) var(--curva);
-  }
-
-  @media (hover: hover) {
-    .enlace-flecha:hover span {
-      translate: 0.25em 0;
-    }
-  }
-
-  .losetas {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: clamp(0.75rem, 1.5vw, 1.25rem);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  }
-
-  @media (min-width: 72rem) {
-    .losetas {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  .loseta {
     position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    min-height: clamp(15rem, 26vw, 22rem);
-    padding: clamp(1.1rem, 2vw, 1.6rem);
-    color: var(--texto);
-    text-decoration: none;
-    border-radius: var(--r-l);
-    transition: scale var(--rapido) var(--curva);
+    height: 100vh;
+    height: 100svh;
+    min-height: 26rem;
   }
 
-  .loseta:active {
-    scale: 0.985;
-  }
-
-  .loseta__fondo {
+  /* El logo de verdad, en el sitio y al tamaño del que dibujan los puntos. */
+  .portada__marca {
     position: absolute;
     inset: 0;
-    z-index: -1;
-    background: var(--color);
-    border-radius: inherit;
-    transition: scale var(--lento) var(--curva);
+    display: grid;
+    place-items: center;
+    margin: 0;
+    translate: 0 -3svh;
+    pointer-events: none;
   }
 
-  @media (hover: hover) {
-    .loseta:hover .loseta__fondo {
-      scale: 1.015;
-    }
-
-    .loseta:hover .loseta__nombre::after {
-      opacity: 1;
-      translate: 0 0;
-    }
+  .portada__marca img {
+    width: calc(min(70vw, 62svh, 560px) / 0.853);
+    height: auto;
   }
 
-  .loseta__arriba {
+  /* Con los puntos en marcha el logo lo dibuja el lienzo. Este sigue ahí para quien no lo ve. */
+  :global(html.intro) .portada__marca {
+    opacity: 0;
+  }
+
+  .portada__pie {
+    position: absolute;
+    bottom: 26px;
+    left: var(--borde);
+    right: var(--borde);
     display: flex;
     justify-content: space-between;
-    gap: 1rem;
-    opacity: 0.88;
+    align-items: flex-end;
+    gap: 20px;
   }
 
-  .loseta__nombre {
-    margin-top: auto;
-    font-size: clamp(2.2rem, 1.6rem + 1.8vw, 3.2rem);
-    font-weight: 300;
-    letter-spacing: -0.04em;
+  .portada__pie p {
+    max-width: 30ch;
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .portada__pista {
+    color: var(--gris);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .baja {
+    display: inline-block;
+    width: 1px;
+    height: 34px;
+    margin-left: 12px;
+    background: var(--tinta);
+    vertical-align: bottom;
+    transform-origin: top;
+  }
+
+  :global(html.mov:not(.pausa)) .baja {
+    animation: baja 2s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes baja {
+    0% {
+      transform: scaleY(0);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+    100% {
+      transform: scaleY(1) translateY(34px);
+      opacity: 0;
+    }
+  }
+
+  /* La frase espera a que el logo se forme. Tras la carga tarda más, como en la prueba. */
+  :global(html.intro) .portada__pie {
+    transition: opacity 1.8s var(--espera, 0.5s), transform 2s var(--espera, 0.5s) var(--curva);
+  }
+
+  :global(html.intro.con-carga) .portada__pie {
+    --espera: 2s;
+  }
+
+  :global(html.intro:not(.formado)) .portada__pie {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  /* --- El texto grande, con la segunda mitad en gris --- */
+  .grande {
+    margin: 0;
+    font-size: var(--t-grande);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+
+  .grande :global(em) {
+    font-style: normal;
+    color: var(--gris);
+  }
+
+  /* --- Qué es Trastea Labs --- */
+  .idea {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 20px;
+    row-gap: 9vh;
+    padding: 24vh var(--borde) 20vh;
+  }
+
+  .idea__rotulo {
+    grid-column: 1 / 4;
+    align-self: start;
+    gap: 14px;
+    padding-top: 0.9em;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+  }
+
+  .idea__texto {
+    grid-column: 4 / 13;
+    max-width: 17em;
+  }
+
+  /* Las líneas las crea src/scripts/sitio.ts: cada una sube desde detrás de su borde. */
+  .idea__texto :global(.l) {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+
+  .idea__texto :global(.l > span) {
+    display: block;
+    transform: translateY(110%);
+    transition: transform 1.1s var(--curva);
+    transition-delay: calc(var(--i) * 90ms);
+  }
+
+  .idea:global(.on) .idea__texto :global(.l > span) {
+    transform: none;
+  }
+
+  .cifras {
+    grid-column: 4 / 13;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .cifras p {
+    position: relative;
+    margin: 0;
+    padding-top: 16px;
+  }
+
+  .cifras p::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--tinta);
+    transform-origin: left;
+  }
+
+  .cifras b {
+    display: block;
+    font-weight: 200;
+    font-size: clamp(2.4rem, 5vw, 4.6rem);
+    letter-spacing: -0.05em;
     line-height: 1;
   }
 
-  .loseta__nombre::after {
-    content: ' →';
-    display: inline-block;
-    color: var(--acento);
+  .cifras span {
+    display: block;
+    margin-top: 10px;
+    color: var(--gris);
+  }
+
+  :global(html.mov) .cifras p {
     opacity: 0;
-    translate: -0.3em 0;
-    transition: opacity var(--normal) var(--curva), translate var(--normal) var(--curva);
+    transform: translateY(18px);
+    transition: opacity 0.9s, transform 0.9s var(--curva);
+    transition-delay: calc(0.5s + var(--i) * 120ms);
   }
 
-  .loseta__frase {
-    font-size: 0.98rem;
-    line-height: 1.45;
-    opacity: 0.92;
+  :global(html.mov) .cifras p::before {
+    transform: scaleX(0);
+    transition: transform 1.2s var(--curva-linea);
+    transition-delay: calc(0.4s + var(--i) * 120ms);
   }
 
-  .loseta:focus-visible {
-    outline-offset: 3px;
+  :global(html.mov) .idea:global(.on) .cifras p {
+    opacity: 1;
+    transform: none;
   }
 
-  /* La entrada al sobre mí */
-  .inicio-yo {
-    margin-top: clamp(4rem, 9vw, 8rem);
+  :global(html.mov) .idea:global(.on) .cifras p::before {
+    transform: scaleX(1);
   }
 
-  .inicio-yo__titulo {
-    font-size: var(--t-titulo);
-    max-width: 22ch;
-    line-height: 1.08;
+  /* --- Aplicaciones: una por pantalla, texto a un lado y captura al otro, alternando --- */
+  .apps {
+    padding: 0 var(--borde);
   }
 
-  .inicio-yo__abajo {
+  .apps > .rotulo {
+    padding-bottom: 26px;
+  }
+
+  .app {
     display: grid;
-    gap: 1.5rem;
-    margin-top: 2rem;
-    max-width: 60rem;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(20px, 5vw, 80px);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 9vh 0;
+    border-top: 1px solid var(--linea);
   }
 
-  @media (min-width: 56rem) {
-    .inicio-yo__abajo {
-      grid-template-columns: 1fr auto;
-      align-items: end;
-      gap: 3rem;
+  .app > * {
+    min-width: 0;
+  }
+
+  .app:nth-of-type(even) .app__txt {
+    order: 2;
+  }
+
+  .app__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0;
+    color: var(--gris);
+  }
+
+  .app h3 {
+    margin: 14px 0 22px;
+    font-weight: 200;
+    font-size: var(--t-nombre);
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+    overflow-wrap: anywhere;
+  }
+
+  .app__lema {
+    max-width: 30ch;
+    margin: 0;
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    line-height: 1.5;
+  }
+
+  .app .ir {
+    margin-top: 26px;
+  }
+
+  .app .marco {
+    justify-self: center;
+  }
+
+  :global(html.mov) .app__txt > * {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity 0.9s, transform 1.1s var(--curva);
+    transition-delay: calc(var(--k, 0) * 90ms);
+  }
+
+  .app__txt > :nth-child(2) {
+    --k: 1;
+  }
+
+  .app__txt > :nth-child(3) {
+    --k: 2;
+  }
+
+  .app__txt > :nth-child(4) {
+    --k: 3;
+  }
+
+  :global(html.mov) .app .marco {
+    opacity: 0;
+    transform: translateY(90px);
+    transition: opacity 1s, transform 1.4s var(--curva);
+  }
+
+  :global(html.mov) .app:global(.on) .app__txt > *,
+  :global(html.mov) .app:global(.on) .marco {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* --- Lo que hay detrás --- */
+  .detras {
+    padding: 20vh var(--borde) 6vh;
+  }
+
+  .detras > .rotulo {
+    padding-bottom: 5vh;
+  }
+
+  .detras__frase {
+    max-width: 15em;
+    margin-bottom: 9vh;
+  }
+
+  .filas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fila {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5ch 1.1fr 0.7fr 1.6fr auto;
+    gap: 20px;
+    align-items: baseline;
+    padding: 30px 0;
+    border-top: 1px solid var(--linea);
+    color: var(--tinta);
+    text-decoration: none;
+  }
+
+  .fila::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 100%;
+    height: 1px;
+    background: var(--tinta);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s var(--curva-linea);
+  }
+
+  .fila b {
+    font-weight: 300;
+    font-size: clamp(1.6rem, 3.4vw, 3rem);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    transition: transform 0.7s var(--curva);
+  }
+
+  .fila .etiqueta {
+    color: var(--gris);
+  }
+
+  .fila__texto {
+    max-width: 38ch;
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    line-height: 1.5;
+  }
+
+  .fila i {
+    font-style: normal;
+    transition: transform 0.7s var(--curva);
+  }
+
+  @media (hover: hover) {
+    .fila:hover::before {
+      transform: scaleX(1);
+    }
+
+    .fila:hover b {
+      transform: translateX(14px);
+    }
+
+    .fila:hover i {
+      transform: translateX(8px);
     }
   }
 
-  .inicio-yo__abajo p {
-    font-size: var(--t-entrada);
-    line-height: 1.5;
-    margin: 0;
-    max-width: 34rem;
+  .fila:focus-visible::before {
+    transform: scaleX(1);
   }
 
-  .inicio-yo__enlaces {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+  @media (max-width: 760px) {
+    .portada__pie {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .idea {
+      display: block;
+      padding-top: 16vh;
+    }
+
+    .idea__rotulo {
+      margin-bottom: 26px;
+    }
+
+    .cifras {
+      margin-top: 8vh;
+      gap: 12px;
+    }
+
+    .app {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      padding: 11vh 0 13vh;
+      gap: 34px;
+    }
+
+    .app:nth-of-type(even) .app__txt {
+      order: 0;
+    }
+
+    .app .marco {
+      height: 64vh;
+      border-radius: 26px;
+    }
+
+    .fila {
+      grid-template-columns: 4ch 1fr auto;
+      row-gap: 8px;
+      padding: 24px 0;
+    }
+
+    .fila__tipo {
+      grid-column: 2 / 3;
+      grid-row: 2;
+    }
+
+    .fila__texto {
+      grid-column: 2 / 4;
+      grid-row: 3;
+    }
   }
 </style>

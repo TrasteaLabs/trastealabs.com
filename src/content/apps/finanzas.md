@@ -3,6 +3,8 @@ nombre: Finanzas
 orden: 4
 estado: en camino
 frase: Un cuadro de mandos del dinero de casa, en el ordenador y en el móvil.
+lema: Las finanzas de casa en un solo sitio, a pequeña escala.
+idea: La idea es ver las finanzas de casa de un vistazo. Cuánto tienes, cuánto estás gastando y en qué, con tus préstamos y suscripciones a la vista. Y te avisa si un recibo cambia, para que te enteres de que te han subido la luz.
 tarjeta: Mis cuentas, mi fondo y mis ahorros están en sitios distintos y yo quería verlos juntos, a mi manera. Son finanzas personales a escala de casa, las mías, las de mi pareja y ahora las de mi hija, con un análisis del gasto que me sirve de verdad.
 plataforma: Web en el ordenador y Android
 color: '#0A1F1A'

@@ -1,69 +1,75 @@
 ---
 // Pie: correo, GitHub, quién y dónde, y privacidad. Sin JavaScript se llega desde aquí a todas las secciones.
 import { secciones, contacto } from '../lib/sitio';
+import Movimiento from './Movimiento.astro';
 ---
 
-<footer class="pie oscuro">
-  <div class="envoltura pie__dentro">
-    <div class="pie__principal">
-      <p class="pie__frase">¿Te ha servido algo, o ves algo que mejorar? Escríbeme.</p>
-      <a class="pie__correo" href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
-    </div>
-    <nav class="pie__nav" aria-label="Pie">
-      <ul>
-        {secciones.map((s) => <li><a href={s.href}>{s.nombre}</a></li>)}
-      </ul>
-      <ul>
-        <li><a href={contacto.github}>GitHub</a></li>
-        <li><a href="/privacidad/">Privacidad</a></li>
-      </ul>
-    </nav>
-    <div class="pie__base">
-      <img src="/logo/trastea-horizontal-oscuro.svg" alt="Trastea Labs" width="120" height="22" loading="lazy" />
-      <p>Álvaro García · Córdoba</p>
-    </div>
+<footer class="pie">
+  <div class="pie__principal">
+    <p class="pie__frase">¿Te ha servido algo, o ves algo que mejorar? Escríbeme.</p>
+    <a class="pie__correo" href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
+  </div>
+  <nav class="pie__nav etiqueta" aria-label="Pie">
+    <ul>
+      {secciones.map((s) => <li><a href={s.href}>{s.nombre}</a></li>)}
+    </ul>
+    <ul>
+      <li><a href={contacto.github}>GitHub</a></li>
+      <li><a href="/privacidad/">Privacidad</a></li>
+    </ul>
+  </nav>
+  <div class="pie__base etiqueta">
+    <img src="/logo/trastea-horizontal-color.svg" alt="Trastea Labs" width="120" height="22" loading="lazy" />
+    <p>Álvaro García · Córdoba</p>
+    <Movimiento />
   </div>
 </footer>
 
 <style>
   .pie {
-    background: var(--tinta);
-    color: var(--cal);
-    margin-top: clamp(4rem, 10vw, 8rem);
-    padding-block: clamp(3rem, 7vw, 5.5rem) 2rem;
-  }
-
-  .pie__dentro {
     display: grid;
-    gap: 3rem;
     grid-template-columns: 1fr;
+    gap: 3rem 20px;
+    margin-top: clamp(5rem, 14vh, 9rem);
+    padding: clamp(3rem, 9vh, 5.5rem) var(--borde) 26px;
+    border-top: 1px solid var(--linea);
   }
 
   @media (min-width: 60rem) {
-    .pie__dentro {
+    .pie {
       grid-template-columns: 1.6fr 1fr;
     }
   }
 
   .pie__frase {
-    color: #c9c3b6;
-    margin-bottom: 0.6rem;
-    font-size: 1.0625rem;
+    max-width: 30ch;
+    margin-bottom: 1rem;
+    color: var(--gris);
+    font-size: 0.9375rem;
+    line-height: 1.45;
   }
 
   .pie__correo {
-    font-size: var(--t-titulo);
-    font-weight: 300;
-    letter-spacing: -0.035em;
-    line-height: 1.1;
-    text-decoration-thickness: 1px;
+    font-size: clamp(1.7rem, 5.6vw, 5rem);
+    font-weight: 200;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    text-decoration: none;
     overflow-wrap: anywhere;
+    background: linear-gradient(var(--tinta), var(--tinta)) no-repeat 0 100% / 0 1px;
+    transition: background-size 0.9s var(--curva-linea);
+  }
+
+  @media (hover: hover) {
+    .pie__correo:hover {
+      background-size: 100% 1px;
+    }
   }
 
   .pie__nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+    gap: 1.5rem 20px;
     align-content: end;
   }
 
@@ -72,20 +78,18 @@ import { secciones, contacto } from '../lib/sitio';
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 0.35rem;
     align-content: start;
   }
 
   .pie__nav a {
-    text-decoration: none;
     display: inline-block;
-    padding-block: 0.25rem;
+    padding-block: 0.55rem;
+    text-decoration: none;
   }
 
   @media (hover: hover) {
     .pie__nav a:hover {
       text-decoration: underline;
-      text-decoration-color: var(--albero);
     }
   }
 
@@ -93,15 +97,18 @@ import { secciones, contacto } from '../lib/sitio';
     grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid color-mix(in srgb, var(--cal) 18%, transparent);
-    color: #c9c3b6;
+    gap: 0.5rem 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--linea);
+    color: var(--gris);
   }
 
   .pie__base p {
     margin: 0;
+  }
+
+  .pie__base :global(.movimiento) {
+    margin-left: auto;
   }
 </style>

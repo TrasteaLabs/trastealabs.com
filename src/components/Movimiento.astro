@@ -1,0 +1,50 @@
+---
+// El botón de parar el movimiento (los puntos de fondo y lo que se mueve solo). Va en el menú y en el pie.
+// Sale oculto: lo enseña src/scripts/sitio.ts cuando hay algo que parar (con JavaScript y sin «reducir movimiento»).
+// Se recuerda mientras la pestaña siga abierta.
+---
+
+<button class="movimiento etiqueta" type="button" data-movimiento hidden>
+  <span class="movimiento__marca" aria-hidden="true"></span>
+  <span data-texto>Parar el movimiento</span>
+</button>
+
+<style>
+  .movimiento {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .movimiento[hidden] {
+    display: none;
+  }
+
+  /* Dos rayas de pausa que, parado, pasan a ser un triángulo de seguir. */
+  .movimiento__marca {
+    width: 9px;
+    height: 10px;
+    border-inline: 3px solid currentColor;
+  }
+
+  .movimiento[data-parado] .movimiento__marca {
+    width: 0;
+    height: 0;
+    border-block: 5px solid transparent;
+    border-inline: 0;
+    border-left: 9px solid currentColor;
+  }
+
+  @media (hover: hover) {
+    .movimiento:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+  }
+</style>

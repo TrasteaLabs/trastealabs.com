@@ -1,31 +1,30 @@
 ---
-// Cabecera fija con el logo y el botón «Menú», que abre una capa con las secciones en letra grande.
+// Cabecera sin fondo: el logo a la izquierda y el botón del menú a la derecha, en píldora y con tres puntitos.
 // El menú es un <dialog> nativo: el navegador se encarga del foco, de Escape y de dejar quieta la página de detrás.
 import { secciones, contacto } from '../lib/sitio';
+import Movimiento from './Movimiento.astro';
 
 const ruta = Astro.url.pathname;
 const actual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(href));
 ---
 
 <header class="cabecera">
-  <div class="cabecera__dentro envoltura">
-    <a class="cabecera__logo" href="/" aria-label="Trastea Labs, inicio">
-      <img src="/logo/trastea-horizontal-color.svg" alt="" width="138" height="25" />
-    </a>
-    <button class="boton boton--menu" type="button" command="show-modal" commandfor="menu" aria-haspopup="dialog">
-      Menú
-    </button>
-  </div>
+  <a class="cabecera__logo" href="/" aria-label="Trastea Labs, inicio">
+    <img src="/logo/trastea-horizontal-color.svg" alt="" width="138" height="25" />
+  </a>
+  <button class="pildora etiqueta" type="button" command="show-modal" commandfor="menu" aria-haspopup="dialog">
+    Menú <span class="puntitos" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
 </header>
 
 <dialog id="menu" class="menu oscuro" aria-label="Menú" closedby="any">
-  <div class="menu__dentro envoltura">
+  <div class="menu__dentro">
     <div class="menu__arriba">
       <a class="menu__logo" href="/" aria-label="Trastea Labs, inicio">
         <img src="/logo/trastea-horizontal-oscuro.svg" alt="" width="138" height="25" />
       </a>
-      <button class="boton boton--cerrar" type="button" command="close" commandfor="menu" autofocus>
-        Cerrar
+      <button class="pildora pildora--clara etiqueta" type="button" command="close" commandfor="menu" autofocus>
+        Cerrar <span class="puntitos puntitos--quietos" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
     </div>
     <nav aria-label="Secciones">
@@ -38,16 +37,18 @@ const actual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span class="menu__nombre">{s.nombre}</span>
+                <i aria-hidden="true">→</i>
               </a>
             </li>
           ))
         }
       </ol>
     </nav>
-    <div class="menu__pie">
+    <div class="menu__pie etiqueta">
       <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
       <a href={contacto.github}>GitHub</a>
       <a href="/privacidad/">Privacidad</a>
+      <Movimiento />
     </div>
   </div>
 </dialog>
@@ -66,42 +67,25 @@ const actual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(
 </script>
 
 <style>
+  /* Sin JavaScript la cabecera se queda arriba del todo: fija taparía el texto al bajar. */
   .cabecera {
-    position: fixed;
+    position: absolute;
     inset: 0 0 auto;
-    z-index: 10;
-    height: var(--cabecera);
-    background: color-mix(in srgb, var(--cal) 82%, transparent);
-    backdrop-filter: blur(14px) saturate(1.2);
-    -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  }
-
-  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-    .cabecera {
-      background: var(--cal);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-  }
-
-  @media (prefers-contrast: more) {
-    .cabecera {
-      border-bottom: 1px solid var(--tinta);
-    }
-  }
-
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .cabecera {
-      background: var(--cal);
-    }
-  }
-
-  .cabecera__dentro {
-    height: 100%;
+    z-index: 5;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     gap: 1rem;
+    padding: 22px var(--borde);
+    pointer-events: none;
+  }
+
+  :global(html.js) .cabecera {
+    position: fixed;
+  }
+
+  .cabecera > * {
+    pointer-events: auto;
   }
 
   .cabecera__logo,
@@ -111,12 +95,171 @@ const actual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(
     border-radius: 6px;
   }
 
-  .boton--menu {
-    min-height: 2.75rem;
-    padding: 0.55rem 1.25rem;
+  /* El logo se retira al bajar, para no pisar lo que se lee. Queda el botón, que lleva su propio fondo. */
+  .cabecera__logo {
+    transition: opacity 0.4s, transform 0.6s var(--curva), visibility 0s;
   }
 
-  /* La capa del menú */
+  :global(html.bajada) .cabecera__logo {
+    opacity: 0;
+    transform: translateY(-10px);
+    visibility: hidden;
+    transition: opacity 0.4s, transform 0.6s var(--curva), visibility 0s 0.6s;
+  }
+
+  /* En la portada, la cabecera espera a que el logo de puntos se forme. */
+  :global(html.intro) .cabecera {
+    transition: opacity 1.8s var(--espera, 0.5s), transform 2s var(--espera, 0.5s) var(--curva), visibility 0s;
+  }
+
+  :global(html.intro:not(.formado)) .cabecera {
+    opacity: 0;
+    transform: translateY(-10px);
+    visibility: hidden;
+  }
+
+  /* --- El botón en píldora, con sus tres puntitos --- */
+  .pildora {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    padding: 13px 18px 13px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 8px 24px -14px rgb(21 23 28 / 0.35);
+    color: var(--tinta);
+    cursor: pointer;
+    transition: transform 0.5s var(--curva);
+  }
+
+  .pildora--clara {
+    background: var(--papel);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .pildora {
+      background: #fff;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      outline: 1px solid var(--tinta);
+    }
+  }
+
+  .pildora:active {
+    transform: scale(0.97);
+  }
+
+  .puntitos {
+    position: relative;
+    width: 22px;
+    height: 22px;
+  }
+
+  .puntitos i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin: -2.5px;
+    border-radius: 50%;
+    background: var(--tinta);
+    transition: transform 0.6s var(--curva), background 0.4s;
+  }
+
+  .puntitos i:nth-child(1) {
+    transform: translateX(-8px);
+  }
+
+  .puntitos i:nth-child(3) {
+    transform: translateX(8px);
+  }
+
+  /* La ola. Solo con el movimiento permitido y sin parar. */
+  :global(html.mov:not(.pausa)) .puntitos:not(.puntitos--quietos) i {
+    animation: ola 2.4s ease-in-out infinite;
+  }
+
+  :global(html.mov:not(.pausa)) .puntitos:not(.puntitos--quietos) i:nth-child(2) {
+    animation-delay: 0.18s;
+  }
+
+  :global(html.mov:not(.pausa)) .puntitos:not(.puntitos--quietos) i:nth-child(3) {
+    animation-delay: 0.36s;
+  }
+
+  @keyframes ola {
+    0%,
+    60%,
+    100% {
+      translate: 0 0;
+    }
+    30% {
+      translate: 0 -4px;
+    }
+  }
+
+  /* Al pasar por encima (o con el foco), los puntitos se colocan en triángulo, giran y cogen los colores del logo. */
+  @media (hover: hover) {
+    .pildora:hover {
+      transform: scale(1.04);
+    }
+
+    :global(html.mov:not(.pausa)) .pildora:hover .puntitos {
+      animation: gira 1.6s linear infinite;
+    }
+
+    .pildora:hover .puntitos i:nth-child(n) {
+      animation: none;
+    }
+
+    .pildora:hover .puntitos i:nth-child(1) {
+      transform: translate(-7px, 5px);
+    }
+
+    .pildora:hover .puntitos i:nth-child(2) {
+      transform: translate(0, -7px);
+      background: var(--olivo);
+    }
+
+    .pildora:hover .puntitos i:nth-child(3) {
+      transform: translate(7px, 5px);
+      background: var(--albero);
+    }
+  }
+
+  .pildora:focus-visible .puntitos i:nth-child(n) {
+    animation: none;
+  }
+
+  .pildora:focus-visible .puntitos i:nth-child(1) {
+    transform: translate(-7px, 5px);
+  }
+
+  .pildora:focus-visible .puntitos i:nth-child(2) {
+    transform: translate(0, -7px);
+    background: var(--olivo);
+  }
+
+  .pildora:focus-visible .puntitos i:nth-child(3) {
+    transform: translate(7px, 5px);
+    background: var(--albero);
+  }
+
+  @keyframes gira {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  /* --- La capa del menú --- */
   .menu {
     width: 100%;
     max-width: none;
@@ -126,14 +269,12 @@ const actual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(
     padding: 0;
     border: 0;
     background: var(--tinta);
-    color: var(--cal);
+    color: var(--papel);
     overscroll-behavior: contain;
   }
 
   .menu::backdrop {
     background: var(--tinta);
-    overflow: hidden;
-    overscroll-behavior: contain;
   }
 
   .menu[open] {
@@ -143,23 +284,17 @@ const actual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(
   .menu__dentro {
     display: flex;
     flex-direction: column;
+    width: 100%;
     min-height: 100%;
-    padding-bottom: 2rem;
+    padding: 0 var(--borde) 26px;
   }
 
   .menu__arriba {
-    height: var(--cabecera);
+    flex: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex: none;
-  }
-
-  .boton--cerrar {
-    --fondo: var(--cal);
-    --texto: var(--tinta);
-    min-height: 2.75rem;
-    padding: 0.55rem 1.25rem;
+    padding-block: 22px;
   }
 
   nav {
@@ -171,70 +306,130 @@ const actual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(
 
   .menu__lista {
     list-style: none;
+    width: 100%;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: clamp(0.2rem, 1vh, 0.8rem);
   }
 
   .menu__lista a {
-    display: inline-flex;
+    position: relative;
+    display: grid;
+    grid-template-columns: 5ch 1fr auto;
     align-items: baseline;
-    gap: clamp(0.8rem, 2vw, 1.6rem);
+    gap: 20px;
+    padding: clamp(0.7rem, 2.2vh, 1.4rem) 0;
+    border-top: 1px solid rgb(235 235 231 / 0.18);
     text-decoration: none;
-    font-size: var(--t-display);
-    font-weight: 300;
-    letter-spacing: -0.04em;
-    line-height: 1.08;
-    padding-block: 0.05em;
+  }
+
+  .menu__lista li:last-child a {
+    border-bottom: 1px solid rgb(235 235 231 / 0.18);
+  }
+
+  .menu__lista a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 100%;
+    height: 1px;
+    background: var(--papel);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s var(--curva-linea);
   }
 
   .menu__lista .etiqueta {
-    color: #a9adb5;
-    translate: 0 -0.4em;
+    color: #a3a5a0;
   }
 
   .menu__nombre {
-    background: linear-gradient(var(--albero), var(--albero)) no-repeat 0 92% / 0 2px;
-    transition: background-size var(--lento) var(--curva);
+    font-size: clamp(2.4rem, 4vw + 4vh, 6rem);
+    font-weight: 200;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    transition: transform 0.7s var(--curva);
   }
 
-  .menu__lista a[aria-current='page'] .menu__nombre {
-    background-size: 100% 2px;
+  .menu__lista i {
+    font-style: normal;
+    font-size: 1.25rem;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: transform 0.7s var(--curva), opacity 0.4s;
+  }
+
+  .menu__lista a[aria-current='page']::before {
+    transform: scaleX(1);
+  }
+
+  .menu__lista a[aria-current='page'] .etiqueta {
+    color: var(--albero);
   }
 
   @media (hover: hover) {
-    .menu__lista a:hover .menu__nombre {
-      background-size: 100% 2px;
+    .menu__lista a:hover::before {
+      transform: scaleX(1);
     }
+
+    .menu__lista a:hover .menu__nombre {
+      transform: translateX(14px);
+    }
+
+    .menu__lista a:hover i {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .menu__lista a:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  .menu__lista a:focus-visible i {
+    opacity: 1;
+    transform: none;
   }
 
   .menu__pie {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.75rem;
-    color: #c9c3b6;
+    align-items: center;
+    gap: 0.25rem 1.75rem;
+    color: #c4c5c0;
   }
 
   .menu__pie a {
-    padding-block: 0.4rem;
+    padding-block: 0.6rem;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .menu__pie a:hover {
+      color: var(--papel);
+      text-decoration: underline;
+    }
+  }
+
+  .menu__pie :global(.movimiento) {
+    margin-left: auto;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .menu[open] .menu__lista li {
-      animation: entra-menu 520ms var(--curva) both;
-      animation-delay: calc(var(--i) * 45ms + 60ms);
+    .menu[open] {
+      animation: funde 0.35s var(--curva);
     }
 
-    .menu[open] {
-      animation: funde 200ms var(--curva-estandar);
+    .menu[open] .menu__lista li {
+      animation: entra-menu 0.9s var(--curva) both;
+      animation-delay: calc(var(--i) * 70ms + 80ms);
     }
   }
 
   @keyframes entra-menu {
     from {
       opacity: 0;
-      translate: 0 0.6em;
+      translate: 0 34px;
     }
   }
 

@@ -53,7 +53,7 @@ if (clases.contains('mov')) {
     const parado = clases.contains('pausa');
     botones.forEach((b) => {
       b.hidden = false;
-      b.setAttribute('aria-pressed', String(parado));
+      b.toggleAttribute('data-parado', parado);
       const texto = b.querySelector('[data-texto]');
       if (texto) texto.textContent = parado ? 'Reanudar el movimiento' : 'Parar el movimiento';
     });

@@ -5,7 +5,7 @@ estado: publicada
 frase: Una aplicación del tiempo para Android que te dice de un vistazo qué tiempo hace y qué tiempo va a hacer, también en un widget.
 lema: El tiempo de hoy, simple por fuera y preciso por dentro.
 idea: La idea es simplificar. Abrirla y tener el parte del día, si hace frío y si llueve, sin nada más. Por dentro combina varios modelos de previsión para acertar lo máximo posible.
-tarjeta: Casi ninguna aplicación del tiempo me decía lo que yo quería saber al abrirla, que es si me llevo chaqueta o no. Así que hice la mía, sin anuncios y sin recoger ningún dato.
+tarjeta: Quería abrir la aplicación del tiempo y tener el parte del día sin ir mirando hora por hora. Así que hice la mía, sin anuncios y sin recoger ningún dato.
 plataforma: Android 12 o superior
 color: '#3D5A8A'
 colorTexto: '#FFFFFF'
@@ -31,6 +31,7 @@ androidMinimo: Android 12
 hace:
   - La previsión de donde estás y de los sitios que quieras guardar.
   - Dos widgets para el escritorio, de 4×1 y de 4×2. Pintan lo último que se descargó y no descargan nada por su cuenta, así que no gastan batería de más.
+  - Por la mañana te manda una notificación con el parte del día.
   - Los avisos oficiales de AEMET, explicados en claro.
   - Te dice cuánto te puedes fiar de la previsión de cada día.
   - La calidad del aire y los niveles de polen.
@@ -66,4 +67,6 @@ fuentes:
     url: https://svs.gsfc.nasa.gov/4720
 ---
 
-Tiempo empezó porque ninguna aplicación del tiempo me terminaba de encajar. Unas iban cargadas de anuncios, otras me pedían la ubicación para todo y casi ninguna me decía lo que yo quería saber al abrirla, que es si me llevo chaqueta o no. Así que hice la mía. De momento hace pocas cosas, pero las que hace las hace bien. No recoge ningún dato tuyo y el código está abierto, por si quieres ver cómo funciona o cambiarlo a tu gusto.
+Tiempo junta en un solo sitio el parte completo, la temperatura y la lluvia, pero lo primero que ves es un resumen del día. Lo escribe la propia aplicación con sus reglas o, si le pones la clave de tu proveedor de inteligencia artificial, te hace un parte de meteorología cada día. Por la mañana te llega en una notificación con lo que para mí es esencial, que es la mínima y la máxima, si va a llover y a qué hora, y si hay algo que destacar. Así lo miras rápido y no tienes que ir hora por hora.
+
+No recoge ningún dato tuyo y el código está abierto, por si quieres ver cómo funciona o cambiarlo a tu gusto.

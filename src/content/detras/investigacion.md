@@ -7,11 +7,11 @@ idea: La idea es no empezar nada en blanco. Antes de construir miro cómo lo han
 pasos:
   - Busco referencias de lo que quiero hacer y elijo las que más me gustan, aunque sean de algo mucho más grande.
   - Se miran por dentro con las herramientas que hagan falta, y cada dato dice de dónde sale.
-  - Escribo qué me llevo, qué no y qué costaría, con franqueza.
+  - Escribo qué me llevo, qué no y qué costaría.
   - Antes de construir, pruebo la idea en una maqueta suelta que luego se tira.
   - Con eso hago el plan, y la investigación se queda guardada para la siguiente vez.
-queHace: Me ahorra tropiezos, porque cuando empiezo a construir ya sé qué funciona y lo que cuesta. Lo que se puede medir se mide en vez de suponerlo, como lo que pesa una web o lo que tarda en abrirse en un móvil lento.
-queNoHace: No copia el trabajo de nadie. De otras webs y aplicaciones aprendo cómo están hechas, pero sus imágenes y su código se quedan donde están. Tampoco sustituye a probar en un móvil de verdad, porque simular un móvil lento en el ordenador no es lo mismo. Y las notas de cada investigación las guardo para mí y las voy contando aquí poco a poco.
+queHace: Me sirve para no empezar a ciegas. Cuando me pongo a construir ya sé qué funciona y cuánto trabajo lleva. Y lo que se puede medir lo mido en vez de suponerlo, como lo que pesa una web o lo que tarda en abrirse en un móvil lento.
+queNoHace: No copio el trabajo de nadie. De otras webs y aplicaciones aprendo cómo están hechas, pero sus imágenes y su código no los uso. Tampoco sustituye a probarlo en un móvil de verdad, porque simularlo en el ordenador no es lo mismo. Y las notas de cada investigación me las quedo yo y las voy contando aquí poco a poco.
 punto: Es la forma de empezar cada encargo. La página de créditos, con quién ha hecho cada cosa que uso y con qué licencia, está a medio escribir.
 ---
 

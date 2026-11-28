@@ -7,7 +7,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Tarjeta from '../../components/Tarjeta.astro';
 import Visor from '../../components/Visor.astro';
-import { apps, transicion, textoEstado } from '../../lib/apps';
+import { apps, transicion, textoEstado, capturasCabecera } from '../../lib/apps';
 import { ultimaVersion, megas } from '../../lib/github';
 
 export async function getStaticPaths() {
@@ -26,10 +26,10 @@ const version = publicada && d.repoApi ? await ultimaVersion(d.repoApi) : null;
 const fecha = (f: Date) => f.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 const repoCorto = d.codigo?.replace('https://github.com/', '');
 const dos = (n: number) => String(n).padStart(2, '0');
-// Arriba, las dos primeras pantallas enteras. Debajo, todas, cada una en su tarjeta.
+// Arriba, las dos primeras pantallas enteras (las mismas que en la portada y el catálogo, ver capturasCabecera).
+// Debajo, todas, cada una en su tarjeta.
 // Con «?? []» porque una caché de contenido antigua puede traer aplicaciones sin este campo.
 const ambientes = d.ambientes ?? [];
-const pantallas = d.capturas.filter((c) => c.alto > c.ancho).slice(0, 2);
 ---
 
 <Base titulo={d.nombre} descripcion={d.frase}>
@@ -60,7 +60,7 @@ const pantallas = d.capturas.filter((c) => c.alto > c.ancho).slice(0, 2);
         }
       </div>
       <Tarjeta
-        capturas={pantallas.length > 0 ? pantallas : d.capturas.slice(0, 1)}
+        capturas={capturasCabecera(app)}
         nombre={d.nombre}
         color={d.color}
         paralaje

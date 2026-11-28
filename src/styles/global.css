@@ -664,6 +664,33 @@ html.mov [data-entra].on {
     animation-duration: 620ms;
     animation-timing-function: var(--curva);
   }
+
+  /* La tarjeta de una aplicación viaja de la portada o el catálogo a su página y vuelve. Lleva las mismas capturas
+     en los dos lados, así que solo cambia de sitio y de tamaño. Las dos fotos llenan el recuadro sin estirarse
+     (los móviles están centrados, así que recortar los bordes del fondo no se nota) y se cruzan rápido. */
+  ::view-transition-old(*.tarjeta),
+  ::view-transition-new(*.tarjeta) {
+    height: 100%;
+    object-fit: cover;
+    animation-duration: 260ms;
+  }
+
+  /* Mientras dura el viaje, las capturas no se desplazan con la página (el paralaje), para que salgan y lleguen
+     en el mismo sitio. Al acabar se colocan despacio (clase «asienta», la pone Base.astro). */
+  html:active-view-transition [data-paralaje] {
+    --y: 0px !important;
+  }
+
+  /* La tarjeta que llega (por ejemplo, al volver a la portada) ya está en su sitio, sin esperar a su entrada al bajar. */
+  html:active-view-transition .marco,
+  html:active-view-transition [data-entra]:has(> .marco) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html.asienta [data-paralaje] > * {
+    transition: transform 0.7s var(--curva);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

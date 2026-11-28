@@ -59,6 +59,19 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
           }
         };
         c.add('js');
+        // El viaje de la tarjeta entre páginas (global.css): al salir, las capturas vuelven a su sitio sin paralaje;
+        // al llegar, se colocan despacio cuando acaba el viaje.
+        addEventListener('pageswap', (e) => {
+          if (e.viewTransition) document.querySelectorAll('[data-paralaje]').forEach((m) => m.style.setProperty('--y', '0px'));
+        });
+        addEventListener('pagereveal', (e) => {
+          if (!e.viewTransition) return;
+          const asienta = () => {
+            c.add('asienta');
+            setTimeout(() => c.remove('asienta'), 800);
+          };
+          e.viewTransition.finished.then(asienta, asienta);
+        });
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         c.add('mov');
         if (lee('pausa')) c.add('pausa');

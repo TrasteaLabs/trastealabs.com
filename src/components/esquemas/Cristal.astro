@@ -1,0 +1,403 @@
+---
+// Cómo funciona Cristal: la misma pieza (escena, tarjeta translúcida, cifra y botón en píldora) pintada con el color
+// de cada aplicación que sigue Cristal. Con el selector se cambia de aplicación y se ve que solo cambia el color.
+// Al entrar, la pieza se monta por capas y pasa una vez por las tres aplicaciones. PersonalOS no sale porque
+// todavía lleva su propio diseño. Los colores salen de src/content/apps/*.md (`color`, `colorTexto`, `acento`).
+import { getCollection } from 'astro:content';
+import Pies from './Pies.astro';
+
+interface Props {
+  pasos: string[];
+}
+const { pasos } = Astro.props;
+
+const SIGUEN = ['tiempo', 'cuaderno', 'finanzas'];
+const todas = await getCollection('apps');
+const apps = SIGUEN.map((id) => todas.find((a) => a.id === id))
+  .filter((a) => a && a.data.color)
+  .map((a) => ({ id: a!.id, nombre: a!.data.nombre, color: a!.data.color!, texto: a!.data.colorTexto ?? '#FFFFFF', acento: a!.data.acento ?? '#FFFFFF' }));
+
+// Contraste WCAG entre el texto y la escena, para enseñarlo medido.
+const lum = (hex: string) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const contraste = (a: string, b: string) => {
+  const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+  return ((x + 0.05) / (y + 0.05)).toFixed(1).replace('.', ',');
+};
+const primera = apps[0]?.id;
+---
+
+<figure class="esquema cristal" data-esquema data-cristal data-dura="2600">
+  <div class="cristal__cuerpo">
+    <div
+      class="muestra"
+      role="img"
+      aria-label={`La misma tarjeta pintada con el color de ${apps.map((a) => a.nombre).join(', ').replace(/, ([^,]*)$/, ' y $1')}. Cambia el color de la escena. La tarjeta translúcida, el botón en píldora y el contraste mínimo de 4,5 a 1 se quedan igual.`}
+    >
+      {
+        apps.map((a) => (
+          <div class:list={['capa', { activa: a.id === primera }]} data-app={a.id} style={`--c:${a.color};--t:${a.texto};--a:${a.acento}`}>
+            <span class="escena" data-parte="1" />
+            <span class="tarjeta" data-parte="3">
+              <span class="tarjeta__rotulo">
+                <i class="tarjeta__acento" />
+                Hoy
+              </span>
+              <b class="tarjeta__cifra">24</b>
+              <span class="tarjeta__linea" />
+              <span class="tarjeta__linea tarjeta__linea--corta" />
+              <span class="tarjeta__pildora">Ver más</span>
+            </span>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="leyenda">
+      <div class="selector" role="group" aria-label="Elegir la aplicación">
+        {
+          apps.map((a) => (
+            <button class="selector__app" type="button" data-elige={a.id} aria-pressed={a.id === primera ? 'true' : 'false'} style={`--c:${a.color}`}>
+              <i aria-hidden="true" />
+              {a.nombre}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="grupo" data-parte="1">
+        <p class="etiqueta grupo__titulo">Cambia con cada aplicación</p>
+        <dl>
+          <div>
+            <dt>Color de la escena</dt>
+            <dd class="etiqueta">
+              {
+                apps.map((a) => (
+                  <span class:list={['v', { activa: a.id === primera }]} data-app={a.id}>
+                    {a.color}
+                  </span>
+                ))
+              }
+            </dd>
+          </div>
+          <div>
+            <dt>Acento</dt>
+            <dd class="etiqueta">
+              {
+                apps.map((a) => (
+                  <span class:list={['v', { activa: a.id === primera }]} data-app={a.id}>
+                    {a.acento}
+                  </span>
+                ))
+              }
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="grupo" data-parte="2">
+        <p class="etiqueta grupo__titulo">Igual en todas</p>
+        <dl>
+          <div data-parte="2 3">
+            <dt>Tarjeta translúcida</dt>
+            <dd class="etiqueta">Radio 28</dd>
+          </div>
+          <div data-parte="2 3">
+            <dt>Acción principal</dt>
+            <dd class="etiqueta">En píldora</dd>
+          </div>
+          <div data-parte="2 4">
+            <dt>Contraste del texto</dt>
+            <dd class="etiqueta">
+              {
+                apps.map((a) => (
+                  <span class:list={['v', { activa: a.id === primera }]} data-app={a.id}>
+                    {contraste(a.texto, a.color)}:1
+                  </span>
+                ))
+              }
+              <span class="secundario"> · mínimo 4,5:1</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <figcaption><Pies pasos={pasos} /></figcaption>
+</figure>
+
+<script>
+  import { vivo } from '../../scripts/esquemas';
+
+  document.querySelectorAll<HTMLElement>('[data-cristal]').forEach((fig) => {
+    const botones = [...fig.querySelectorAll<HTMLButtonElement>('[data-elige]')];
+    const ids = botones.map((b) => b.dataset.elige ?? '');
+    let tocado = false;
+    const elige = (id: string) => {
+      fig.querySelectorAll<HTMLElement>('[data-app]').forEach((el) => el.classList.toggle('activa', el.dataset.app === id));
+      botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.elige === id)));
+    };
+    botones.forEach((b) =>
+      b.addEventListener('click', () => {
+        tocado = true;
+        elige(b.dataset.elige ?? '');
+      }),
+    );
+    // Al entrar, una sola vuelta por las aplicaciones, y vuelve a la primera. Si se toca el selector, se para.
+    fig.addEventListener('esquema:entra', () => {
+      if (!vivo()) return;
+      const vuelta = [...ids.slice(1), ids[0]];
+      vuelta.forEach((id, i) =>
+        setTimeout(() => {
+          if (!tocado && vivo()) elige(id);
+        }, 2400 + i * 1700),
+      );
+    });
+  });
+</script>
+
+<style>
+  .cristal {
+    max-width: 52rem;
+  }
+
+  .cristal__cuerpo {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .cristal__cuerpo > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 46rem) {
+    .cristal__cuerpo {
+      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+      column-gap: clamp(2rem, 4vw, 3.5rem);
+    }
+  }
+
+  /* --- La muestra: un trozo de pantalla con su escena y una tarjeta encima --- */
+  .muestra {
+    position: relative;
+    width: 100%;
+    max-width: 20rem;
+    aspect-ratio: 4 / 5;
+    container-type: inline-size;
+    border-radius: clamp(18px, 2.2vw, 26px);
+    overflow: hidden;
+    background: var(--marco);
+  }
+
+  .capa {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--t);
+  }
+
+  .capa:not(.activa) {
+    opacity: 0;
+  }
+
+  /* La escena quieta: el color de la aplicación con una luz suave arriba. */
+  .escena {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(120% 70% at 30% 0%, color-mix(in oklab, var(--c), white 16%) 0%, transparent 70%),
+      var(--c);
+  }
+
+  /* La tarjeta translúcida de Cristal: relleno blanco, borde de luz de 1 px y radio 28 (aquí a escala). */
+  .tarjeta {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    width: 74cqw;
+    padding: 7cqw 7cqw 7.5cqw;
+    border-radius: 9cqw;
+    background: rgb(255 255 255 / 0.12);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+  }
+
+  .tarjeta__rotulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.4cqw;
+    font-size: 4.6cqw;
+    font-weight: 500;
+    opacity: 0.8;
+  }
+
+  .tarjeta__acento {
+    width: 2.6cqw;
+    height: 2.6cqw;
+    border-radius: 50%;
+    background: var(--a);
+  }
+
+  .tarjeta__cifra {
+    margin: 1.5cqw 0 3cqw;
+    font-size: 24cqw;
+    font-weight: 200;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .tarjeta__linea {
+    width: 100%;
+    height: 2.6cqw;
+    margin-bottom: 2.4cqw;
+    border-radius: 99px;
+    background: currentColor;
+    opacity: 0.3;
+  }
+
+  .tarjeta__linea--corta {
+    width: 62%;
+  }
+
+  .tarjeta__pildora {
+    margin-top: 4cqw;
+    padding: 2.6cqw 6cqw;
+    border-radius: 99px;
+    background: #fff;
+    color: var(--tinta);
+    font-size: 4.4cqw;
+    font-weight: 500;
+  }
+
+  /* --- La leyenda: el selector y lo que cambia y lo que no --- */
+  .leyenda {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .selector__app {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 18px 0 14px;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--tinta);
+    font: 400 0.9375rem/1 var(--letra);
+    cursor: pointer;
+    transition:
+      border-color var(--normal) var(--curva),
+      background-color var(--normal) var(--curva);
+  }
+
+  .selector__app i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+
+  .selector__app[aria-pressed='true'] {
+    border-color: var(--tinta);
+    background: color-mix(in oklab, var(--papel), white 45%);
+  }
+
+  @media (hover: hover) {
+    .selector__app:hover {
+      border-color: var(--tinta);
+    }
+  }
+
+  .grupo__titulo {
+    margin: 0 0 0.25rem;
+    color: var(--gris);
+  }
+
+  .grupo dl {
+    margin: 0;
+  }
+
+  .grupo dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--linea);
+  }
+
+  .grupo dt {
+    font-size: 1rem;
+  }
+
+  .grupo dd {
+    margin: 0;
+  }
+
+  .v:not(.activa) {
+    display: none;
+  }
+
+  /* --- El movimiento: el cambio de aplicación funde, y al entrar la pieza se monta por capas --- */
+  :global(html.mov:not(.pausa)) .capa {
+    transition: opacity var(--lento) var(--curva);
+  }
+
+  :global(html.mov:not(.pausa)) .cristal:not(.on) :is(.escena, .tarjeta, .tarjeta__cifra, .tarjeta__linea, .tarjeta__pildora, .grupo) {
+    opacity: 0;
+  }
+
+  :global(html.mov:not(.pausa)) .cristal:not(.on) .tarjeta {
+    transform: translateY(10cqw) scale(0.96);
+  }
+
+  :global(html.mov:not(.pausa)) .cristal:not(.on) :is(.tarjeta__cifra, .tarjeta__linea, .tarjeta__pildora) {
+    transform: translateY(3cqw);
+  }
+
+  :global(html.mov:not(.pausa)) .cristal.on:not(.hecho) .escena {
+    transition: opacity 0.8s var(--curva);
+  }
+
+  :global(html.mov:not(.pausa)) .cristal.on:not(.hecho) .tarjeta {
+    transition:
+      opacity 0.8s var(--curva) 0.35s,
+      transform 1s var(--curva) 0.35s;
+  }
+
+  :global(html.mov:not(.pausa)) .cristal.on:not(.hecho) :is(.tarjeta__cifra, .tarjeta__linea, .tarjeta__pildora) {
+    transition:
+      opacity 0.6s var(--curva) 0.8s,
+      transform 0.8s var(--curva) 0.8s;
+  }
+
+  :global(html.mov:not(.pausa)) .cristal.on:not(.hecho) .tarjeta__linea {
+    transition-delay: 0.95s;
+  }
+
+  :global(html.mov:not(.pausa)) .cristal.on:not(.hecho) .tarjeta__pildora {
+    transition-delay: 1.15s;
+  }
+
+  :global(html.mov:not(.pausa)) .cristal.on:not(.hecho) .grupo {
+    transition: opacity 0.8s var(--curva) 1.3s;
+  }
+
+  /* La línea corta y la píldora conservan su opacidad propia al acabar. */
+  :global(html.mov:not(.pausa)) .cristal.on:not(.hecho) .tarjeta__linea {
+    opacity: 0.3;
+  }
+</style>

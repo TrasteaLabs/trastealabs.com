@@ -1,0 +1,24 @@
+---
+// Los pies de un esquema: los pasos de «Cómo funciona», tal cual, cada uno un botón que enciende su parte del dibujo
+// (scripts/esquemas.ts). Sin JavaScript se leen como una lista numerada normal. Estilos en global.css (.pies).
+interface Props {
+  pasos: string[];
+}
+const { pasos } = Astro.props;
+const dos = (n: number) => String(n).padStart(2, '0');
+---
+
+<ol class="pies">
+  {
+    pasos.map((t, i) => (
+      <li>
+        <button class="pie" type="button" data-paso={String(i + 1)} data-parte={String(i + 1)}>
+          <span class="pie__n" aria-hidden="true">
+            {dos(i + 1)}
+          </span>
+          <span>{t}</span>
+        </button>
+      </li>
+    ))
+  }
+</ol>

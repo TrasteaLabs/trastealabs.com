@@ -541,6 +541,100 @@ html.intro.con-carga {
   margin-top: 2rem;
 }
 
+/* --- Los esquemas de «cómo funciona» (components/esquemas/, scripts/esquemas.ts) ---
+   Un dibujo que se mueve una vez al entrar y unos pies que se pueden pulsar. Lo que se anima, solo con «mov»
+   y sin «pausa»; si no, cada esquema se ve ya en su estado final. */
+.esquema {
+  margin: 0;
+  max-width: 52rem;
+}
+
+/* Con una parte encendida, lo demás del dibujo se queda atrás. */
+.esquema [data-parte] {
+  transition: opacity var(--normal) var(--curva);
+}
+
+.esquema[data-activo] [data-parte]:not(.activo) {
+  opacity: 0.28;
+}
+
+.esquema__nota {
+  margin: 0 0 1rem;
+  color: var(--gris);
+}
+
+/* Los pies: los pasos de siempre, cada uno un botón que enciende su parte del dibujo. */
+.pies {
+  max-width: 40rem;
+  margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pies li {
+  border-top: 1px solid var(--linea);
+}
+
+.pies li:first-child {
+  border-top-color: var(--tinta);
+}
+
+.pie {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  width: 100%;
+  min-height: 44px;
+  padding: 1rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity var(--normal) var(--curva);
+}
+
+.pie__n {
+  position: relative;
+  padding-top: 0.5em;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  color: var(--gris);
+}
+
+/* Encendido: el número pasa a tinta y le sale un punto delante. */
+.pie__n::before {
+  content: '';
+  position: absolute;
+  left: -0.85rem;
+  top: calc(0.5em + 0.45em);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--olivo);
+  opacity: 0;
+  transition: opacity var(--normal) var(--curva);
+}
+
+.pie.activo .pie__n,
+.pie[aria-pressed='true'] .pie__n {
+  color: var(--tinta);
+}
+
+.pie.activo .pie__n::before,
+.pie[aria-pressed='true'] .pie__n::before {
+  opacity: 1;
+}
+
+.esquema[data-activo] .pie:not(.activo) {
+  opacity: 0.45;
+}
+
+.pie:focus-visible {
+  outline-offset: 2px;
+}
+
 /* Entrar al llegar. Solo con JavaScript y con el movimiento permitido (clase «mov» en <html>);
    sin eso, todo está a la vista desde el principio. Lo enciende src/scripts/sitio.ts. */
 html.mov [data-entra] {

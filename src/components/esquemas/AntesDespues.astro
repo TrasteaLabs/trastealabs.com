@@ -1,0 +1,169 @@
+---
+// El antes y el después de la portada, para la entrada «Cómo se ha hecho esta web». Las dos capturas en el mismo
+// marco y dos botones para pasar de una a otra. Con movimiento, al entrar se ve el antes y funde solo al después.
+// Sin JavaScript o sin movimiento se ve el después, con los dos pies de foto de siempre.
+const base = '/blog/como-se-ha-hecho-esta-web';
+const estados = [
+  {
+    id: 'antes',
+    boton: 'Antes · 27 nov',
+    src: `${base}/primera-version.webp`,
+    alt: 'La portada de la primera versión, con fondo crema, el titular «Hago en casa las aplicaciones que necesito» en letra grande y el símbolo de Trastea Labs en 3D a la derecha.',
+    pie: 'La primera versión, del 27 de noviembre. Fondo crema, titular grande y el símbolo en 3D.',
+  },
+  {
+    id: 'despues',
+    boton: 'Después · 28 nov',
+    src: `${base}/rediseno.webp`,
+    alt: 'La portada del rediseño, con fondo blanco roto, el logo de Trastea Labs dibujado con puntos en el centro y la frase de entrada abajo a la izquierda.',
+    pie: 'El rediseño, del 28 de noviembre. El logo está hecho de puntos.',
+  },
+];
+const final = 'despues';
+---
+
+<figure class="esquema ad" data-esquema data-ad data-dura="3000">
+  <div class="ad__marco">
+    {
+      estados.map((e) => (
+        <img
+          class:list={['ad__img', { activa: e.id === final }]}
+          data-estado={e.id}
+          src={e.src}
+          alt={e.alt}
+          width="900"
+          height="562"
+          loading="lazy"
+          decoding="async"
+          aria-hidden={e.id === final ? undefined : 'true'}
+        />
+      ))
+    }
+  </div>
+  <div class="ad__barra" role="group" aria-label="Elegir la versión de la portada">
+    {
+      estados.map((e) => (
+        <button class="ad__boton etiqueta" type="button" data-elige={e.id} aria-pressed={e.id === final ? 'true' : 'false'}>
+          {e.boton}
+        </button>
+      ))
+    }
+  </div>
+  <figcaption class="ad__pies">
+    {
+      estados.map((e) => (
+        <span class:list={['ad__pie', { activa: e.id === final }]} data-estado={e.id} aria-hidden={e.id === final ? undefined : 'true'}>
+          {e.pie}
+        </span>
+      ))
+    }
+  </figcaption>
+</figure>
+
+<script>
+  import { vivo } from '../../scripts/esquemas';
+
+  document.querySelectorAll<HTMLElement>('[data-ad]').forEach((fig) => {
+    const botones = [...fig.querySelectorAll<HTMLButtonElement>('[data-elige]')];
+    let tocado = false;
+    const pon = (id: string) => {
+      fig.querySelectorAll<HTMLElement>('[data-estado]').forEach((el) => {
+        const si = el.dataset.estado === id;
+        el.classList.toggle('activa', si);
+        if (si) el.removeAttribute('aria-hidden');
+        else el.setAttribute('aria-hidden', 'true');
+      });
+      botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.elige === id)));
+    };
+    botones.forEach((b) =>
+      b.addEventListener('click', () => {
+        tocado = true;
+        pon(b.dataset.elige ?? 'despues');
+      }),
+    );
+    // Con movimiento empieza en el antes y, al verse, funde una vez al después.
+    if (!vivo()) return;
+    pon('antes');
+    fig.addEventListener('esquema:entra', () =>
+      setTimeout(() => {
+        if (!tocado) pon('despues');
+      }, 1600),
+    );
+  });
+</script>
+
+<style>
+  .ad__marco {
+    display: grid;
+    aspect-ratio: 900 / 562;
+    border-radius: clamp(10px, 1.4vw, 18px);
+    overflow: hidden;
+    background: var(--marco);
+    box-shadow: inset 0 0 0 1px rgb(21 23 28 / 0.05);
+  }
+
+  /* Las dos capturas en la misma celda, una encima de otra. */
+  .ad__img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ad__img:not(.activa) {
+    opacity: 0;
+  }
+
+  .ad__barra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 0.9rem;
+  }
+
+  .ad__boton {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--gris);
+    cursor: pointer;
+    transition:
+      border-color var(--normal) var(--curva),
+      color var(--normal) var(--curva);
+  }
+
+  .ad__boton[aria-pressed='true'] {
+    border-color: var(--tinta);
+    color: var(--tinta);
+  }
+
+  @media (hover: hover) {
+    .ad__boton:hover {
+      border-color: var(--tinta);
+      color: var(--tinta);
+    }
+  }
+
+  /* Los pies, también en la misma celda, para que el cambio no mueva nada. */
+  .ad__pies {
+    display: grid;
+    margin-top: 0.75rem;
+    color: var(--gris);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .ad__pie {
+    grid-area: 1 / 1;
+  }
+
+  .ad__pie:not(.activa) {
+    opacity: 0;
+  }
+
+  :global(html.mov:not(.pausa)) :is(.ad__img, .ad__pie) {
+    transition: opacity 0.9s var(--curva);
+  }
+</style>

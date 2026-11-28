@@ -1,0 +1,158 @@
+---
+// El blog: una fila por entrada, de la más nueva a la más antigua, como las filas de la portada.
+// Sin etiquetas, buscador ni páginas: con pocas entradas no hacen falta.
+import Base from '../../layouts/Base.astro';
+import { entradas, enlaceEntrada, fechaCorta } from '../../lib/blog';
+
+const lista = await entradas();
+---
+
+<Base
+  titulo="Blog"
+  descripcion="El blog de Trastea Labs. Cada vez que construyo algo lo cuento aquí, con lo que salió bien y lo que no salió a la primera."
+>
+  <header id="primera" class="texto-cabeza envoltura">
+    <p class="rotulo etiqueta">Blog</p>
+    <h1>Lo que voy construyendo, contado</h1>
+    <p class="entrada">
+      Cada vez que construyo algo lo cuento aquí, con lo que quería conseguir y lo que no salió a la primera.
+    </p>
+  </header>
+
+  <section class="envoltura" aria-labelledby="t-entradas">
+    <h2 class="solo-lector" id="t-entradas">Entradas</h2>
+    <ul class="entradas">
+      {
+        lista.map((e) => (
+          <li>
+            <a class="entrada-fila" href={enlaceEntrada(e)} data-entra>
+              <time class="etiqueta entrada-fila__fecha" datetime={e.data.fecha.toISOString().slice(0, 10)}>
+                {fechaCorta(e.data.fecha)}
+              </time>
+              <b>{e.data.titulo}</b>
+              <span class="entrada-fila__resumen">{e.data.resumen}</span>
+              <i aria-hidden="true">→</i>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="rss etiqueta">
+      <a href="/rss.xml">Seguir el blog por RSS</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .entradas {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .entrada-fila {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.55fr 1.6fr 1.2fr auto;
+    gap: 20px;
+    align-items: baseline;
+    padding: 34px 0;
+    border-top: 1px solid var(--linea);
+    color: var(--tinta);
+    text-decoration: none;
+  }
+
+  .entrada-fila::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 100%;
+    height: 1px;
+    background: var(--tinta);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s var(--curva-linea);
+  }
+
+  .entrada-fila__fecha {
+    color: var(--gris);
+  }
+
+  .entrada-fila b {
+    font-weight: 300;
+    font-size: clamp(1.6rem, 3.4vw, 3rem);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    text-wrap: balance;
+    transition: transform 0.7s var(--curva);
+  }
+
+  .entrada-fila__resumen {
+    max-width: 38ch;
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    line-height: 1.5;
+  }
+
+  .entrada-fila i {
+    font-style: normal;
+    transition: transform 0.7s var(--curva);
+  }
+
+  @media (hover: hover) {
+    .entrada-fila:hover::before {
+      transform: scaleX(1);
+    }
+
+    .entrada-fila:hover b {
+      transform: translateX(14px);
+    }
+
+    .entrada-fila:hover i {
+      transform: translateX(8px);
+    }
+  }
+
+  .entrada-fila:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  .rss {
+    margin: 1.5rem 0 0;
+  }
+
+  .rss a {
+    display: inline-block;
+    padding-block: 0.55rem;
+    color: var(--gris);
+  }
+
+  @media (max-width: 760px) {
+    .entrada-fila {
+      grid-template-columns: 1fr auto;
+      row-gap: 10px;
+      padding: 26px 0;
+    }
+
+    .entrada-fila__fecha {
+      grid-column: 1 / 3;
+      grid-row: 1;
+    }
+
+    .entrada-fila b {
+      grid-column: 1 / 2;
+      grid-row: 2;
+    }
+
+    .entrada-fila i {
+      grid-column: 2 / 3;
+      grid-row: 2;
+    }
+
+    .entrada-fila__resumen {
+      grid-column: 1 / 3;
+      grid-row: 3;
+    }
+  }
+</style>

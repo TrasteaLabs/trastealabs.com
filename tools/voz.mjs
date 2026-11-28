@@ -7,7 +7,8 @@ const REGLAS = [
   [/hech[oa]s? con cariño/i, '«hecho con cariño» no; la dedicación sí'],
   [/cabe destacar|en definitiva|sin duda|sumérgete|siguiente nivel|revolucionari|potenciar/i, 'muletilla de anuncio'],
   [/\bdescubre\b/i, '«descubre», de anuncio'],
-  [/no es solo\b[^.]*,\s*es\b/i, '«no es solo X, es Y»'],
+  // «No es solo X, es Y», también partido en dos frases («No es solo X. Es Y»): basta con el arranque.
+  [/\bno es s[oó]lo\b/i, '«no es solo X, es Y»'],
   [/cargando…|cargando\.\.\./i, '«Cargando…»; mejor un esqueleto o nada'],
   [/¡ups|¡atención|¿estás seguro/i, 'alarma o exclamación de app'],
   [/\bpronto\b/i, '«pronto»; mejor una fecha o «más adelante»'],

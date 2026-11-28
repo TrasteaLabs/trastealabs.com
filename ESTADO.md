@@ -3,7 +3,7 @@
 Actualizado: 28-11-2026
 
 ## Encargo en curso
-003-detras-y-blog · fase: construcción
+003-detras-y-blog · fase: revisión
 
 Plan en `docs/encargos/003-detras-y-blog/plan.md`. Páginas propias de Becario, Cristal, Consumo e Investigación, y el blog con su primera entrada.
 

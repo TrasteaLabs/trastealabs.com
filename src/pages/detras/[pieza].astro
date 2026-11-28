@@ -1,0 +1,338 @@
+---
+// La página de cada pieza de «Lo que hay detrás» (Becario, Cristal, Consumo e Investigación).
+// Sigue a la de aplicación a propósito: arriba el número, el tipo, el nombre grande y fino y la idea;
+// debajo, bloques con el rótulo a la izquierda (su historia, cómo funciona, qué hace y qué no, en qué punto está)
+// y al pie las otras tres. No hay página índice /detras/: el índice es la sección de la portada.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { piezas, enlace } from '../../lib/detras';
+
+export async function getStaticPaths() {
+  const lista = await piezas();
+  return lista.map((pieza, i) => ({
+    params: { pieza: pieza.id },
+    props: { pieza, numero: i + 1, total: lista.length, otras: lista.filter((o) => o.id !== pieza.id) },
+  }));
+}
+
+const { pieza, numero, total, otras } = Astro.props;
+const d = pieza.data;
+const { Content } = await render(pieza);
+const dos = (n: number) => String(n).padStart(2, '0');
+// Con «?? []» porque una caché de contenido antigua puede traer piezas sin este campo.
+const pasos = d.pasos ?? [];
+const repoCorto = d.codigo?.replace('https://github.com/', '');
+---
+
+<Base titulo={d.nombre} descripcion={d.texto}>
+  <article>
+    <header id="primera" class="cabeza">
+      <p class="cabeza__meta etiqueta">
+        <span>{dos(numero)} / {dos(total)}</span>
+        <span>{d.tipo}</span>
+        <span>Lo que hay detrás</span>
+      </p>
+      <h1>{d.nombre}</h1>
+      <p class="cabeza__idea">{d.idea}</p>
+    </header>
+
+    <div class="cuerpo">
+      <section class="bloque" aria-labelledby="historia" data-entra>
+        <h2 id="historia" class="rotulo etiqueta">Su historia</h2>
+        <div class="prosa historia"><Content /></div>
+      </section>
+
+      {
+        pasos.length > 0 && (
+          <section class="bloque" aria-labelledby="como" data-entra>
+            <h2 id="como" class="rotulo etiqueta">Cómo funciona</h2>
+            <ol class="pasos">
+              {pasos.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+
+      <section class="bloque" aria-labelledby="hace" data-entra>
+        <h2 id="hace" class="rotulo etiqueta">Qué hace</h2>
+        <ul class="lista">{d.hace.map((t) => <li>{t}</li>)}</ul>
+      </section>
+
+      <section class="bloque" aria-labelledby="no-hace" data-entra>
+        <h2 id="no-hace" class="rotulo etiqueta">Qué no hace</h2>
+        <ul class="lista lista--no">{d.noHace.map((t) => <li>{t}</li>)}</ul>
+      </section>
+
+      <section class="bloque" aria-labelledby="punto" data-entra>
+        <h2 id="punto" class="rotulo etiqueta">En qué punto está</h2>
+        <div class="punto-texto">
+          <p>{d.punto}</p>
+          {
+            d.codigo && (
+              <p class="codigo">
+                El código está abierto, en <a href={d.codigo}>{repoCorto}</a>.
+              </p>
+            )
+          }
+        </div>
+      </section>
+    </div>
+
+    <nav class="otras" aria-labelledby="otras">
+      <h2 id="otras" class="rotulo etiqueta">Lo demás que hay detrás</h2>
+      <ul>
+        {
+          otras.map((o) => (
+            <li>
+              <a class="otra" href={enlace(o)}>
+                <b>{o.data.nombre}</b>
+                <span class="etiqueta otra__tipo">{o.data.tipo}</span>
+                <span class="otra__texto">{o.data.texto}</span>
+                <i aria-hidden="true">→</i>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  /* --- Arriba: el número, el tipo, el nombre grande y la idea. Sin captura: aquí manda el texto. --- */
+  .cabeza {
+    padding: calc(var(--cabecera) + clamp(3rem, 12vh, 8rem)) var(--borde) clamp(3.5rem, 10vh, 6.5rem);
+  }
+
+  .cabeza__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0;
+    color: var(--gris);
+  }
+
+  .cabeza h1 {
+    margin: 14px 0 clamp(22px, 4vh, 40px);
+    font-weight: 200;
+    font-size: var(--t-nombre);
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+    overflow-wrap: anywhere;
+  }
+
+  .cabeza__idea {
+    max-width: 30em;
+    margin: 0;
+    font-size: var(--t-sub);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  /* --- El cuerpo: rótulo a la izquierda y contenido a la derecha, con una raya entre bloques --- */
+  .cuerpo {
+    padding: 0 var(--borde);
+  }
+
+  .bloque {
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(2.5rem, 7vh, 4.5rem) 0;
+    border-top: 1px solid var(--linea);
+  }
+
+  .bloque > * {
+    min-width: 0;
+  }
+
+  .bloque > .rotulo {
+    align-self: start;
+    padding-top: 0.5em;
+  }
+
+  @media (min-width: 60rem) {
+    .bloque {
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: 20px;
+    }
+
+    .bloque > .rotulo {
+      grid-column: 1 / 4;
+    }
+
+    .bloque > :not(.rotulo) {
+      grid-column: 4 / 13;
+    }
+  }
+
+  .historia :global(p:first-child) {
+    font-size: var(--t-entrada);
+    line-height: 1.5;
+  }
+
+  .lista,
+  .pasos {
+    max-width: 40rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lista li,
+  .pasos li {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    padding-block: 1rem;
+    border-top: 1px solid var(--linea);
+  }
+
+  .lista li:first-child,
+  .pasos li:first-child {
+    border-top-color: var(--tinta);
+  }
+
+  .lista li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-top: 0.68em;
+    border-radius: 50%;
+    background: var(--tinta);
+  }
+
+  .lista--no li::before {
+    background: transparent;
+    border: 1px solid var(--gris);
+  }
+
+  .pasos {
+    counter-reset: paso;
+  }
+
+  .pasos li {
+    counter-increment: paso;
+  }
+
+  .pasos li::before {
+    content: counter(paso, decimal-leading-zero);
+    padding-top: 0.5em;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    color: var(--gris);
+  }
+
+  .punto-texto {
+    max-width: 40rem;
+    font-size: var(--t-entrada);
+    line-height: 1.5;
+  }
+
+  .codigo {
+    font-size: 1.0625rem;
+  }
+
+  /* --- Las otras tres, en filas como las de la portada --- */
+  .otras {
+    padding: clamp(4rem, 14vh, 8rem) var(--borde) 0;
+  }
+
+  .otras > .rotulo {
+    padding-bottom: 5vh;
+  }
+
+  .otras ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .otra {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 0.7fr 1.6fr auto;
+    gap: 20px;
+    align-items: baseline;
+    padding: 30px 0;
+    border-top: 1px solid var(--linea);
+    text-decoration: none;
+  }
+
+  .otra::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 100%;
+    height: 1px;
+    background: var(--tinta);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s var(--curva-linea);
+  }
+
+  .otra b {
+    font-weight: 300;
+    font-size: clamp(1.6rem, 3.4vw, 3rem);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    transition: transform 0.7s var(--curva);
+  }
+
+  .otra__tipo {
+    color: var(--gris);
+  }
+
+  .otra__texto {
+    max-width: 38ch;
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    line-height: 1.5;
+  }
+
+  .otra i {
+    font-style: normal;
+    transition: transform 0.7s var(--curva);
+  }
+
+  @media (hover: hover) {
+    .otra:hover::before {
+      transform: scaleX(1);
+    }
+
+    .otra:hover b {
+      transform: translateX(14px);
+    }
+
+    .otra:hover i {
+      transform: translateX(8px);
+    }
+  }
+
+  .otra:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  @media (max-width: 760px) {
+    .cabeza {
+      padding-top: calc(var(--cabecera) + 7vh);
+    }
+
+    .otra {
+      grid-template-columns: 1fr auto;
+      row-gap: 8px;
+      padding: 24px 0;
+    }
+
+    .otra__tipo {
+      grid-column: 1 / 2;
+      grid-row: 2;
+    }
+
+    .otra__texto {
+      grid-column: 1 / 3;
+      grid-row: 3;
+    }
+  }
+</style>

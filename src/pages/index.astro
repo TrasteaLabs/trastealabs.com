@@ -5,9 +5,10 @@
 import Base from '../layouts/Base.astro';
 import Tarjeta from '../components/Tarjeta.astro';
 import { apps, transicion, textoEstadoLargo } from '../lib/apps';
-import { detras } from '../lib/sitio';
+import { piezas, enlace } from '../lib/detras';
 
 const lista = await apps();
+const detras = await piezas();
 const dos = (n: number) => String(n).padStart(2, '0');
 ---
 
@@ -87,11 +88,11 @@ const dos = (n: number) => String(n).padStart(2, '0');
       {
         detras.map((f, i) => (
           <li>
-            <a class="fila" href={`/proyecto/#${f.id}`} data-entra>
+            <a class="fila" href={enlace(f)} data-entra>
               <span class="etiqueta fila__n">{dos(i + 1)}</span>
-              <b>{f.nombre}</b>
-              <span class="etiqueta fila__tipo">{f.tipo}</span>
-              <span class="fila__texto">{f.texto}</span>
+              <b>{f.data.nombre}</b>
+              <span class="etiqueta fila__tipo">{f.data.tipo}</span>
+              <span class="fila__texto">{f.data.texto}</span>
               <i aria-hidden="true">→</i>
             </a>
           </li>

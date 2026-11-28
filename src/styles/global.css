@@ -394,6 +394,28 @@ html.intro.con-carga {
   height: auto;
 }
 
+/* Una captura que se abre en grande al pulsarla (components/Visor.astro). */
+.amplia {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: zoom-in;
+  transition: scale var(--lento) var(--curva);
+}
+
+@media (hover: hover) {
+  .amplia:hover {
+    scale: 1.025;
+  }
+}
+
+.amplia:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 6px;
+}
+
 .marco__pie {
   position: absolute;
   left: clamp(12px, 1.5vw, 20px);

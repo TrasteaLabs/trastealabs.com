@@ -1,0 +1,176 @@
+---
+// El visor de capturas. Al pulsar una captura ampliable (Tarjeta con `ampliable`), crece desde su sitio hasta
+// ocupar la pantalla, y al cerrar vuelve a él. Es un <dialog> nativo, así que el navegador se encarga del foco
+// y de Escape. Donde no hay transiciones de vista, o con el movimiento parado, se abre y se cierra sin animación.
+---
+
+<dialog class="visor" id="visor" aria-label="Captura ampliada" closedby="any">
+  <figure class="visor__caja">
+    <img class="visor__imagen" alt="" />
+    <figcaption class="visor__pie etiqueta"></figcaption>
+  </figure>
+  <button class="visor__cerrar etiqueta" type="button" data-cerrar>Cerrar</button>
+</dialog>
+
+<script>
+  const visor = document.getElementById('visor') as HTMLDialogElement | null;
+  const grande = visor?.querySelector<HTMLImageElement>('.visor__imagen');
+  const pie = visor?.querySelector<HTMLElement>('.visor__pie');
+  const raiz = document.documentElement.classList;
+  const botones = [...document.querySelectorAll<HTMLElement>('[data-amplia]')];
+  let origen: HTMLElement | null = null;
+  let viajando = false;
+
+  // La captura pequeña y la grande comparten nombre durante el cambio, y el navegador hace el viaje.
+  // El nombre solo lo lleva una cada vez: antes de dárselo a una se le quita a todas.
+  const nombra = (el: HTMLElement | null) => {
+    botones.forEach((b) => (b.style.viewTransitionName = ''));
+    if (grande) grande.style.viewTransitionName = '';
+    if (el) el.style.viewTransitionName = 'captura';
+  };
+
+  const viaja = (desde: HTMLElement | null, hasta: HTMLElement | null, cambia: () => void) => {
+    const animado = 'startViewTransition' in document && raiz.contains('mov') && !raiz.contains('pausa');
+    if (!animado || viajando) return cambia();
+    viajando = true;
+    nombra(desde);
+    const viaje = document.startViewTransition(() => {
+      nombra(hasta);
+      cambia();
+    });
+    const acaba = () => {
+      viajando = false;
+      nombra(null);
+    };
+    viaje.finished.then(acaba, acaba);
+    viaje.ready.catch(() => {});
+  };
+
+  const abre = (boton: HTMLElement) => {
+    const img = boton.querySelector('img');
+    if (!visor || !grande || !img || visor.open) return;
+    origen = boton;
+    grande.src = img.currentSrc || img.src;
+    grande.alt = img.alt;
+    grande.width = img.naturalWidth || img.width;
+    grande.height = img.naturalHeight || img.height;
+    visor.classList.toggle('visor--pieza', img.naturalWidth > img.naturalHeight);
+    grande.style.borderRadius = boton.classList.contains('pieza') ? boton.style.borderRadius : '';
+    if (pie) pie.textContent = boton.dataset.pie ?? '';
+    viaja(boton, grande, () => visor.showModal());
+  };
+
+  const cierra = () => {
+    if (!visor?.open || !grande) return;
+    viaja(grande, origen, () => visor.close());
+  };
+
+  botones.forEach((b) => b.addEventListener('click', () => abre(b)));
+  // Escape y el toque fuera llegan como «cancel»: se cierra con el mismo viaje de vuelta.
+  visor?.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    cierra();
+  });
+  visor?.addEventListener('click', (e) => {
+    if (e.target === visor || e.target === grande || (e.target as HTMLElement).closest('[data-cerrar]')) cierra();
+  });
+</script>
+
+<style>
+  .visor {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: clamp(16px, 4vh, 40px) clamp(16px, 4vw, 40px);
+    border: 0;
+    background: transparent;
+    color: #f4f4f1;
+    overflow: hidden;
+  }
+
+  .visor[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .visor::backdrop {
+    background: rgb(21 23 28 / 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .visor__caja {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    margin: 0;
+    min-height: 0;
+  }
+
+  .visor__imagen {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(92vw, 34rem);
+    max-height: calc(100dvh - 9.5rem);
+    border-radius: clamp(20px, 3vh, 34px);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 40px 80px -30px rgb(0 0 0 / 0.7);
+    cursor: zoom-out;
+  }
+
+  .visor--pieza .visor__imagen {
+    max-width: min(92vw, 52rem);
+    border-radius: clamp(14px, 2vw, 26px);
+  }
+
+  .visor__pie {
+    color: rgb(244 244 241 / 0.72);
+  }
+
+  .visor__pie:empty {
+    display: none;
+  }
+
+  .visor__cerrar {
+    position: absolute;
+    top: clamp(14px, 2.4vh, 22px);
+    right: clamp(14px, 2.4vw, 28px);
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid rgb(244 244 241 / 0.32);
+    border-radius: 999px;
+    background: rgb(21 23 28 / 0.4);
+    color: #f4f4f1;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+  }
+
+  .visor__cerrar:hover {
+    background: rgb(244 244 241 / 0.14);
+    border-color: rgb(244 244 241 / 0.6);
+  }
+
+  .visor__cerrar:focus-visible {
+    outline: 2px solid #f4f4f1;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(::view-transition-group(captura)) {
+      animation-duration: 0.6s;
+      animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* La pequeña y la grande son la misma imagen: se cruzan sin que ninguna se deforme por el camino. */
+    :global(::view-transition-old(captura)),
+    :global(::view-transition-new(captura)) {
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+</style>

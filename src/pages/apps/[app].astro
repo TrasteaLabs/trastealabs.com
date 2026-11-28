@@ -6,6 +6,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Tarjeta from '../../components/Tarjeta.astro';
+import Visor from '../../components/Visor.astro';
 import { apps, transicion, textoEstado } from '../../lib/apps';
 import { ultimaVersion, megas } from '../../lib/github';
 
@@ -62,6 +63,7 @@ const pantallas = d.capturas.filter((c) => c.alto > c.ancho).slice(0, 2);
         color={d.color}
         paralaje
         urgente
+        ampliable
         transicion={transicion(app)}
       />
     </header>
@@ -80,11 +82,29 @@ const pantallas = d.capturas.filter((c) => c.alto > c.ancho).slice(0, 2);
               <ul>
                 {d.capturas.map((c) => (
                   <li>
-                    <Tarjeta capturas={[c]} nombre={d.nombre} color={d.color} pie={c.pie} />
+                    <Tarjeta capturas={[c]} nombre={d.nombre} color={d.color} pie={c.pie} ampliable />
                   </li>
                 ))}
               </ul>
               <p class="capturas__nota etiqueta">Con datos de ejemplo</p>
+            </div>
+          </section>
+        )
+      }
+
+      {
+        d.ambientes.length > 0 && (
+          <section class="bloque" aria-labelledby="ambientes" data-entra>
+            <h2 id="ambientes" class="rotulo etiqueta">Ambientes</h2>
+            <div class="capturas capturas--ambientes">
+              <p class="capturas__entrada">El fondo cambia con el tiempo que hace y con la hora del día.</p>
+              <ul>
+                {d.ambientes.map((c) => (
+                  <li>
+                    <Tarjeta capturas={[c]} nombre={d.nombre} color={d.color} pie={c.pie} ampliable />
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
         )
@@ -212,6 +232,7 @@ const pantallas = d.capturas.filter((c) => c.alto > c.ancho).slice(0, 2);
       </ul>
     </nav>
   </article>
+  {d.capturas.length > 0 && <Visor />}
 </Base>
 
 <style>
@@ -377,6 +398,28 @@ const pantallas = d.capturas.filter((c) => c.alto > c.ancho).slice(0, 2);
     list-style: none;
   }
 
+  /* Los ambientes son cuatro y van más juntos, en tarjetas altas para que mande el fondo. */
+  .capturas--ambientes ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .capturas--ambientes :global(.marco) {
+    aspect-ratio: 3 / 4;
+  }
+
+  /* El móvil sube un poco para dejarle sitio al pie. */
+  .capturas--ambientes :global(.movil) {
+    height: 76cqh;
+    margin-bottom: 8cqh;
+  }
+
+  .capturas__entrada {
+    max-width: 40rem;
+    margin: 0 0 1.5rem;
+    font-size: var(--t-entrada);
+    line-height: 1.5;
+  }
+
   .capturas__nota {
     margin: 1.1rem 0 0;
     color: var(--gris);
@@ -394,6 +437,11 @@ const pantallas = d.capturas.filter((c) => c.alto > c.ancho).slice(0, 2);
 
     .capturas li {
       scroll-snap-align: start;
+    }
+
+    .capturas--ambientes ul {
+      grid-template-columns: none;
+      grid-auto-columns: 58%;
     }
   }
 

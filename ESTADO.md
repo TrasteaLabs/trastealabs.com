@@ -9,6 +9,7 @@ Entrega en `docs/encargos/002-rediseno/entrega.md`. Vuelta atrás: etiqueta `ant
 
 ## Qué hay hecho
 - **Rediseño completo en `main` y publicado en https://trastealabs.com.** Fondo blanco roto, letra fina y puntos de fondo. La portada tiene carga con contador, el logo hecho de puntos, las cuatro aplicaciones y «Lo que hay detrás». El catálogo, las páginas de aplicación (Tiempo con descarga), sobre mí, el proyecto, privacidad y el 404 van con el mismo aspecto. El 3D ya no está.
+- **Capturas.** Todas van en la misma tarjeta apaisada (`src/components/Tarjeta.astro`) y en la página de aplicación se amplían al pulsarlas (`Visor.astro`). Tiempo tiene capturas nuevas a 720 px, los dos widgets y un bloque «Ambientes» (campo `ambientes` de su fichero). Los originales y cómo repetirlas están en la oficina, en `tmp/capturas/nuevas/`.
 - `check` en verde, con tests de la colección, sin red hacia GitHub, sin peticiones a otros dominios, voz, enlaces y los textos aprobados del rediseño.
 - Cloudflare (Worker `trastealabs`) publica cada push a `main`. «Usar siempre HTTPS» está activado.
 
@@ -19,7 +20,7 @@ Entrega en `docs/encargos/002-rediseno/entrega.md`. Vuelta atrás: etiqueta `ant
   - Decidir si se quiere `www` redirigiendo a la dirección sin `www` (hoy `www` no existe).
   - Decir si Finanzas apunta los pagos leyendo el aviso del banco.
 - Al sacar una versión nueva de Tiempo: volver a compilar la web (paso en `docs/publicar.md`).
-- Para más adelante: más texto en cada apartado de «Lo que hay detrás», inglés, créditos, capturas con datos de prueba de las aplicaciones no publicadas, casos de estudio y blog.
+- Para más adelante: un vídeo corto de cada aplicación, páginas propias de Becario, Cristal, Consumo e Investigación, más texto en cada apartado de «Lo que hay detrás», inglés, créditos, capturas con datos de prueba de las aplicaciones no publicadas, casos de estudio y blog.
 
 ## Decisiones que siguen vigentes
 - Se publica directamente en trastealabs.com y el repo es público.

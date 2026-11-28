@@ -26,6 +26,8 @@ interface Props {
   /** En el catálogo la imagen es de adorno, porque el nombre ya está al lado. */
   adorno?: boolean;
   textoHueco?: string;
+  /** Al pulsar la captura se abre en grande (hace falta el componente Visor en la página). */
+  ampliable?: boolean;
 }
 
 const {
@@ -39,6 +41,7 @@ const {
   urgente = false,
   adorno = false,
   textoHueco = 'captura en camino',
+  ampliable = false,
 } = Astro.props;
 
 const estilo = [color && `--tinte:${color}`, transicion && `view-transition-name:${transicion}`].filter(Boolean).join(';');
@@ -63,12 +66,26 @@ const estilo = [color && `--tinte:${color}`, transicion && `view-transition-name
             decoding={urgente ? 'sync' : 'async'}
           />
         );
-        return c.alto > c.ancho ? (
-          <span class="movil" style={`--forma:${c.ancho}/${c.alto}`}>
+        const alta = c.alto > c.ancho;
+        // El canto de la pieza va en proporción a la imagen, para que coincida con el del widget a cualquier tamaño.
+        const forma = alta
+          ? `--forma:${c.ancho}/${c.alto}`
+          : `border-radius:5.4%/${((5.4 * c.ancho) / c.alto).toFixed(1)}%`;
+        return ampliable ? (
+          <button
+            class={alta ? 'movil amplia' : 'pieza amplia'}
+            style={forma}
+            type="button"
+            data-amplia
+            data-pie={c.pie ?? pie}
+            aria-label={`Ampliar la captura. ${c.alt}`}
+          >
+            {imagen}
+          </button>
+        ) : (
+          <span class={alta ? 'movil' : 'pieza'} style={forma}>
             {imagen}
           </span>
-        ) : (
-          <span class="pieza">{imagen}</span>
         );
       })
     ) : (

@@ -2,6 +2,8 @@
 // Publicar una aplicación más adelante es pasar su estado a «publicada» y añadirle capturas y descarga.
 import { z } from 'astro/zod';
 
+const captura = z.object({ src: z.string().startsWith('/'), alt: z.string().min(1), ancho: z.number(), alto: z.number(), pie: z.string().optional() });
+
 const color = z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'color en hexadecimal, como #3D5A8A');
 
 export const esquemaApp = z
@@ -23,9 +25,9 @@ export const esquemaApp = z
     color: color.optional(),
     colorTexto: color.optional(),
     acento: color.optional(),
-    capturas: z
-      .array(z.object({ src: z.string().startsWith('/'), alt: z.string().min(1), ancho: z.number(), alto: z.number(), pie: z.string().optional() }))
-      .default([]),
+    capturas: z.array(captura).default([]),
+    /** La misma pantalla con otro tiempo u otra hora, para enseñar cómo cambia el fondo. */
+    ambientes: z.array(captura).default([]),
     descarga: z.string().url().optional(),
     /** Dirección de la API de GitHub de su repo, para leer versión y tamaño al compilar. */
     repoApi: z.string().optional(),

@@ -13,16 +13,50 @@ acento: '#FFD27A'
 capturas:
   - src: /apps/tiempo/principal.webp
     alt: La pantalla principal de Tiempo, con 24 grados y despejado en Madrid, el resumen, las próximas 24 horas y los próximos días.
-    ancho: 450
-    alto: 1002
-  - src: /apps/tiempo/widget.webp
-    alt: El widget de Tiempo en el escritorio del móvil, con la temperatura de ahora, el parte de mañana y las próximas horas.
-    ancho: 450
-    alto: 301
+    ancho: 720
+    alto: 1603
+    pie: Principal
+  - src: /apps/tiempo/parte.webp
+    alt: La ventana de un día de lluvia, con el resumen del día escrito, la temperatura y la lluvia hora a hora, el viento y la humedad.
+    ancho: 720
+    alto: 1603
+    pie: El día
+  - src: /apps/tiempo/widget-4x2.webp
+    alt: El widget grande de Tiempo, con 24 grados en Madrid, una frase con el parte del día, la máxima y la mínima, y las seis horas siguientes.
+    ancho: 1000
+    alto: 633
+    pie: El widget grande
+  - src: /apps/tiempo/widget-4x1.webp
+    alt: El widget pequeño de Tiempo, con 24 grados y despejado en Madrid, la máxima y la mínima, y las tres horas siguientes.
+    ancho: 1000
+    alto: 296
+    pie: El widget pequeño
   - src: /apps/tiempo/ajustes.webp
     alt: Los ajustes de Tiempo, con el registro de actualizaciones y el aviso de que hay una versión nueva para instalar.
-    ancho: 450
-    alto: 1002
+    ancho: 720
+    alto: 1603
+    pie: Ajustes
+ambientes:
+  - src: /apps/tiempo/ambiente-tormenta.webp
+    alt: La pantalla principal con tormenta, con el fondo morado y la lluvia cayendo.
+    ancho: 720
+    alto: 1603
+    pie: Tormenta
+  - src: /apps/tiempo/ambiente-nieve.webp
+    alt: La pantalla principal nevando a cero grados, con el fondo blanco y copos.
+    ancho: 720
+    alto: 1603
+    pie: Nieve
+  - src: /apps/tiempo/ambiente-noche.webp
+    alt: La pantalla principal de noche, con el fondo azul oscuro, la luna y las estrellas.
+    ancho: 720
+    alto: 1603
+    pie: Noche
+  - src: /apps/tiempo/ambiente-calor.webp
+    alt: La pantalla principal con 41 grados, con el fondo naranja del calor fuerte.
+    ancho: 720
+    alto: 1603
+    pie: Calor
 descarga: https://github.com/TrasteaLabs/tiempo/releases/latest
 repoApi: repos/TrasteaLabs/tiempo
 codigo: https://github.com/TrasteaLabs/tiempo

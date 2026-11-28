@@ -1,9 +1,9 @@
 # Estado del proyecto
 
-Actualizado: 27-11-2026
+Actualizado: 28-11-2026
 
 ## Encargo en curso
-001-primera-version · fase: entregado
+002-rediseno · fase: construcción (plan en `docs/encargos/002-rediseno/plan.md`). Rediseño completo a partir de la prueba de portada aprobada. Se trabaja en una rama y `main` no cambia hasta el final.
 
 ## Qué hay hecho
 - Primera versión de la web en `main` (entrega en `docs/encargos/001-primera-version/entrega.md`). Tiene portada con el símbolo en 3D, catálogo, una página por aplicación (Tiempo con descarga), sobre mí, el proyecto, privacidad y 404.

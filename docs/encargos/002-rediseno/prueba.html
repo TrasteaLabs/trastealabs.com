@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trastea Labs · pruebas de portada</title>
+<style>
+@font-face{font-family:"Manrope";src:url(data:font/woff2;base64,{{MANROPE}}) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(data:font/woff2;base64,{{MONO}}) format("woff2");font-weight:100 900;font-display:swap}
+:root{--papel:#ebebe7;--tinta:#15171c;--gris:#8b8c88;--linea:rgba(21,23,28,.16);--verde:#7a8a48;--ambar:#e0a83a}
+*{box-sizing:border-box;margin:0}
+html{background:var(--papel)}
+body{font-family:"Manrope",system-ui,sans-serif;color:var(--tinta);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+canvas#fondo{position:fixed;inset:0;width:100%;height:100%;z-index:0;touch-action:pan-y}
+main{position:relative;z-index:1;pointer-events:none}
+main a,main button{pointer-events:auto}
+
+/* cabecera */
+.cab{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,44px);pointer-events:none}
+.logo{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;letter-spacing:-.01em}
+.logo span{font-weight:300;color:var(--gris)}
+.menu{pointer-events:auto;display:flex;align-items:center;gap:14px;border:0;cursor:pointer;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--tinta);padding:13px 18px 13px 22px;border-radius:999px;font:inherit;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 24px -14px rgba(21,23,28,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.menu:hover{transform:scale(1.04)}
+.puntos{position:relative;width:22px;height:22px}
+.puntos i{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--tinta);transition:transform .6s cubic-bezier(.2,.8,.2,1),background .4s}
+.puntos i:nth-child(1){transform:translateX(-8px);animation:ola 2.4s ease-in-out infinite}
+.puntos i:nth-child(2){animation:ola 2.4s ease-in-out .18s infinite}
+.puntos i:nth-child(3){transform:translateX(8px);animation:ola 2.4s ease-in-out .36s infinite}
+@keyframes ola{0%,60%,100%{translate:0 0}30%{translate:0 -4px}}
+.menu:hover .puntos{animation:gira 1.6s linear infinite}
+.menu:hover .puntos i{animation:none}
+.menu:hover .puntos i:nth-child(1){transform:translate(-7px,5px);background:var(--tinta)}
+.menu:hover .puntos i:nth-child(2){transform:translate(0,-7px);background:var(--verde)}
+.menu:hover .puntos i:nth-child(3){transform:translate(7px,5px);background:var(--ambar)}
+@keyframes gira{to{rotate:360deg}}
+
+/* portada */
+.portada{height:100vh;height:100svh;position:relative}
+.pie{position:absolute;bottom:26px;left:clamp(18px,4vw,44px);right:clamp(18px,4vw,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.pie p{max-width:30ch;font-size:15px;line-height:1.45}
+.pie .mono{color:var(--gris);text-align:right}
+.baja{display:inline-block;width:1px;height:34px;background:var(--tinta);margin-left:12px;vertical-align:bottom;transform-origin:top;animation:baja 2s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes baja{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1) translateY(34px);opacity:0}}
+
+/* idea */
+.idea{padding:24vh clamp(18px,4vw,44px) 20vh;display:grid;grid-template-columns:repeat(12,1fr);column-gap:20px;row-gap:9vh;position:relative}
+.idea .et{grid-column:1/4;color:var(--gris);display:flex;gap:14px;align-items:center;align-self:start;padding-top:.9em}
+.idea .et::before{content:"";width:34px;height:1px;background:var(--gris)}
+.idea h2{grid-column:4/13;font-weight:300;font-size:clamp(1.7rem,4.3vw,4rem);line-height:1.1;letter-spacing:-.035em;max-width:17em}
+.idea h2 .l{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.idea h2 .l>span{display:block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*90ms)}
+.idea.vista h2 .l>span{transform:none}
+.idea h2 em{font-style:normal;color:var(--gris)}
+.datos{grid-column:4/13;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.datos div{position:relative;padding-top:16px;opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.5s + var(--i)*120ms)}
+.datos div::before{content:"";position:absolute;left:0;top:0;height:1px;width:100%;background:var(--tinta);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.6,0,.2,1);transition-delay:calc(.4s + var(--i)*120ms)}
+.idea.vista .datos div{opacity:1;transform:none}
+.idea.vista .datos div::before{transform:scaleX(1)}
+.datos b{display:block;font-weight:200;font-size:clamp(2.4rem,5vw,4.6rem);letter-spacing:-.05em;line-height:1}
+.datos span{display:block;margin-top:10px;color:var(--gris)}
+
+/* aplicaciones */
+.apps{padding:0 clamp(18px,4vw,44px)}
+.apps .tit{display:flex;gap:18px;align-items:center;color:var(--gris);padding-bottom:26px}
+.apps .tit::before{content:"";width:34px;height:1px;background:var(--gris)}
+.app{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,5vw,80px);min-height:100vh;min-height:100svh;padding:9vh 0;border-top:1px solid var(--linea)}
+.app:nth-of-type(even) .txt{order:2}
+.app .txt>*{opacity:0;transform:translateY(34px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k,0)*90ms)}
+.app .txt>:nth-child(2){--k:1}.app .txt>:nth-child(3){--k:2}.app .txt>:nth-child(4){--k:3}
+.app.on .txt>*{opacity:1;transform:none}
+.app .cab2{display:flex;gap:18px;color:var(--gris)}
+.app h2{font-weight:200;font-size:clamp(3rem,8.5vw,8rem);letter-spacing:-.05em;line-height:.95;margin:14px 0 22px}
+.app .est{display:flex;align-items:center;gap:9px}
+.app .est::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gris)}
+.app .est.ok::before{background:var(--verde)}
+.app .desc{font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.5;max-width:30ch}
+.app .ir{display:inline-flex;gap:10px;margin-top:26px;color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--tinta);padding-bottom:5px}
+.vis{justify-self:center;height:min(72vh,640px);aspect-ratio:9/19;border-radius:34px;overflow:hidden;background:#dcdcd7;box-shadow:0 40px 80px -40px rgba(21,23,28,.45),0 0 0 1px rgba(21,23,28,.06);position:relative;opacity:0;transform:translateY(90px);transition:opacity 1s,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.app.on .vis{opacity:1;transform:none}
+.vis>*{position:absolute;inset:-8% 0;display:grid;place-items:center;transform:translateY(var(--y,0px))}
+.vis img{width:100%;height:100%;object-fit:cover}
+.vis .hueco{color:var(--gris);text-align:center;align-content:center;line-height:1.8}
+.vis .hueco b{display:block;font:200 44px "Manrope";letter-spacing:-.04em;text-transform:none;color:var(--tinta)}
+.fin{padding:120px clamp(18px,4vw,44px) 110px;color:var(--gris);text-align:center}
+
+/* lo que hay detrás */
+.detras{padding:20vh clamp(18px,4vw,44px) 6vh}
+.detras .tit{display:flex;gap:18px;align-items:center;color:var(--gris);padding-bottom:5vh}
+.detras .tit::before{content:"";width:34px;height:1px;background:var(--gris)}
+.detras h2{font-weight:300;font-size:clamp(1.7rem,4.3vw,4rem);line-height:1.1;letter-spacing:-.035em;max-width:15em;margin-bottom:9vh}
+.detras h2 em{font-style:normal;color:var(--gris)}
+.fila{display:grid;grid-template-columns:5ch 1.1fr .7fr 1.6fr auto;gap:20px;align-items:baseline;padding:30px 0;border-top:1px solid var(--linea);position:relative;color:var(--tinta);text-decoration:none;pointer-events:auto;opacity:0;transform:translateY(26px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.fila.on{opacity:1;transform:none}
+.fila::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--tinta);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.fila:hover::before{transform:scaleX(1)}
+.fila b{font-weight:300;font-size:clamp(1.6rem,3.4vw,3rem);letter-spacing:-.04em;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.fila:hover b{transform:translateX(14px)}
+.fila .mono{color:var(--gris)}
+.fila p{font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.5;max-width:38ch}
+.fila i{font-style:normal;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.fila:hover i{transform:translateX(8px)}
+
+/* carga */
+.carga{position:fixed;inset:0;z-index:8;pointer-events:none}
+.carga .n{position:absolute;left:clamp(14px,3.4vw,40px);bottom:10px;font-weight:200;font-size:clamp(7rem,24vw,19rem);letter-spacing:-.07em;line-height:.86;overflow:hidden;font-variant-numeric:tabular-nums}
+.carga .n span{display:block;transition:transform 1.8s cubic-bezier(.65,0,.15,1),opacity 1.4s .2s}
+.carga .mono{position:absolute;right:clamp(18px,4vw,44px);bottom:30px;color:var(--gris);transition:opacity .5s}
+.carga::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:calc(var(--c,0)*100%);background:var(--tinta);transition:opacity .6s .3s}
+.lista .carga .n span{transform:translateY(-108%);opacity:0}
+.lista .carga .mono,.lista .carga::after{opacity:0}
+.cab,.pie{opacity:0;transform:translateY(-10px);transition:opacity 1.8s 2s,transform 2s 2s cubic-bezier(.2,.8,.2,1)}
+.pie{transform:translateY(14px)}
+.lista .cab,.lista .pie{opacity:1;transform:none}
+html:not(.lista){overflow:hidden}
+
+@media (max-width:760px){
+  .pie{flex-direction:column;align-items:flex-start}
+  .idea{display:block;padding-top:16vh}
+  .idea .et{margin-bottom:26px}
+  .datos{margin-top:8vh;gap:12px}
+  .app{grid-template-columns:1fr;min-height:0;padding:11vh 0 13vh;gap:34px}
+  .app:nth-of-type(even) .txt{order:0}
+  .vis{height:64vh;border-radius:26px}
+  .fila{grid-template-columns:4ch 1fr auto;row-gap:8px;padding:24px 0}
+  .fila .mono.tipo{grid-column:2/3;grid-row:2}
+  .fila p{grid-column:2/4;grid-row:3}
+}
+</style>
+</head>
+<body>
+<canvas id="fondo"></canvas>
+
+<div class="carga" id="carga"><div class="n"><span id="pct">0</span></div><div class="mono">Trasteando</div></div>
+
+<header class="cab">
+  <div class="logo">
+    <svg width="26" height="18" viewBox="0 0 253 168" aria-hidden="true"><g fill="none" stroke-width="50" stroke-linecap="round"><path stroke="#15171c" d="M25 25V143"/><path stroke="#7a8a48" d="M125 28 85 141"/><path stroke="#e0a83a" d="M228 38 155 128"/></g></svg>
+    trastea <span>labs</span>
+  </div>
+  <button class="menu mono" type="button">Menú <span class="puntos"><i></i><i></i><i></i></span></button>
+</header>
+
+<main>
+  <section class="portada">
+    <div class="pie">
+      <p>Llevo toda la vida trasteando con la tecnología. Ahora trasteo con la inteligencia artificial.</p>
+      <div class="mono"><span id="pista">Sigue bajando</span><i class="baja"></i></div>
+    </div>
+  </section>
+
+  <section class="idea" id="idea">
+    <div class="et mono">Qué es Trastea Labs</div>
+    <h2 id="texto">Siempre he tenido muchas ideas en la cabeza. Ahora la inteligencia artificial me ayuda a construirlas. <em>Trastea Labs es mi portfolio digital, donde enseño las aplicaciones y el método de trabajo que sigo con esta nueva tecnología.</em></h2>
+    <div class="datos">
+      <div style="--i:0"><b>04</b><span class="mono">aplicaciones</span></div>
+      <div style="--i:1"><b>02</b><span class="mono">plugins</span></div>    </div>
+  </section>
+
+  <section class="apps" id="apps">
+      <div class="tit mono">Aplicaciones</div>
+      <article class="app">
+        <div class="txt"><div class="cab2 mono"><span>01 / 04</span><span class="est ok">Publicada · Android</span></div><h2>Tiempo</h2><p class="desc">El tiempo de hoy, simple por fuera y preciso por dentro.</p><a class="ir mono" href="#">Su historia y la descarga →</a></div>
+        <div class="vis"><div><img alt="Pantalla principal de Tiempo" src="data:image/webp;base64,{{TIEMPO}}"></div></div>
+      </article>
+      <article class="app">
+        <div class="txt"><div class="cab2 mono"><span>02 / 04</span><span class="est">En camino</span></div><h2>Cuaderno</h2><p class="desc">Lo que importa de tu bebé, a su ritmo y con sitio para los recuerdos.</p><a class="ir mono" href="#">Su historia →</a></div>
+        <div class="vis"><div class="hueco mono"><b>Cuaderno</b>captura en camino</div></div>
+      </article>
+      <article class="app">
+        <div class="txt"><div class="cab2 mono"><span>03 / 04</span><span class="est">En camino</span></div><h2>PersonalOS</h2><p class="desc">Lo que algún día te hace falta y nunca encuentras, siempre a mano.</p><a class="ir mono" href="#">Su historia →</a></div>
+        <div class="vis"><div class="hueco mono"><b>PersonalOS</b>captura en camino</div></div>
+      </article>
+      <article class="app">
+        <div class="txt"><div class="cab2 mono"><span>04 / 04</span><span class="est">En camino</span></div><h2>Finanzas</h2><p class="desc">Las finanzas de casa en un solo sitio, a pequeña escala.</p><a class="ir mono" href="#">Su historia →</a></div>
+        <div class="vis"><div class="hueco mono"><b>Finanzas</b>captura en camino</div></div>
+      </article>
+  </section>
+
+  <section class="detras" id="detras">
+    <div class="tit mono">Lo que hay detrás</div>
+    <h2>Las aplicaciones son el resultado. <em>Antes de cada una hay una investigación, un plan y una metodología de trabajo que se va puliendo.</em></h2>
+    <a class="fila" href="#"><span class="mono">01</span><b>Becario</b><span class="mono tipo">Plugin</span><p>Es mi forma de trabajar con la inteligencia artificial. Le cuento una idea, me hace preguntas hasta tenerla clara y luego la construye.</p><i>→</i></a>
+    <a class="fila" href="#"><span class="mono">02</span><b>Cristal</b><span class="mono tipo">Lenguaje de diseño</span><p>Las reglas de diseño que siguen todas las aplicaciones, para que formen parte de un mismo ecosistema.</p><i>→</i></a>
+    <a class="fila" href="#"><span class="mono">03</span><b>Consumo</b><span class="mono tipo">Plugin</span><p>Un panel para tener controlado cuánto me cuesta cada proyecto mientras lo construyo.</p><i>→</i></a>
+    <a class="fila" href="#"><span class="mono">04</span><b>Investigación</b><span class="mono tipo">Método</span><p>Antes de construir nada miro cómo lo han resuelto otros y qué me encaja a mí. Aquí lo voy contando.</p><i>→</i></a>
+  </section>
+
+  <p class="fin mono">Esto es una prueba de portada. No es la web definitiva.</p>
+</main>
+
+<script>
+(() => {
+  const cv = document.getElementById('fondo'), cx = cv.getContext('2d');
+  const TINTA = '#15171c', COL = ['#1f2330', '#7a8a48', '#e0a83a'];
+  const BARRAS = [[25, 25, 25, 143], [125, 28, 85, 141], [228, 38, 155, 128]], R = 25, SW = 253, SH = 168;
+  const tactil = matchMedia('(pointer:coarse)').matches;
+  let W = 0, H = 0, D = 1, modo = 'a';
+  let s = 1, ox = 0, oy = 0, P = [], t0 = performance.now();
+  const ptr = { x: -9999, y: -9999, sx: 0, sy: 0 };
+  let empuje = null;
+
+  document.getElementById('pista').textContent = tactil ? 'Desliza' : 'Sigue bajando';
+
+  function distSeg(px, py, b) {
+    const dx = b[2] - b[0], dy = b[3] - b[1];
+    let t = ((px - b[0]) * dx + (py - b[1]) * dy) / (dx * dx + dy * dy);
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - b[0] - t * dx, py - b[1] - t * dy);
+  }
+
+  let ancho = 0, fs = 0, ty0 = 0;
+  function medidas() {
+    D = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * D; cv.height = H * D;
+    ancho = Math.min(W * 0.7, H * 0.62, 560);
+    const m = document.createElement('canvas').getContext('2d');
+    m.font = '600 100px Manrope'; const w1 = m.measureText('trastea ').width;
+    m.font = '300 100px Manrope'; const w2 = m.measureText('labs').width;
+    fs = ancho / (w1 + w2) * 100;
+    s = ancho * 0.56 / SW;
+    const alto = SH * s + fs * 1.05 + fs;
+    ox = (W - SW * s) / 2; oy = (H - alto) / 2 - H * 0.03; ty0 = oy + SH * s + fs * 1.05;
+  }
+
+  function nueva(X, Y, r) {
+    const sx = Math.random(), sy = Math.random();
+    P.push({ X, Y, sx, sy, x: sx * W, y: sy * H, vx: 0, vy: 0, r, f: Math.random() * 6.28,
+      k: 0.018 + Math.random() * 0.03, queda: Math.random() < 0.055, prof: 0.3 + Math.random() });
+  }
+
+  function crear() {
+    P = [];
+    const n = Math.round(Math.max(1100, Math.min(5200, 23600 * s * s * 0.15)));
+    let i = 0;
+    while (P.length < n) {
+      const b = BARRAS[i % 3];
+      const x0 = Math.min(b[0], b[2]) - R, x1 = Math.max(b[0], b[2]) + R;
+      const y0 = Math.min(b[1], b[3]) - R, y1 = Math.max(b[1], b[3]) + R;
+      const hx = x0 + Math.random() * (x1 - x0), hy = y0 + Math.random() * (y1 - y0);
+      const d = distSeg(hx, hy, b);
+      if (d > R) continue;
+      nueva(ox + hx * s, oy + hy * s, 0.5 + Math.random() * 0.9 + (d > R - 4 ? 0.2 : 0));
+      i++;
+    }
+    // el nombre, también en puntos
+    const E = 2, c = document.createElement('canvas'), g = c.getContext('2d');
+    c.width = Math.ceil(ancho * E) + 8; c.height = Math.ceil(fs * 1.4 * E);
+    g.textBaseline = 'alphabetic'; g.fillStyle = '#000';
+    g.font = '600 ' + fs * E + 'px Manrope'; g.fillText('trastea ', 0, fs * E);
+    const w1 = g.measureText('trastea ').width;
+    g.font = '300 ' + fs * E + 'px Manrope'; g.fillText('labs', w1, fs * E);
+    const px = g.getImageData(0, 0, c.width, c.height).data, tinta = [];
+    for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (px[(y * c.width + x) * 4 + 3] > 140) tinta.push(x, y);
+    const nT = Math.round(Math.max(900, Math.min(6000, tinta.length / 2 / (E * E) * 0.95)));
+    const tx0 = (W - ancho) / 2;
+    for (let k = 0; k < nT; k++) {
+      const q = (Math.random() * tinta.length / 2 | 0) * 2;
+      nueva(tx0 + (tinta[q] + Math.random()) / E, ty0 - fs + (tinta[q + 1] + Math.random()) / E, 0.4 + Math.random() * 0.5);
+    }
+  }
+
+  const suave = x => x * x * (3 - 2 * x);
+
+  function pintaA(t, p, sc) {
+    const blando = lista ? suave(Math.min(1, (performance.now() - tl) / 3200)) : 0;
+    const radio = tactil ? 64 : 110, fuerza = tactil ? 2.2 : 4.6;
+    for (const a of P) {
+      const vivo = a.queda || p < 1 || !lista;
+      if (!vivo) continue;
+      const bx = a.X + Math.sin(t * 0.9 + a.f) * 1.1;
+      const by = a.Y + Math.cos(t * 0.7 + a.f * 1.3) * 1.1;
+      const ax = a.sx * W + Math.sin(t * 0.18 + a.f) * 26;
+      let ay = (a.sy * H - sc * 0.12 * a.prof + Math.cos(t * 0.15 + a.f) * 26) % H;
+      if (ay < 0) ay += H;
+      const tx = bx + (ax - bx) * p, ty = by + (ay - by) * p;
+      const k = a.k * (1 + p * 2.5) * (0.12 + 0.88 * blando); a.vx += (tx - a.x) * k; a.vy += (ty - a.y) * k;
+      const dx = a.x - ptr.x, dy = a.y - ptr.y, d2 = dx * dx + dy * dy;
+      if (d2 < radio * radio) {
+        const d = Math.sqrt(d2) || 1, f = (1 - d / radio);
+        a.vx += dx / d * f * f * fuerza; a.vy += dy / d * f * f * fuerza;
+      }
+      a.vx *= 0.86; a.vy *= 0.86; a.x += a.vx; a.y += a.vy;
+    }
+    cx.fillStyle = TINTA;
+    for (let pasada = 0; pasada < 2; pasada++) {
+      const fin = pasada ? 0.92 + (0.2 - 0.92) * p : 0.92 * (1 - p) * (1 - p), alfa = 0.4 + (fin - 0.4) * blando;
+      if (alfa <= 0.01) continue;
+      cx.globalAlpha = alfa; cx.beginPath();
+      for (const a of P) {
+        if (a.queda !== !!pasada) continue;
+        cx.moveTo(a.x + a.r, a.y); cx.arc(a.x, a.y, a.r, 0, 6.2832);
+      }
+      cx.fill();
+    }
+    cx.globalAlpha = 1;
+  }
+
+  function pintaB(t, p, sc) {
+    const g = W < 760 ? 24 : 30, desp = (sc * 0.08) % g;
+    cx.fillStyle = TINTA; cx.globalAlpha = 0.42; cx.beginPath();
+    for (let y = -g; y < H + g; y += g) for (let x = g / 2; x < W + g; x += g) {
+      const py = y - desp, dx = x - ptr.sx, dy = py - ptr.sy, d = Math.hypot(dx, dy) || 1;
+      const ola = Math.sin(d * 0.045 - t * 3.2) * 7 * Math.exp(-d / 240);
+      const cerca = Math.exp(-d / 120);
+      const fx = x + dx / d * (ola + cerca * 16), fy = py + dy / d * (ola + cerca * 16);
+      const r = 0.9 + cerca * 2.4 + Math.sin(t * 0.8 + x * 0.01 + y * 0.013) * 0.18;
+      cx.moveTo(fx + r, fy); cx.arc(fx, fy, r, 0, 6.2832);
+    }
+    cx.fill(); cx.globalAlpha = 1;
+    if (p >= 1) return;
+    const entrada = suave(Math.min(1, (performance.now() - t0) / 1400));
+    cx.lineCap = 'round'; cx.lineWidth = R * 2 * s;
+    const mx = (ptr.sx - W / 2) / W, my = (ptr.sy - H / 2) / H;
+    BARRAS.forEach((b, i) => {
+      const prof = (i + 1) * 14;
+      const dx = mx * prof + (i - 1) * p * W * 0.16;
+      const dy = my * prof + Math.sin(t * 0.9 + i * 1.4) * 5 - p * H * (0.35 + i * 0.22) + (1 - entrada) * (60 + i * 50);
+      cx.globalAlpha = (1 - p) * entrada;
+      cx.strokeStyle = COL[i]; cx.beginPath();
+      cx.moveTo(ox + b[0] * s + dx, oy + b[1] * s + dy);
+      cx.lineTo(ox + b[2] * s + dx, oy + b[3] * s + dy);
+      cx.stroke();
+    });
+    cx.globalAlpha = 1;
+  }
+
+  // idea y aplicaciones
+  const idea = document.getElementById('idea'), texto = document.getElementById('texto'), apps = document.getElementById('apps');
+  function lineas() {
+    const palabras = [];
+    texto.childNodes.forEach(nodo => {
+      const gris = nodo.nodeType === 1;
+      nodo.textContent.trim().split(' ').filter(Boolean).forEach(w => palabras.push([w, gris]));
+    });
+    texto.innerHTML = palabras.map(([w, g]) => '<i style="font-style:normal;display:inline-block"' + (g ? ' data-g' : '') + '>' + w + '</i>').join(' ');
+    const filas = []; let alto = null;
+    [...texto.children].forEach(el => { if (el.offsetTop !== alto) { filas.push([]); alto = el.offsetTop; } filas[filas.length - 1].push(el); });
+    texto.innerHTML = filas.map((f, i) => '<span class="l"><span style="--i:' + i + '">' + f.map(el => el.hasAttribute('data-g') ? '<em>' + el.textContent + '</em>' : el.textContent).join(' ') + '</span></span>').join('');
+  }
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { idea.classList.add('vista'); o.disconnect(); } }), { threshold: 0.3 }).observe(idea);
+  const fichas = [...document.querySelectorAll('.app')], vistas = fichas.map(f => f.querySelector('.vis'));
+  const ojo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); ojo.unobserve(e.target); } }), { threshold: 0.22 });
+  fichas.forEach(f => ojo.observe(f));
+  document.querySelectorAll('.fila').forEach(f => ojo.observe(f));
+  function secciones() {
+    vistas.forEach(v => {
+      const r = v.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > H + 100) return;
+      const d = (r.top + r.height / 2 - H / 2) / H;
+      v.style.setProperty('--y', (d * -r.height * 0.07).toFixed(1) + 'px');
+    });
+  }
+
+  // carga
+  let lista = false, tc = 0, tl = 0;
+  const pct = document.getElementById('pct'), capa = document.getElementById('carga');
+  function carga(ahora) {
+    if (lista) return;
+    if (!tc) tc = ahora;
+    const x = Math.min(1, (ahora - tc) / 2600), c = x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    pct.textContent = Math.round(c * 100); capa.style.setProperty('--c', c.toFixed(3));
+    if (x >= 1) { lista = true; tl = performance.now(); document.documentElement.classList.add('lista'); }
+  }
+
+  function cuadro(ahora) {
+    const t = ahora / 1000, sc = scrollY;
+    carga(ahora);
+    const p = lista ? suave(Math.max(0, Math.min(1, (sc - H * 0.015) / (H * 0.3)))) : 1;
+    ptr.sx += (ptr.x - ptr.sx) * 0.12; ptr.sy += (ptr.y - ptr.sy) * 0.12;
+    cx.setTransform(D, 0, 0, D, 0, 0); cx.clearRect(0, 0, W, H);
+    (modo === 'a' ? pintaA : pintaB)(t, p, sc);
+    secciones();
+    requestAnimationFrame(cuadro);
+  }
+
+  function elegir(m) {
+    modo = m; t0 = performance.now(); history.replaceState(null, '', '#' + m);
+    document.querySelectorAll('.sel button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+    if (m === 'a') for (const a of P) { a.x = a.sx * W; a.y = a.sy * H; a.vx = a.vy = 0; }
+  }
+  document.querySelectorAll('.sel button').forEach(b => b.addEventListener('click', () => elegir(b.dataset.m)));
+
+  addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; });
+  addEventListener('pointerdown', e => { ptr.x = e.clientX; ptr.y = e.clientY; });
+  addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') { ptr.x = -9999; ptr.y = -9999; } });
+  document.addEventListener('pointerleave', () => { ptr.x = -9999; ptr.y = -9999; });
+  let anchoPrevio = 0;
+  addEventListener('resize', () => { const cambia = innerWidth !== anchoPrevio; anchoPrevio = innerWidth; medidas(); if (cambia) crear(); });
+
+  Promise.all([document.fonts.load('600 40px Manrope'), document.fonts.load('300 40px Manrope')]).catch(() => {}).then(() => {
+    lineas(); medidas(); anchoPrevio = innerWidth; crear();
+    requestAnimationFrame(cuadro);
+  });
+})();
+</script>
+</body>
+</html>

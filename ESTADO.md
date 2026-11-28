@@ -3,7 +3,7 @@
 Actualizado: 28-11-2026
 
 ## Encargo en curso
-002-rediseno · fase: construcción (bloque 6 de 6)
+002-rediseno · fase: revisión
 
 Plan en `docs/encargos/002-rediseno/plan.md`. Rediseño completo a partir de la prueba de portada aprobada. Se trabaja en una rama y `main` no cambia hasta el final.
 

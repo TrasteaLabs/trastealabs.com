@@ -272,12 +272,20 @@ html.intro.con-carga {
 
 /* Enlace de etiqueta con raya debajo, el de «Su historia →» */
 .ir {
+  position: relative;
   display: inline-flex;
   gap: 10px;
   padding-bottom: 5px;
   color: var(--tinta);
   text-decoration: none;
   border-bottom: 1px solid var(--tinta);
+}
+
+/* Agranda la zona que se puede tocar sin mover nada de sitio */
+.ir::after {
+  content: '';
+  position: absolute;
+  inset: -12px 0 -10px;
 }
 
 .ir span {

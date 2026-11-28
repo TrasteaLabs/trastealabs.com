@@ -6,6 +6,10 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { piezas, enlace } from '../../lib/detras';
+import EsquemaBecario from '../../components/esquemas/Becario.astro';
+import EsquemaCristal from '../../components/esquemas/Cristal.astro';
+import EsquemaConsumo from '../../components/esquemas/Consumo.astro';
+import EsquemaInvestigacion from '../../components/esquemas/Investigacion.astro';
 
 export async function getStaticPaths() {
   const lista = await piezas();
@@ -22,6 +26,14 @@ const dos = (n: number) => String(n).padStart(2, '0');
 // Con «?? []» porque una caché de contenido antigua puede traer piezas sin este campo.
 const pasos = d.pasos ?? [];
 const repoCorto = d.codigo?.replace('https://github.com/', '');
+// El esquema animado de «Cómo funciona» de cada pieza (components/esquemas/). Lleva los pasos como pies.
+const esquemas: Record<string, any> = {
+  becario: EsquemaBecario,
+  cristal: EsquemaCristal,
+  consumo: EsquemaConsumo,
+  investigacion: EsquemaInvestigacion,
+};
+const Esquema = esquemas[pieza.id];
 ---
 
 <Base titulo={d.nombre} descripcion={d.texto}>
@@ -46,11 +58,17 @@ const repoCorto = d.codigo?.replace('https://github.com/', '');
         pasos.length > 0 && (
           <section class="bloque" aria-labelledby="como" data-entra>
             <h2 id="como" class="rotulo etiqueta">Cómo funciona</h2>
-            <ol class="pasos">
-              {pasos.map((t) => (
-                <li>{t}</li>
-              ))}
-            </ol>
+            {Esquema ? (
+              <div class="como">
+                <Esquema pasos={pasos} />
+              </div>
+            ) : (
+              <ol class="pasos">
+                {pasos.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ol>
+            )}
           </section>
         )
       }

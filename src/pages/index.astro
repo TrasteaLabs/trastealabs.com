@@ -4,7 +4,7 @@
 // Los textos los eligió Álvaro uno a uno sobre la prueba aprobada y no se reescriben.
 import Base from '../layouts/Base.astro';
 import Tarjeta from '../components/Tarjeta.astro';
-import { apps, transicion, textoEstadoLargo } from '../lib/apps';
+import { apps, transicion, textoEstadoLargo, capturasCabecera } from '../lib/apps';
 import { piezas, enlace } from '../lib/detras';
 
 const lista = await apps();
@@ -66,7 +66,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
               </a>
             </div>
             <Tarjeta
-              capturas={d.capturas.slice(0, 1)}
+              capturas={capturasCabecera(app)}
               nombre={d.nombre}
               color={d.color}
               paralaje

@@ -4,6 +4,8 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { entradas, enlaceEntrada, fechaLarga } from '../../lib/blog';
+import LineaWeb from '../../components/esquemas/LineaWeb.astro';
+import AntesDespues from '../../components/esquemas/AntesDespues.astro';
 
 export async function getStaticPaths() {
   const lista = await entradas();
@@ -16,6 +18,10 @@ export async function getStaticPaths() {
 const { entrada, anterior, siguiente } = Astro.props;
 const d = entrada.data;
 const { Content } = await render(entrada);
+// Los dibujos animados van dentro del texto: el Markdown deja un <div data-dibujo="nombre"></div> donde toca y
+// aquí se parte el HTML por esas marcas. Sin HTML ya hecho (una caché antigua), se pinta el texto tal cual.
+const dibujos: Record<string, any> = { 'linea-web': LineaWeb, 'antes-despues': AntesDespues };
+const trozos = entrada.rendered?.html?.split(/<div data-dibujo="([\w-]+)"><\/div>/) ?? null;
 ---
 
 <Base titulo={d.titulo} descripcion={d.resumen}>
@@ -32,7 +38,17 @@ const { Content } = await render(entrada);
 
     <div class="texto-cuerpo envoltura">
       <div class="prosa articulo">
-        <Content />
+        {
+          trozos ? (
+            trozos.map((t, i) => {
+              if (i % 2 === 0) return <Fragment set:html={t} />;
+              const Dibujo = dibujos[t];
+              return Dibujo ? <Dibujo /> : null;
+            })
+          ) : (
+            <Content />
+          )
+        }
       </div>
     </div>
   </article>

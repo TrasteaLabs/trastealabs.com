@@ -44,7 +44,10 @@ const {
   ampliable = false,
 } = Astro.props;
 
-const estilo = [color && `--tinte:${color}`, transicion && `view-transition-name:${transicion}`].filter(Boolean).join(';');
+// La clase «tarjeta» deja dar a todas las que viajan las mismas reglas de transición (global.css).
+const estilo = [color && `--tinte:${color}`, transicion && `view-transition-name:${transicion};view-transition-class:tarjeta`]
+  .filter(Boolean)
+  .join(';');
 ---
 
 <span

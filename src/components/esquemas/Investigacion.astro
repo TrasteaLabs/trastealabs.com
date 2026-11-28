@@ -1,0 +1,279 @@
+---
+// Cómo funciona la investigación: un embudo de puntos en cinco etapas, una por paso. Muchas referencias sueltas,
+// unas pocas miradas por dentro, lo que me llevo (lleno) y lo que no (hueco), la prueba en un fichero suelto
+// (la caja de raya) y el plan, con los puntos ya en fila. Al entrar, los puntos de cada etapa salen de la anterior.
+// Se dibuja dos veces, en horizontal para pantallas anchas y en vertical para el móvil, con los mismos datos.
+import Pies from './Pies.astro';
+
+interface Props {
+  pasos: string[];
+}
+const { pasos } = Astro.props;
+
+// Puntos en coordenadas del embudo: u a lo largo (0 a 1000) y v a lo ancho (0 a 300).
+type P = { u: number; v: number; hueco?: boolean; de?: number };
+let semilla = 7;
+const azar = () => {
+  semilla = (semilla * 16807) % 2147483647;
+  return (semilla - 1) / 2147483646;
+};
+const etapas: P[][] = [];
+etapas.push(Array.from({ length: 36 }, () => ({ u: 30 + azar() * 140, v: 42 + azar() * 216 })));
+etapas.push(
+  Array.from({ length: 14 }, (_, i) => {
+    const r = 50 * Math.sqrt((i + 0.5) / 14);
+    const a = i * 2.39996;
+    return { u: 300 + r * Math.cos(a), v: 150 + r * Math.sin(a), de: i * 2 + 1 };
+  }),
+);
+etapas.push([
+  ...[105, 135, 165, 195].map((v, i) => ({ u: 482, v, de: i * 3 })),
+  ...[120, 150, 180].map((v, i) => ({ u: 522, v, hueco: true, de: i * 3 + 1 })),
+]);
+etapas.push([
+  { u: 685, v: 135, de: 0 },
+  { u: 715, v: 135, de: 1 },
+  { u: 685, v: 165, de: 2 },
+  { u: 715, v: 165, de: 3 },
+]);
+etapas.push([855, 885, 915, 945].map((u, i) => ({ u, v: 150, de: i })));
+const nombres = ['Referencias', 'Por dentro', 'Qué me llevo', 'La prueba', 'El plan'];
+const centros = [100, 300, 500, 700, 900];
+// Cuándo arranca cada etapa, en segundos.
+const cuando = [0, 1, 1.9, 2.8, 3.7];
+const arriba = (u: number) => 20 + (100 * (u - 20)) / 960;
+const abajo = (u: number) => 280 - (100 * (u - 20)) / 960;
+
+const formas = {
+  horizontal: { ancho: 1000, alto: 360, a: (u: number, v: number) => [u, v] },
+  vertical: { ancho: 380, alto: 750, a: (u: number, v: number) => [20 + v * 0.75, 10 + u * 0.72] },
+};
+const r1 = (n: number) => Math.round(n * 10) / 10;
+const dibujo = (f: (typeof formas)[keyof typeof formas]) => {
+  const xy = (u: number, v: number) => f.a(u, v).map(r1);
+  const linea = (lado: (u: number) => number) => [20, 980].map((u) => xy(u, lado(u)).join(',')).join(' ');
+  const puntos = etapas.map((lista, k) =>
+    lista.map((p) => {
+      const [x, y] = xy(p.u, p.v);
+      let dx = 0;
+      let dy = 0;
+      if (k > 0 && p.de !== undefined) {
+        const o = etapas[k - 1][p.de];
+        const [ox, oy] = xy(o.u, o.v);
+        dx = r1(ox - x);
+        dy = r1(oy - y);
+      } else {
+        dx = r1((azar() - 0.5) * 40);
+        dy = r1((azar() - 0.5) * 40);
+      }
+      return { x, y, dx, dy, hueco: p.hueco, t: k === 0 ? r1(azar() * 0.6) : cuando[k] };
+    }),
+  );
+  const separadores = [200, 400, 600, 800].map((u) => [xy(u, arriba(u) + 8), xy(u, abajo(u) - 8)]);
+  const caja = [xy(660, 110), xy(740, 190)];
+  const fila = [xy(855, 150), xy(945, 150)];
+  const rotulos = centros.map((u, k) => {
+    if (f === formas.horizontal) return { x: u, y: 322, anchor: 'middle', k };
+    const [, y] = xy(u, 0);
+    return { x: 270, y: y - 6, anchor: 'start', k };
+  });
+  return { linea, puntos, separadores, caja, fila, rotulos };
+};
+const dos = (n: number) => String(n).padStart(2, '0');
+---
+
+<figure class="esquema investigacion" data-esquema data-dura="5400">
+  <div
+    class="embudo"
+    role="img"
+    aria-label="Un embudo de puntos en cinco etapas. Empiezo con muchas referencias sueltas, miro por dentro unas pocas, apunto cuáles me llevo y cuáles no, pruebo la idea en un fichero suelto y acabo con un plan, con los puntos ya ordenados en una fila."
+  >
+    {
+      (Object.keys(formas) as (keyof typeof formas)[]).map((nombre) => {
+        const f = formas[nombre];
+        const d = dibujo(f);
+        return (
+          <svg class:list={['embudo__svg', `embudo__svg--${nombre}`]} viewBox={`0 0 ${f.ancho} ${f.alto}`} aria-hidden="true" focusable="false">
+            <polyline class="borde" points={d.linea(arriba)} pathLength="1" />
+            <polyline class="borde" points={d.linea(abajo)} pathLength="1" />
+            {d.separadores.map(([a, b]) => (
+              <line class="separa" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />
+            ))}
+            {d.puntos.map((lista, k) => (
+              <g data-parte={String(k + 1)} style={`--t:${cuando[k]}s`}>
+                {k === 3 && (
+                  <rect class="caja" x={d.caja[0][0]} y={d.caja[0][1]} width={d.caja[1][0] - d.caja[0][0]} height={d.caja[1][1] - d.caja[0][1]} rx="10" />
+                )}
+                {k === 4 && <line class="fila" x1={d.fila[0][0]} y1={d.fila[0][1]} x2={d.fila[1][0]} y2={d.fila[1][1]} pathLength="1" />}
+                {lista.map((p) => (
+                  <circle
+                    class:list={['p', { 'p--hueco': p.hueco, 'p--suelto': k === 0 }]}
+                    cx={p.x}
+                    cy={p.y}
+                    r={k === 0 ? 3.2 : 4.2}
+                    style={`--dx:${p.dx}px;--dy:${p.dy}px;--t:${p.t}s`}
+                  />
+                ))}
+                <text class="rotulo-n" x={d.rotulos[k].x} y={d.rotulos[k].y} text-anchor={d.rotulos[k].anchor}>
+                  {dos(k + 1)}
+                </text>
+                <text class="rotulo-t" x={d.rotulos[k].x} y={d.rotulos[k].y + 20} text-anchor={d.rotulos[k].anchor}>
+                  {nombres[k]}
+                </text>
+              </g>
+            ))}
+          </svg>
+        );
+      })
+    }
+  </div>
+  <figcaption><Pies pasos={pasos} /></figcaption>
+</figure>
+
+<script>
+  import '../../scripts/esquemas';
+</script>
+
+<style>
+  .investigacion {
+    max-width: 52rem;
+  }
+
+  .embudo__svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .embudo__svg--vertical {
+    display: none;
+    max-width: 24rem;
+  }
+
+  @media (max-width: 40rem) {
+    .embudo__svg--horizontal {
+      display: none;
+    }
+
+    .embudo__svg--vertical {
+      display: block;
+    }
+  }
+
+  .borde {
+    fill: none;
+    stroke: var(--linea);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .separa {
+    stroke: var(--linea);
+    stroke-width: 1;
+    stroke-dasharray: 2 5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .caja {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .fila {
+    stroke: var(--tinta);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .p {
+    fill: var(--tinta);
+  }
+
+  .p--suelto {
+    fill: var(--gris);
+  }
+
+  .p--hueco {
+    fill: var(--papel);
+    stroke: var(--tinta);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .rotulo-n,
+  .rotulo-t {
+    font-family: var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .rotulo-n {
+    font-size: 13px;
+    fill: var(--gris);
+  }
+
+  .rotulo-t {
+    font-size: 14.5px;
+    fill: var(--tinta);
+  }
+
+  .embudo__svg--vertical :is(.rotulo-n, .rotulo-t) {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .embudo__svg--vertical .rotulo-t {
+    font-size: 12.5px;
+  }
+
+  /* --- El movimiento: los bordes se dibujan, los sueltos aparecen y cada etapa sale de la anterior --- */
+  :global(html.mov:not(.pausa)) .investigacion:not(.on) .borde {
+    stroke-dashoffset: 1;
+  }
+
+  :global(html.mov:not(.pausa)) .investigacion .borde {
+    stroke-dasharray: 1;
+  }
+
+  :global(html.mov:not(.pausa)) .investigacion:not(.on) .p {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+
+  :global(html.mov:not(.pausa)) .investigacion:not(.on) :is(.caja, .rotulo-n, .rotulo-t, .separa) {
+    opacity: 0;
+  }
+
+  :global(html.mov:not(.pausa)) .investigacion:not(.on) .fila {
+    stroke-dashoffset: 1;
+  }
+
+  :global(html.mov:not(.pausa)) .investigacion .fila {
+    stroke-dasharray: 1;
+  }
+
+  :global(html.mov:not(.pausa)) .investigacion.on:not(.hecho) .borde {
+    transition: stroke-dashoffset 1.6s var(--curva-linea);
+  }
+
+  :global(html.mov:not(.pausa)) .investigacion.on:not(.hecho) .separa {
+    transition: opacity 1s 0.8s;
+  }
+
+  :global(html.mov:not(.pausa)) .investigacion.on:not(.hecho) .p {
+    transition:
+      opacity 0.4s var(--curva) var(--t),
+      transform 0.9s var(--curva) var(--t);
+  }
+
+  :global(html.mov:not(.pausa)) .investigacion.on:not(.hecho) :is(.caja, .rotulo-n, .rotulo-t) {
+    transition: opacity 0.6s var(--curva) var(--t);
+  }
+
+  :global(html.mov:not(.pausa)) .investigacion.on:not(.hecho) .fila {
+    transition: stroke-dashoffset 0.8s var(--curva) calc(var(--t) + 0.6s);
+  }
+</style>

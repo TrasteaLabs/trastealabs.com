@@ -2,7 +2,7 @@
 // El catálogo: una fila por aplicación, con su marco en pequeño, su lema y por qué la hice. Cada fila lleva a su página.
 import Base from '../../layouts/Base.astro';
 import Tarjeta from '../../components/Tarjeta.astro';
-import { apps, transicion, textoEstado } from '../../lib/apps';
+import { apps, transicion, textoEstado, capturasCabecera } from '../../lib/apps';
 
 const lista = await apps();
 const dos = (n: number) => String(n).padStart(2, '0');
@@ -30,7 +30,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
           <li>
             <a class="fila" href={`/apps/${app.id}/`} data-entra>
               <Tarjeta
-                capturas={d.capturas.slice(0, 1)}
+                capturas={capturasCabecera(app)}
                 nombre={d.nombre}
                 color={d.color}
                 mini

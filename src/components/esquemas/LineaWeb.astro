@@ -1,0 +1,377 @@
+---
+// La línea de tiempo de esta web, para la entrada «Cómo se ha hecho esta web». Cuatro hitos, cada uno con un
+// dibujo de líneas que cuenta su cambio: el símbolo en 3D (un cubo que se dibuja), el rediseño (puntos que se
+// juntan), las capturas ampliables (un móvil que crece) y este blog (renglones que salen). Al entrar, un punto
+// recorre la línea y cada hito se enciende al pasar. En móvil la línea pasa a vertical.
+const hitos = [
+  { fecha: '27 nov', nombre: 'Primera versión', nota: 'Con el símbolo en 3D', dibujo: 'cubo' },
+  { fecha: '28 nov', nombre: 'Rediseño', nota: 'El logo, hecho de puntos', dibujo: 'puntos' },
+  { fecha: '28 nov', nombre: 'Capturas ampliables', nota: 'El móvil crece hasta el centro', dibujo: 'movil' },
+  { fecha: '28 nov', nombre: 'Lo que hay detrás y el blog', nota: 'Esta entrada', dibujo: 'texto' },
+];
+// Los puntos del rediseño: de sueltos a juntos.
+const puntos = [
+  [14, 18, -10, -12],
+  [22, 14, 6, -10],
+  [30, 20, 12, -6],
+  [18, 26, -12, 4],
+  [26, 26, 2, 12],
+  [34, 28, 12, 8],
+  [22, 34, -8, 12],
+  [30, 34, 8, 14],
+  [38, 22, 14, -12],
+];
+---
+
+<figure class="esquema linea-web" data-esquema data-dura="4600">
+  <div
+    class="hitos"
+    role="img"
+    aria-label="La línea de tiempo de esta web. El 27 de noviembre, la primera versión, con el símbolo en 3D. El 28, el rediseño con el logo hecho de puntos, las capturas ampliables y, por último, lo que hay detrás y este blog."
+  >
+    <span class="via">
+      <span class="via__lleno"></span>
+      <span class="via__viajero"><i></i></span>
+    </span>
+    {
+      hitos.map((h, i) => (
+        <span class="hito" style={`--n:${i}`}>
+          <svg class={`dibujo dibujo--${h.dibujo}`} viewBox="0 0 52 44" aria-hidden="true" focusable="false">
+            {h.dibujo === 'cubo' && (
+              <g class="trazo">
+                <path d="M10 16 L26 8 L42 16 L42 32 L26 40 L10 32 Z" pathLength="1" />
+                <path d="M10 16 L26 24 L42 16 M26 24 L26 40" pathLength="1" />
+              </g>
+            )}
+            {h.dibujo === 'puntos' &&
+              puntos.map(([x, y, dx, dy]) => <circle class="junta" cx={x + 2} cy={y} r="2.2" style={`--dx:${dx}px;--dy:${dy}px`} />)}
+            {h.dibujo === 'movil' && (
+              <g>
+                <rect class="tarjeta-mini" x="4" y="26" width="18" height="13" rx="2.5" />
+                <rect class="crece" x="19" y="3" width="17" height="38" rx="4" />
+              </g>
+            )}
+            {h.dibujo === 'texto' && (
+              <g>
+                {[10, 18, 26, 34].map((y, j) => (
+                  <rect class="renglon" x="8" y={y} width={j === 3 ? 22 : 36} height="2" rx="1" style={`--j:${j}`} />
+                ))}
+              </g>
+            )}
+          </svg>
+          <b class="hito__punto" />
+          <span class="hito__texto">
+            <span class="etiqueta hito__fecha">{h.fecha}</span>
+            <span class="hito__nombre">{h.nombre}</span>
+            <span class="hito__nota">{h.nota}</span>
+          </span>
+        </span>
+      ))
+    }
+  </div>
+</figure>
+
+<script>
+  import '../../scripts/esquemas';
+</script>
+
+<style>
+  .linea-web {
+    --dura: 2.6s;
+    --paso: calc(var(--dura) * var(--n) / 3);
+  }
+
+  .hitos {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: 3.25rem 2rem auto;
+    column-gap: 12px;
+  }
+
+  .via {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    position: relative;
+  }
+
+  .via::before,
+  .via__lleno,
+  .via__viajero {
+    position: absolute;
+    left: 5.5px;
+    width: calc((100% - 36px) * 3 / 4 + 36px);
+    top: 50%;
+  }
+
+  .via::before {
+    content: '';
+    height: 1px;
+    background: var(--linea);
+  }
+
+  .via__lleno {
+    height: 1px;
+    background: var(--tinta);
+    transform-origin: left;
+  }
+
+  .via__viajero {
+    height: 0;
+    display: none;
+  }
+
+  .via__viajero i {
+    position: absolute;
+    right: -6px;
+    top: -6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--olivo);
+  }
+
+  .hito {
+    grid-row: 1 / 4;
+    grid-column: calc(var(--n) + 1);
+    display: grid;
+    grid-template-rows: 3.25rem 2rem auto;
+    justify-items: start;
+    min-width: 0;
+  }
+
+  .dibujo {
+    width: 52px;
+    height: 44px;
+    overflow: visible;
+  }
+
+  .hito__punto {
+    align-self: center;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--tinta);
+    box-shadow: 0 0 0 4px var(--papel);
+  }
+
+  .hito__texto {
+    display: grid;
+    gap: 2px;
+    padding-top: 0.5rem;
+    padding-right: 4px;
+  }
+
+  .hito__fecha {
+    color: var(--gris);
+  }
+
+  .hito__nombre {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .hito__nota {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--gris);
+  }
+
+  /* Los dibujos, en líneas finas de tinta. */
+  .trazo path,
+  .tarjeta-mini,
+  .crece {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .tarjeta-mini {
+    stroke: var(--gris);
+    stroke-dasharray: 2 2;
+  }
+
+  .junta,
+  .renglon {
+    fill: var(--tinta);
+  }
+
+  .renglon {
+    opacity: 0.55;
+  }
+
+  .crece {
+    transform-box: fill-box;
+    transform-origin: 0% 100%;
+  }
+
+  .renglon {
+    transform-box: fill-box;
+    transform-origin: left;
+  }
+
+  /* En móvil, vertical: la línea a la izquierda y cada hito en su fila, con el dibujo al lado. */
+  @media (max-width: 36rem) {
+    .hitos {
+      grid-template-columns: 2rem minmax(0, 1fr);
+      grid-template-rows: repeat(4, auto);
+      row-gap: 1.75rem;
+      column-gap: 0;
+    }
+
+    .via {
+      grid-row: 1 / -1;
+      grid-column: 1;
+    }
+
+    /* En vertical no hay una línea entera: cada hito tira su tramo hasta el siguiente. */
+    .via {
+      display: none;
+    }
+
+    .hito {
+      position: relative;
+    }
+
+    .hito:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: calc(1rem - 0.5px);
+      top: calc(1rem + 5.5px);
+      width: 1px;
+      height: calc(100% + 1.75rem);
+      background: var(--tinta);
+      transform-origin: top;
+    }
+
+    .hito {
+      grid-row: calc(var(--n) + 1);
+      grid-column: 1 / -1;
+      grid-template-columns: 2rem minmax(0, 1fr) 52px;
+      grid-template-rows: none;
+      align-items: start;
+      column-gap: 0.75rem;
+    }
+
+    .hito__punto {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: center;
+      align-self: start;
+      margin-top: 1rem;
+    }
+
+    .hito__texto {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .dibujo {
+      grid-column: 3;
+      grid-row: 1;
+      margin-top: 0.4rem;
+    }
+  }
+
+  /* --- El movimiento --- */
+  :global(html.mov:not(.pausa)) .via__viajero {
+    display: block;
+    opacity: 0;
+  }
+
+  :global(html.mov:not(.pausa)) .linea-web:not(.on) .via__lleno {
+    transform: scaleX(0);
+  }
+
+  :global(html.mov:not(.pausa)) .linea-web:not(.on) :is(.hito__punto, .hito__texto, .dibujo) {
+    opacity: 0;
+  }
+
+  :global(html.mov:not(.pausa)) .linea-web:not(.on) .hito__punto {
+    transform: scale(0.3);
+  }
+
+  :global(html.mov:not(.pausa)) .linea-web:not(.on) .hito__texto {
+    transform: translateY(8px);
+  }
+
+  :global(html.mov:not(.pausa)) .linea-web:not(.on) .trazo path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  :global(html.mov:not(.pausa)) .linea-web:not(.on) .junta {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0.4;
+  }
+
+  :global(html.mov:not(.pausa)) .linea-web:not(.on) .crece {
+    transform: scale(0.45, 0.3);
+  }
+
+  :global(html.mov:not(.pausa)) .linea-web:not(.on) .renglon {
+    transform: scaleX(0);
+  }
+
+  :global(html.mov:not(.pausa)) .linea-web.on:not(.hecho) .via__lleno {
+    transition: transform var(--dura) linear 0.2s;
+  }
+
+  :global(html.mov:not(.pausa)) .linea-web.on:not(.hecho) .via__viajero {
+    animation: linea-viaje var(--dura) linear 0.2s both;
+  }
+
+  :global(html.mov:not(.pausa)) .linea-web.on:not(.hecho) .hito__punto {
+    transition:
+      transform 0.6s var(--curva) calc(0.2s + var(--paso)),
+      opacity 0.3s calc(0.2s + var(--paso));
+  }
+
+  :global(html.mov:not(.pausa)) .linea-web.on:not(.hecho) :is(.hito__texto, .dibujo) {
+    transition:
+      transform 0.8s var(--curva) calc(0.3s + var(--paso)),
+      opacity 0.6s calc(0.3s + var(--paso));
+  }
+
+  /* Cada dibujo hace lo suyo un momento después de encenderse su hito. */
+  :global(html.mov:not(.pausa)) .linea-web.on:not(.hecho) .trazo path {
+    stroke-dasharray: 1;
+    transition: stroke-dashoffset 1.2s var(--curva-linea) calc(0.4s + var(--paso));
+  }
+
+  :global(html.mov:not(.pausa)) .linea-web.on:not(.hecho) :is(.junta, .crece) {
+    transition:
+      transform 1.1s var(--curva) calc(0.6s + var(--paso)),
+      opacity 1.1s calc(0.6s + var(--paso));
+  }
+
+  :global(html.mov:not(.pausa)) .linea-web.on:not(.hecho) .renglon {
+    transition: transform 0.7s var(--curva) calc(0.6s + var(--paso) + var(--j) * 0.15s);
+  }
+
+  @keyframes linea-viaje {
+    0% {
+      transform: translateX(-100%);
+      opacity: 1;
+    }
+    92% {
+      transform: none;
+      opacity: 1;
+    }
+    100% {
+      transform: none;
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    :global(html.mov:not(.pausa)) .linea-web:not(.on) .hito::before {
+      transform: scaleY(0);
+    }
+
+    :global(html.mov:not(.pausa)) .linea-web.on:not(.hecho) .hito::before {
+      transition: transform calc(var(--dura) / 3) linear calc(0.2s + var(--paso));
+    }
+  }
+</style>

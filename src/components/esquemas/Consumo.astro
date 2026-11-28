@@ -1,0 +1,348 @@
+---
+// Cómo funciona Consumo: la tarjeta dibujada, con cifras inventadas (lo dice la etiqueta «Con datos de ejemplo»).
+// No es una captura del panel real, que lleva nombres de proyectos y gastos de casa. Al entrar, las barras crecen
+// y cada paso enciende la parte de la tarjeta que sale de él. Las cifras cuadran entre sí, como en el panel de verdad.
+import Pies from './Pies.astro';
+
+interface Props {
+  pasos: string[];
+}
+const { pasos } = Astro.props;
+
+// Tres tonos de tinta, uno por modelo (el panel real usa cuatro colores; aquí la web se queda en su tinta).
+const tono = { Opus: 1, Fable: 0.55, Sonnet: 0.3 } as const;
+type Modelo = keyof typeof tono;
+const sesiones: { nombre: string; modelo: Modelo; m: number; nivel: number; trabajando?: boolean; abierta?: boolean }[] = [
+  { nombre: 'Plan del encargo', modelo: 'Fable', m: 4.1, nivel: 0 },
+  { nombre: 'Construcción', modelo: 'Opus', m: 19.6, nivel: 1, trabajando: true, abierta: true },
+  { nombre: 'Revisión', modelo: 'Opus', m: 2.9, nivel: 2 },
+  { nombre: 'Bloque rutinario', modelo: 'Sonnet', m: 0.8, nivel: 2 },
+];
+const total = sesiones.reduce((s, x) => s + x.m, 0);
+const modelos = (Object.keys(tono) as Modelo[]).map((nombre) => {
+  const m = sesiones.filter((s) => s.modelo === nombre).reduce((s, x) => s + x.m, 0);
+  return { nombre, m, pc: Math.round((m / total) * 100) };
+});
+const semanaPC = 61.8;
+const coma = (n: number) => n.toFixed(1).replace('.', ',');
+const mayor = Math.max(...sesiones.map((s) => s.m));
+---
+
+<figure class="esquema consumo" data-esquema data-dura="3400">
+  <div class="consumo__cuerpo">
+    <div class="consumo__hueco">
+      <p class="etiqueta consumo__ejemplo">Con datos de ejemplo</p>
+      <div
+        class="panel"
+        role="img"
+        aria-label={`Dibujo de la tarjeta de Consumo con datos de ejemplo. Arriba, 6,2 % del límite semanal, aprox. Debajo, cuatro sesiones que suman ${coma(total)} millones de tokens, el reparto por modelo (${modelos.map((m) => `${m.nombre} ${m.pc} %`).join(', ')}) y los límites de la cuenta, el semanal al 41 % y el de cinco horas al 18 %.`}
+      >
+        <div class="panel__cab" data-parte="1">
+          <span><b>Proyecto de ejemplo</b> · {sesiones.length} sesiones</span>
+          <span class="tenue">12:40</span>
+        </div>
+
+        <div class="prota" data-parte="4">
+          <p class="prota__cifra">6,2<small>%</small></p>
+          <p>del límite semanal, aprox.</p>
+          <p class="tenue">{coma(total)} M tokens desde lun 09:00</p>
+        </div>
+
+        <div class="seccion" data-parte="2">
+          <p class="seccion__titulo">Sesiones</p>
+          <ul>
+            {
+              sesiones.map((s, i) => (
+                <li class:list={['fila', { 'fila--abierta': s.abierta }]} style={`--nivel:${s.nivel};--tono:${tono[s.modelo]};--i:${i}`}>
+                  <i class:list={['punto', { 'punto--aro': !s.trabajando }]} />
+                  <span class="fila__nombre">{s.nombre}</span>
+                  <span class="fila__cifra">{coma(s.m)} M</span>
+                  <span class="barra">
+                    <span style={`--v:${(s.m / mayor).toFixed(3)}`} />
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="leyenda tenue">
+            <span><i class="punto" style="--tono:1" /> trabajando</span>
+            <span><i class="punto punto--aro" style="--tono:1" /> acabada</span>
+          </p>
+        </div>
+
+        <div class="seccion" data-parte="3">
+          <p class="seccion__titulo">Modelos</p>
+          <span class="apilada">
+            {modelos.map((m) => <span style={`flex:${m.m};--tono:${tono[m.nombre]}`} />)}
+          </span>
+          <ul>
+            {
+              modelos.map((m) => (
+                <li class="fila fila--modelo" style={`--tono:${tono[m.nombre]}`}>
+                  <i class="punto" />
+                  <span class="fila__nombre">{m.nombre}</span>
+                  <span class="fila__cifra">
+                    {coma(m.m)} M · {m.pc} %
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="seccion" data-parte="3">
+          <p class="seccion__titulo">Límites de la cuenta</p>
+          <ul>
+            <li class="limite">
+              <span>Semanal · se renueva lun 09:00</span>
+              <span class="fila__cifra">41 %</span>
+              <span class="barra barra--limite"><span style="--v:0.41;--i:1" /></span>
+            </li>
+            <li class="limite">
+              <span>5 horas · se renueva a las 15:10</span>
+              <span class="fila__cifra">18 %</span>
+              <span class="barra barra--limite"><span style="--v:0.18;--i:2" /></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="seccion" data-parte="1">
+          <p class="seccion__titulo">En este ordenador</p>
+          <ul>
+            <li class="limite">
+              <span>Esta semana · {coma(semanaPC)} M</span>
+              <span class="fila__cifra">este proyecto {Math.round((total / semanaPC) * 100)} %</span>
+              <span class="barra barra--limite"><span style={`--v:${(total / semanaPC).toFixed(3)};--i:3`} /></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <figcaption><Pies pasos={pasos} /></figcaption>
+  </div>
+</figure>
+
+<script>
+  import '../../scripts/esquemas';
+</script>
+
+<style>
+  .consumo {
+    max-width: 56rem;
+  }
+
+  .consumo__cuerpo {
+    display: grid;
+    gap: 0.5rem;
+    align-items: start;
+  }
+
+  .consumo__cuerpo > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 52rem) {
+    .consumo__cuerpo {
+      grid-template-columns: 19rem minmax(0, 1fr);
+      column-gap: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .consumo__cuerpo figcaption :global(.pies) {
+      margin-top: 2.1rem;
+    }
+  }
+
+  .consumo__ejemplo {
+    margin: 0 0 0.6rem;
+    color: var(--gris);
+  }
+
+  /* --- La tarjeta: 18 de radio, sin sombra, las secciones separadas por espacio y título (como la de verdad) --- */
+  .panel {
+    display: grid;
+    gap: 1.1rem;
+    max-width: 19rem;
+    padding: 16px;
+    border: 1px solid var(--linea);
+    border-radius: 18px;
+    background: color-mix(in oklab, var(--papel), white 45%);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panel p {
+    margin: 0;
+  }
+
+  .panel ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tenue {
+    color: var(--gris);
+  }
+
+  .panel__cab {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .panel__cab b {
+    font-weight: 500;
+  }
+
+  .prota__cifra {
+    font-size: 2.25rem;
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .prota__cifra small {
+    margin-left: 2px;
+    font-size: 50%;
+    opacity: 0.7;
+  }
+
+  .seccion {
+    display: grid;
+    gap: 6px;
+  }
+
+  .seccion__titulo {
+    font-weight: 500;
+  }
+
+  .fila {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 8px;
+    padding-left: calc(var(--nivel, 0) * 10px);
+  }
+
+  .fila--abierta .fila__nombre {
+    font-weight: 500;
+  }
+
+  .fila__cifra {
+    color: var(--gris);
+  }
+
+  .punto {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgb(21 23 28 / var(--tono));
+  }
+
+  .punto--aro {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.3px rgb(21 23 28 / var(--tono));
+  }
+
+  /* Las barras: un carril fino y el relleno escalado a su cifra. Lo que se anima es la escala. */
+  .barra {
+    grid-column: 2 / -1;
+    position: relative;
+    height: 3px;
+    margin: 3px 0 4px;
+    border-radius: 99px;
+    background: var(--linea);
+    overflow: hidden;
+  }
+
+  .barra > span {
+    position: absolute;
+    inset: 0;
+    border-radius: 99px;
+    background: rgb(21 23 28 / var(--tono, 1));
+    transform: scaleX(var(--v));
+    transform-origin: left;
+  }
+
+  .leyenda {
+    display: flex;
+    gap: 14px;
+    margin-top: 2px;
+  }
+
+  .leyenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .apilada {
+    display: flex;
+    gap: 2px;
+    height: 5px;
+    margin-bottom: 2px;
+    transform-origin: left;
+  }
+
+  .apilada span {
+    border-radius: 99px;
+    background: rgb(21 23 28 / var(--tono));
+  }
+
+  .limite {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8px;
+  }
+
+  .barra--limite {
+    grid-column: 1 / -1;
+  }
+
+  /* --- El movimiento: la tarjeta sube, las secciones llegan por orden y las barras crecen --- */
+  :global(html.mov:not(.pausa)) .consumo:not(.on) .panel {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  :global(html.mov:not(.pausa)) .consumo:not(.on) :is(.prota, .seccion > *) {
+    opacity: 0;
+  }
+
+  :global(html.mov:not(.pausa)) .consumo:not(.on) :is(.barra > span, .apilada) {
+    transform: scaleX(0);
+  }
+
+  :global(html.mov:not(.pausa)) .consumo.on:not(.hecho) .panel {
+    transition:
+      opacity 0.8s var(--curva),
+      transform 1s var(--curva);
+  }
+
+  :global(html.mov:not(.pausa)) .consumo.on:not(.hecho) .prota {
+    transition: opacity 0.7s var(--curva) 0.35s;
+  }
+
+  :global(html.mov:not(.pausa)) .consumo.on:not(.hecho) .seccion > * {
+    transition: opacity 0.7s var(--curva) 0.6s;
+  }
+
+  :global(html.mov:not(.pausa)) .consumo.on:not(.hecho) .barra > span {
+    transition: transform 1.2s var(--curva) calc(0.8s + var(--i, 0) * 0.12s);
+  }
+
+  :global(html.mov:not(.pausa)) .consumo.on:not(.hecho) .fila .barra > span {
+    transition-delay: calc(0.7s + var(--i, 0) * 0.12s);
+  }
+
+  :global(html.mov:not(.pausa)) .consumo.on:not(.hecho) .apilada {
+    transition: transform 1.3s var(--curva) 1.1s;
+  }
+
+  :global(html.mov:not(.pausa)) .consumo.on:not(.hecho) .limite .barra > span {
+    transition-delay: calc(1.4s + var(--i, 0) * 0.15s);
+  }
+</style>

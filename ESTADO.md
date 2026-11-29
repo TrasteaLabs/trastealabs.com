@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Actualizado: 29-11-2026 (encargo 008 entregado)
+Actualizado: 29-11-2026 (plan del 009)
 
 ## Encargo en curso
-008-capturas-inventadas · fase: entregado
+009-capturas-cuaderno-y-tiempo · fase: plan, pendiente de aprobar
 
-Entrega en `docs/encargos/008-capturas-inventadas/entrega.md`. Finanzas y PersonalOS con capturas de datos inventados en la web y pantallazo nuevo del catálogo en `Estudio/reddit/`. Falta la segunda vuelta (Cuaderno y Tiempo) cuando acaben sus sesiones.
+Plan en `docs/encargos/009-capturas-cuaderno-y-tiempo/plan.md`. Segunda vuelta del 008. Cuaderno espera a que su encargo 016 (bebé inventado en la demo) esté en `main`. La captura de los widgets de Finanzas se quitó el 29-11-2026 a petición de Álvaro.
 
 ## Qué hay hecho
 - **Web publicada en https://trastealabs.com** con el rediseño del 28-11-2026. Fondo blanco roto, letra fina y puntos de fondo. Portada con carga y contador, logo de puntos, las cuatro aplicaciones y «Lo que hay detrás». Catálogo, páginas de aplicación (Tiempo con descarga), sobre mí, el proyecto, privacidad y el 404.

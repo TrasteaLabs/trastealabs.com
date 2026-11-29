@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Actualizado: 29-11-2026 (arreglos de la auditoría)
+Actualizado: 29-11-2026 (encargo 008 en marcha)
 
 ## Encargo en curso
-007-retoques · fase: entregado
+008-capturas-inventadas · fase: construcción
 
-Entrega en `docs/encargos/007-retoques/entrega.md`. Vuelta atrás: etiqueta `antes-007`.
+Plan en `docs/encargos/008-capturas-inventadas/plan.md`. Capturas con datos inventados de Finanzas y PersonalOS en la web. El anterior, 007-retoques, está entregado (`docs/encargos/007-retoques/entrega.md`).
 
 ## Qué hay hecho
 - **Web publicada en https://trastealabs.com** con el rediseño del 28-11-2026. Fondo blanco roto, letra fina y puntos de fondo. Portada con carga y contador, logo de puntos, las cuatro aplicaciones y «Lo que hay detrás». Catálogo, páginas de aplicación (Tiempo con descarga), sobre mí, el proyecto, privacidad y el 404.

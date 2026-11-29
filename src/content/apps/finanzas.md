@@ -31,11 +31,6 @@ capturas:
     ancho: 720
     alto: 1603
     pie: Patrimonio
-  - src: /apps/finanzas/widgets.webp
-    alt: El escritorio del móvil con los dos widgets de Finanzas, el saldo de las cuentas y el gasto del mes comparado con la media.
-    ancho: 720
-    alto: 1603
-    pie: Los widgets
 notaCapturas: Los datos de estas capturas son inventados, no son de nadie.
 hace:
   - Un servidor pequeño en casa que sabe dónde está mi dinero, con una web para el ordenador y una aplicación para el móvil Android.

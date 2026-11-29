@@ -10,6 +10,33 @@ plataforma: Web en el ordenador y Android
 color: '#0A1F1A'
 colorTexto: '#F4EEE2'
 acento: '#83DCC5'
+capturas:
+  - src: /apps/finanzas/inicio.webp
+    alt: El inicio de Finanzas en el móvil, con el saldo total y cómo ha ido cambiando, y el gasto del mes repartido entre préstamos, suscripciones y el resto.
+    ancho: 720
+    alto: 1603
+    pie: Inicio
+  - src: /apps/finanzas/gasto.webp
+    alt: El gasto de noviembre por categorías, cada una con lo que se ha ido y cuánto se aleja de lo normal.
+    ancho: 720
+    alto: 1603
+    pie: El gasto del mes
+  - src: /apps/finanzas/recibos.webp
+    alt: Los recibos del mes, con lo que queda por pagar, el dinero libre hasta la nómina y los pendientes con su fecha.
+    ancho: 720
+    alto: 1603
+    pie: Recibos
+  - src: /apps/finanzas/patrimonio.webp
+    alt: El patrimonio neto, con la cuenta, el valor de la vivienda, lo que queda de hipoteca y la parte de la casa que ya es tuya.
+    ancho: 720
+    alto: 1603
+    pie: Patrimonio
+  - src: /apps/finanzas/widgets.webp
+    alt: El escritorio del móvil con los dos widgets de Finanzas, el saldo de las cuentas y el gasto del mes comparado con la media.
+    ancho: 720
+    alto: 1603
+    pie: Los widgets
+notaCapturas: Los datos de estas capturas son inventados, no son de nadie.
 hace:
   - Un servidor pequeño en casa que sabe dónde está mi dinero, con una web para el ordenador y una aplicación para el móvil Android.
   - Lee los movimientos de mi banco a través de Enable Banking, un servicio de banca abierta que conecta con el banco con mi permiso. Esa parte está todavía en prueba.

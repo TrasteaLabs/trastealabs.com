@@ -3,7 +3,7 @@
 Actualizado: 29-11-2026 (encargo 008 en marcha)
 
 ## Encargo en curso
-008-capturas-inventadas · fase: construcción
+008-capturas-inventadas · fase: revisión
 
 Plan en `docs/encargos/008-capturas-inventadas/plan.md`. Capturas con datos inventados de Finanzas y PersonalOS en la web. El anterior, 007-retoques, está entregado (`docs/encargos/007-retoques/entrega.md`).
 

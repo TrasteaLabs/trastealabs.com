@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Actualizado: 29-11-2026 (encargo 008 en marcha)
+Actualizado: 29-11-2026 (encargo 008 entregado)
 
 ## Encargo en curso
-008-capturas-inventadas · fase: revisión
+008-capturas-inventadas · fase: entregado
 
-Plan en `docs/encargos/008-capturas-inventadas/plan.md`. Capturas con datos inventados de Finanzas y PersonalOS en la web. El anterior, 007-retoques, está entregado (`docs/encargos/007-retoques/entrega.md`).
+Entrega en `docs/encargos/008-capturas-inventadas/entrega.md`. Finanzas y PersonalOS con capturas de datos inventados en la web y pantallazo nuevo del catálogo en `Estudio/reddit/`. Falta la segunda vuelta (Cuaderno y Tiempo) cuando acaben sus sesiones.
 
 ## Qué hay hecho
 - **Web publicada en https://trastealabs.com** con el rediseño del 28-11-2026. Fondo blanco roto, letra fina y puntos de fondo. Portada con carga y contador, logo de puntos, las cuatro aplicaciones y «Lo que hay detrás». Catálogo, páginas de aplicación (Tiempo con descarga), sobre mí, el proyecto, privacidad y el 404.
@@ -13,7 +13,7 @@ Plan en `docs/encargos/008-capturas-inventadas/plan.md`. Capturas con datos inve
 - **Letra.** Cuatro tamaños de texto corrido en `global.css` (entrada, lectura, secundario, etiqueta). Los nombres grandes no se parten.
 - **Esquemas de «cómo funciona».** Cada página de «detrás» y la entrada del blog llevan un dibujo animado hecho a mano (`src/components/esquemas/`, `src/scripts/esquemas.ts`), con los pasos como pies que se pulsan. El embudo de Investigación fluye sin parar mientras está en pantalla.
 - **Blog** en `/blog/`, con «Blog» en el menú y el pie, la primera entrada («Cómo se ha hecho esta web») y el canal `/rss.xml`.
-- **Capturas.** Tarjeta apaisada común y visor que abre el móvil en grande con un zoom suave (`Tarjeta.astro`, `Visor.astro`). La tarjeta de cada aplicación lleva las mismas capturas en la portada, el catálogo y su página, y viaja entre ellas. Tiempo con capturas a 720 px, widgets y «Ambientes».
+- **Capturas.** Tarjeta apaisada común y visor que abre el móvil en grande con un zoom suave (`Tarjeta.astro`, `Visor.astro`). La tarjeta de cada aplicación lleva las mismas capturas en la portada, el catálogo y su página, y viaja entre ellas. Tiempo con capturas a 720 px, widgets y «Ambientes». Finanzas y PersonalOS con capturas de datos inventados (008), que salen de `Finanzas/scripts/datos-inventados.mjs` y de `PersonalOS/src/dev/datos-inventados.seed.ts`. La frase de debajo de las capturas va en `notaCapturas`.
 - **Catálogo.** En el móvil, las cuatro filas llevan su tarjeta al lado del nombre (la de las aplicaciones sin capturas, con el nombre dentro). Sin la plataforma debajo del nombre, que solo sale en la página de cada aplicación.
 - **Arreglos de la auditoría del 29-11-2026.** En la página de aplicación, «Cómo se instala» va justo después de «Descarga» y el botón de arriba lleva un enlace a esos pasos. Para buscadores hay `/sitemap.xml`, `robots.txt` propio, datos estructurados (portada, Tiempo y entradas del blog), título largo en la portada y en Tiempo (campo `tituloSeo`) y el 404 sin indexar. Las capturas de Tiempo tienen versión de 360 px (`node tools/capturas.mjs` al añadir o cambiar capturas) y la tarjeta ofrece las dos. Los puntos bajan a unos 30 cuadros por segundo con la página quieta y vuelven a todo ritmo al mover el puntero o la página. Cabecera HSTS, el pie de la web ya no hereda los estilos de los pies de los esquemas, las filas del catálogo, de «detrás» y del blog se anuncian por su nombre y la cifra de plugins de la portada se cuenta sola.
 - `check` en verde (53 tests): buscadores, colecciones, sin red hacia GitHub, sin peticiones a otros dominios, voz, enlaces, textos aprobados, «detrás», blog y RSS.
@@ -28,8 +28,9 @@ Plan en `docs/encargos/008-capturas-inventadas/plan.md`. Capturas con datos inve
   - De la auditoría, lo que es decisión suya: el título nuevo de la portada y el de Tiempo, la imagen al compartir (hoy el icono cuadrado), la galería de Tiempo con cuatro capturas en filas de tres, el botón del menú que pisa texto en el móvil, la carga con contador en cada pestaña nueva, el peso 300 del texto de lectura y la frase de Tiempo que dice «un widget» teniendo dos.
   - Mirar en el OPPO que los puntos se ven igual de fluidos.
   - Decir si Finanzas apunta los pagos leyendo el aviso del banco.
+  - Del 008: mirar si los datos inventados de las capturas le parecen creíbles y leer sus textos (`alt`, `pie` y la frase), y avisar cuando acaben Cuaderno y Tiempo para su vuelta de capturas.
 - Al sacar una versión nueva de Tiempo: volver a compilar la web (paso en `docs/publicar.md`).
-- Para más adelante: más entradas del blog, créditos, inglés, un vídeo corto de cada aplicación, capturas con datos de prueba de las aplicaciones no publicadas, casos de estudio, y llevar a `global.css` los estilos de bloques y de «las otras» que se repiten en las páginas de aplicación y de «detrás».
+- Para más adelante: más entradas del blog, créditos, inglés, un vídeo corto de cada aplicación, capturas con datos inventados de Cuaderno, casos de estudio, y llevar a `global.css` los estilos de bloques y de «las otras» que se repiten en las páginas de aplicación y de «detrás».
 
 ## Decisiones que siguen vigentes
 - Se publica directamente en trastealabs.com y el repo es público.

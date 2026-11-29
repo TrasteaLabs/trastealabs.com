@@ -10,6 +10,28 @@ plataforma: Android
 color: '#7A5646'
 colorTexto: '#FFFFFF'
 acento: '#E4D9C3'
+capturas:
+  - src: /apps/personalos/inicio.webp
+    alt: El inicio de PersonalOS, con el hogar, los vehículos y los documentos, y debajo lo que vence pronto, como la ITV del coche, una garantía o un seguro.
+    ancho: 720
+    alto: 1603
+    pie: Inicio
+  - src: /apps/personalos/hogar.webp
+    alt: El hogar por estancias, con cuántas cosas hay en cada una.
+    ancho: 720
+    alto: 1603
+    pie: La casa
+  - src: /apps/personalos/ficha.webp
+    alt: La ficha del lavavajillas, con su marca y modelo, los días de garantía que le quedan, la fecha y la tienda de compra y el número de serie.
+    ancho: 720
+    alto: 1603
+    pie: Una ficha
+  - src: /apps/personalos/buscador.webp
+    alt: El buscador con las tres cosas de casa que son de la misma marca.
+    ancho: 720
+    alto: 1603
+    pie: El buscador
+notaCapturas: Los datos de estas capturas son inventados, no son de nadie.
 hace:
   - Las cosas de casa por habitaciones y los vehículos, cada una con su marca, modelo, número de serie, factura, garantía y manuales.
   - Un buscador para encontrar cualquiera de ellas.

@@ -29,6 +29,8 @@ export const esquemaApp = z
     colorTexto: color.optional(),
     acento: color.optional(),
     capturas: z.array(captura).default([]),
+    /** La frase debajo de las capturas; sin ella, «Con datos de ejemplo». */
+    notaCapturas: z.string().optional(),
     /** La misma pantalla con otro tiempo u otra hora, para enseñar cómo cambia el fondo. */
     ambientes: z.array(captura).default([]),
     descarga: z.string().url().optional(),

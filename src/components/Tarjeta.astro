@@ -2,6 +2,8 @@
 // La tarjeta de las capturas. Todas tienen la misma forma apaisada, y dentro va el móvil entero (o dos),
 // una pieza suelta como el widget o, si la aplicación aún no tiene capturas, su nombre.
 // Los estilos están en global.css (.marco), porque la usan la portada, el catálogo y la página de aplicación.
+import { existsSync } from 'node:fs';
+
 interface Captura {
   src: string;
   alt: string;
@@ -44,6 +46,12 @@ const {
   ampliable = false,
 } = Astro.props;
 
+// Si la captura tiene su versión pequeña (tools/capturas.mjs), se ofrecen las dos y el navegador elige.
+// «sizes» dice cuánto mide el móvil dentro de la tarjeta, más o menos, en cada sitio.
+const chica = (src: string) => `${src.slice(0, -'.webp'.length)}-360.webp`;
+const tieneChica = (src: string) => src.endsWith('.webp') && existsSync(`public${chica(src)}`);
+const sizes = mini ? '60px' : '(max-width: 760px) 25vw, 160px';
+
 // La clase «tarjeta» deja dar a todas las que viajan las mismas reglas de transición (global.css).
 const estilo = [color && `--tinte:${color}`, transicion && `view-transition-name:${transicion};view-transition-class:tarjeta`]
   .filter(Boolean)
@@ -61,6 +69,8 @@ const estilo = [color && `--tinte:${color}`, transicion && `view-transition-name
         const imagen = (
           <img
             src={c.src}
+            srcset={tieneChica(c.src) ? `${chica(c.src)} 360w, ${c.src} ${c.ancho}w` : undefined}
+            sizes={tieneChica(c.src) ? sizes : undefined}
             alt={adorno ? '' : c.alt}
             width={c.ancho}
             height={c.alto}

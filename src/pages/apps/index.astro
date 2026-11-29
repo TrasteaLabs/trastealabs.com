@@ -28,7 +28,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
         const publicada = d.estado === 'publicada';
         return (
           <li>
-            <a class="fila" href={`/apps/${app.id}/`} data-entra>
+            <a class="fila" href={`/apps/${app.id}/`} aria-labelledby={`app-${app.id}`} aria-describedby={`lema-${app.id}`} data-entra>
               <Tarjeta
                 capturas={capturasCabecera(app)}
                 nombre={d.nombre}
@@ -38,17 +38,17 @@ const dos = (n: number) => String(n).padStart(2, '0');
                 urgente={i === 0}
                 transicion={transicion(app)}
               />
-              <span class="fila__cabeza">
+              <div class="fila__cabeza">
                 <span class="fila__meta etiqueta">
                   <span>
                     {dos(i + 1)} / {dos(lista.length)}
                   </span>
                   <span class:list={['estado', { 'estado--ok': publicada }]}>{textoEstado(app)}</span>
                 </span>
-                <span class="fila__nombre">{d.nombre}</span>
-              </span>
+                <h2 class="fila__nombre" id={`app-${app.id}`}>{d.nombre}</h2>
+              </div>
               <span class="fila__texto">
-                <span class="fila__lema">{d.lema}</span>
+                <span class="fila__lema" id={`lema-${app.id}`}>{d.lema}</span>
                 <span class="fila__tarjeta">{d.tarjeta}</span>
                 <span class="ir etiqueta">
                   {publicada ? 'Su historia y la descarga' : 'Su historia'} <span aria-hidden="true">→</span>

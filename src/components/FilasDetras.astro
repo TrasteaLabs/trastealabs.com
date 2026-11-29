@@ -15,11 +15,11 @@ const dos = (n: number) => String(n).padStart(2, '0');
   {
     piezas.map((f, i) => (
       <li>
-        <a class="fila" href={enlace(f)} data-entra>
+        <a class="fila" href={enlace(f)} aria-labelledby={`pieza-${f.id}`} aria-describedby={`pieza-${f.id}-texto`} data-entra>
           <span class="etiqueta fila__n">{dos(i + 1)}</span>
-          <b>{f.data.nombre}</b>
+          <b id={`pieza-${f.id}`}>{f.data.nombre}</b>
           <span class="etiqueta fila__tipo">{f.data.tipo}</span>
-          <span class="fila__texto">{f.data.texto}</span>
+          <span class="fila__texto" id={`pieza-${f.id}-texto`}>{f.data.texto}</span>
           <i aria-hidden="true">→</i>
         </a>
       </li>

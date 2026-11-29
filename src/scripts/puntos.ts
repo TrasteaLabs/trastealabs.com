@@ -282,10 +282,22 @@ export function montarPuntos(
   // El bucle: se para con la pestaña oculta o cuando lo pide quien visita.
   let pedido = 0;
   let pausado = false;
-  const vuelta = (ahora: number) => {
-    cuadro(ahora);
-    pedido = requestAnimationFrame(vuelta);
+  // Con la página quieta basta con unos 30 cuadros por segundo: lo que queda es un vaivén lento que se ve igual,
+  // y el móvil trabaja la mitad (o la cuarta parte, en pantallas de 120 Hz). Va a todo ritmo mientras se forma
+  // el logo y mientras se mueve el puntero o la página.
+  let actividad = 0;
+  let ultimo = 0;
+  const toca = () => {
+    actividad = performance.now();
   };
+  const vuelta = (ahora: number) => {
+    pedido = requestAnimationFrame(vuelta);
+    const vivo = !lista || ahora - tl < 4000 || ahora - nacio < 1200 || ahora - actividad < 2500;
+    if (!vivo && ahora - ultimo < 30) return;
+    ultimo = ahora;
+    cuadro(ahora);
+  };
+  addEventListener('scroll', toca, { passive: true });
   const arranca = () => {
     if (!pedido && !pausado && !document.hidden) pedido = requestAnimationFrame(vuelta);
   };
@@ -296,10 +308,12 @@ export function montarPuntos(
   document.addEventListener('visibilitychange', () => (document.hidden ? frena() : arranca()));
 
   addEventListener('pointermove', (e) => {
+    toca();
     ptr.x = e.clientX;
     ptr.y = e.clientY;
   });
   addEventListener('pointerdown', (e) => {
+    toca();
     ptr.x = e.clientX;
     ptr.y = e.clientY;
   });

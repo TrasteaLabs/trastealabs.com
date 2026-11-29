@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 28-11-2026 (encargo 007)
+Actualizado: 29-11-2026 (arreglos de la auditoría)
 
 ## Encargo en curso
 007-retoques · fase: entregado
@@ -15,7 +15,8 @@ Entrega en `docs/encargos/007-retoques/entrega.md`. Vuelta atrás: etiqueta `ant
 - **Blog** en `/blog/`, con «Blog» en el menú y el pie, la primera entrada («Cómo se ha hecho esta web») y el canal `/rss.xml`.
 - **Capturas.** Tarjeta apaisada común y visor que abre el móvil en grande con un zoom suave (`Tarjeta.astro`, `Visor.astro`). La tarjeta de cada aplicación lleva las mismas capturas en la portada, el catálogo y su página, y viaja entre ellas. Tiempo con capturas a 720 px, widgets y «Ambientes».
 - **Catálogo.** En el móvil, las cuatro filas llevan su tarjeta al lado del nombre (la de las aplicaciones sin capturas, con el nombre dentro). Sin la plataforma debajo del nombre, que solo sale en la página de cada aplicación.
-- `check` en verde (49 tests): colecciones, sin red hacia GitHub, sin peticiones a otros dominios, voz, enlaces, textos aprobados, «detrás», blog y RSS.
+- **Arreglos de la auditoría del 29-11-2026.** En la página de aplicación, «Cómo se instala» va justo después de «Descarga» y el botón de arriba lleva un enlace a esos pasos. Para buscadores hay `/sitemap.xml`, `robots.txt` propio, datos estructurados (portada, Tiempo y entradas del blog), título largo en la portada y en Tiempo (campo `tituloSeo`) y el 404 sin indexar. Las capturas de Tiempo tienen versión de 360 px (`node tools/capturas.mjs` al añadir o cambiar capturas) y la tarjeta ofrece las dos. Los puntos bajan a unos 30 cuadros por segundo con la página quieta y vuelven a todo ritmo al mover el puntero o la página. Cabecera HSTS, el pie de la web ya no hereda los estilos de los pies de los esquemas, las filas del catálogo, de «detrás» y del blog se anuncian por su nombre y la cifra de plugins de la portada se cuenta sola.
+- `check` en verde (53 tests): buscadores, colecciones, sin red hacia GitHub, sin peticiones a otros dominios, voz, enlaces, textos aprobados, «detrás», blog y RSS.
 - Cloudflare (Worker `trastealabs`) publica cada push a `main`. «Usar siempre HTTPS» está activado.
 
 ## Pendiente
@@ -23,7 +24,9 @@ Entrega en `docs/encargos/007-retoques/entrega.md`. Vuelta atrás: etiqueta `ant
   - Leer los textos nuevos del 003, los rótulos del 004, las frases de las láminas de Cristal del 005 y los retoques de voz y los dudosos del 007 (las listas están en sus entregas).
   - Mirar en el móvil los esquemas animados y el viaje de la tarjeta de Tiempo de la portada a su página.
   - Leer la «idea» de Finanzas y la frase nueva de Privacidad, que son borradores del 002.
-  - Decidir si se quiere `www` redirigiendo a la dirección sin `www`.
+  - Decidir si se quiere `www` redirigiendo a la dirección sin `www` (hoy `www.trastealabs.com` no existe y da error).
+  - De la auditoría, lo que es decisión suya: el título nuevo de la portada y el de Tiempo, la imagen al compartir (hoy el icono cuadrado), la galería de Tiempo con cuatro capturas en filas de tres, el botón del menú que pisa texto en el móvil, la carga con contador en cada pestaña nueva, el peso 300 del texto de lectura y la frase de Tiempo que dice «un widget» teniendo dos.
+  - Mirar en el OPPO que los puntos se ven igual de fluidos.
   - Decir si Finanzas apunta los pagos leyendo el aviso del banco.
 - Al sacar una versión nueva de Tiempo: volver a compilar la web (paso en `docs/publicar.md`).
 - Para más adelante: más entradas del blog, créditos, inglés, un vídeo corto de cada aplicación, capturas con datos de prueba de las aplicaciones no publicadas, casos de estudio, y llevar a `global.css` los estilos de bloques y de «las otras» que se repiten en las páginas de aplicación y de «detrás».

@@ -12,10 +12,21 @@ import { nombreDetras } from '../lib/sitio';
 const lista = await apps();
 const detras = await piezas();
 const dos = (n: number) => String(n).padStart(2, '0');
+const plugins = detras.filter((p) => p.data.tipo === 'Plugin').length;
+const datos = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Trastea Labs',
+  url: Astro.site?.href,
+  inLanguage: 'es',
+  author: { '@type': 'Person', name: 'Álvaro García', url: new URL('/sobre-mi/', Astro.site).href, address: 'Córdoba' },
+};
 ---
 
 <Base
   titulo="Trastea Labs"
+  tituloEntero="Trastea Labs · Aplicaciones de Álvaro García"
+  datos={datos}
   descripcion="Trastea Labs es el portfolio digital de Álvaro García, de Córdoba. Enseña sus aplicaciones y el método de trabajo que sigue con la inteligencia artificial."
   portada
 >
@@ -40,7 +51,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
     </p>
     <div class="cifras">
       <p style="--i:0"><b>{dos(lista.length)}</b> <span class="etiqueta">aplicaciones</span></p>
-      <p style="--i:1"><b>02</b> <span class="etiqueta">plugins</span></p>
+      <p style="--i:1"><b>{dos(plugins)}</b> <span class="etiqueta">plugins</span></p>
     </div>
   </section>
 

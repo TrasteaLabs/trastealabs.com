@@ -25,12 +25,12 @@ const lista = await entradas();
       {
         lista.map((e) => (
           <li>
-            <a class="entrada-fila" href={enlaceEntrada(e)} data-entra>
+            <a class="entrada-fila" href={enlaceEntrada(e)} aria-labelledby={`entrada-${e.id}`} aria-describedby={`entrada-${e.id}-resumen`} data-entra>
               <time class="etiqueta entrada-fila__fecha" datetime={e.data.fecha.toISOString().slice(0, 10)}>
                 {fechaCorta(e.data.fecha)}
               </time>
-              <b>{e.data.titulo}</b>
-              <span class="entrada-fila__resumen">{e.data.resumen}</span>
+              <b id={`entrada-${e.id}`}>{e.data.titulo}</b>
+              <span class="entrada-fila__resumen" id={`entrada-${e.id}-resumen`}>{e.data.resumen}</span>
               <i aria-hidden="true">→</i>
             </a>
           </li>

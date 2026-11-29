@@ -10,10 +10,22 @@ interface Props {
   descripcion: string;
   /** La portada lleva el logo en puntos y, la primera vez de cada visita, la carga con contador. */
   portada?: boolean;
+  /** El título tal cual, sin añadirle el nombre del estudio (para la portada y los que llevan una explicación). */
+  tituloEntero?: string;
+  /** «article» en las entradas del blog, con su fecha. */
+  tipo?: 'website' | 'article';
+  fecha?: Date;
+  /** El 404 no se indexa ni tiene dirección canónica. */
+  indexar?: boolean;
+  /** Datos estructurados (JSON-LD) para los buscadores. No piden nada a nadie: son texto dentro de la página. */
+  datos?: Record<string, unknown>;
 }
 
-const { titulo, descripcion, portada = false } = Astro.props;
-const tituloCompleto = titulo === 'Trastea Labs' ? titulo : `${titulo} · Trastea Labs`;
+const { titulo, descripcion, portada = false, tituloEntero, tipo = 'website', fecha, indexar = true, datos } = Astro.props;
+const tituloCompleto = tituloEntero || (titulo === 'Trastea Labs' ? titulo : `${titulo} · Trastea Labs`);
+// El signo de menor se escribe como código para que ningún texto pueda cerrar la etiqueta de script desde dentro.
+const menor = String.fromCharCode(92) + 'u003c';
+const jsonLd = datos ? JSON.stringify(datos).replaceAll(String.fromCharCode(60), menor) : null;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -24,7 +36,7 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
-    <link rel="canonical" href={canonica} />
+    {indexar ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#ebebe7" />
     <meta name="color-scheme" content="light" />
     <meta name="referrer" content="no-referrer" />
@@ -35,10 +47,15 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <link rel="preload" href="/fuentes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descripcion} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:site_name" content="Trastea Labs" />
+    {tipo === 'article' && fecha && <meta property="article:published_time" content={fecha.toISOString()} />}
     <meta property="og:url" content={canonica} />
     <meta property="og:image" content={new URL('/icon-512.png', Astro.site)} />
+    <meta property="og:image:alt" content="El símbolo de Trastea Labs" />
     <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary" />
+    {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
     <!-- Para las transiciones entre páginas: no se pinta hasta tener la primera pantalla. -->
     <link rel="expect" href="#primera" blocking="render" />
     <!--

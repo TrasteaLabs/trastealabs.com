@@ -12,6 +12,8 @@ export const esquemaApp = z
     nombre: z.string().min(1),
     orden: z.number().int(),
     estado: z.enum(['publicada', 'en camino']),
+    /** El título de su página para los buscadores, si el nombre solo no dice qué es («Tiempo»). */
+    tituloSeo: z.string().optional(),
     /** Qué es, en una frase. */
     frase: z.string().min(1),
     /** El lema de la portada y del catálogo. Elegido por Álvaro: no se reescribe. */

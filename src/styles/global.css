@@ -303,6 +303,19 @@ html.intro.con-carga {
   inset: -12px 0 -10px;
 }
 
+/* Lo mismo para los enlaces pequeños de las cabeceras («Blog», «Lo que hay detrás»). */
+.rotulo a,
+.cabeza__meta a {
+  position: relative;
+}
+
+.rotulo a::after,
+.cabeza__meta a::after {
+  content: '';
+  position: absolute;
+  inset: -14px -8px;
+}
+
 .ir span {
   transition: translate var(--lento) var(--curva);
 }
@@ -594,7 +607,8 @@ html.intro.con-carga {
   border-top-color: var(--tinta);
 }
 
-.pie {
+/* «button.pie» y no «.pie» a secas, que es también la clase del pie de la web. */
+button.pie {
   display: grid;
   grid-template-columns: 2.25rem 1fr;
   width: 100%;

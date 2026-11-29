@@ -31,9 +31,27 @@ const dos = (n: number) => String(n).padStart(2, '0');
 // Debajo, todas, cada una en su tarjeta.
 // Con «?? []» porque una caché de contenido antigua puede traer aplicaciones sin este campo.
 const ambientes = d.ambientes ?? [];
+// Lo que leen los buscadores de una aplicación publicada: qué es, para qué aparato y que es gratis.
+const datos =
+  publicada && d.descarga
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: d.nombre,
+        description: d.frase,
+        operatingSystem: d.androidMinimo ? `${d.androidMinimo} o superior` : d.plataforma,
+        applicationCategory: 'UtilitiesApplication',
+        url: new URL(`/apps/${app.id}/`, Astro.site).href,
+        downloadUrl: d.descarga,
+        ...(version ? { softwareVersion: version.version } : {}),
+        ...(d.licencia ? { license: d.licencia } : {}),
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+        author: { '@type': 'Person', name: 'Álvaro García', url: new URL('/sobre-mi/', Astro.site).href },
+      }
+    : undefined;
 ---
 
-<Base titulo={d.nombre} descripcion={d.frase}>
+<Base titulo={d.nombre} tituloEntero={d.tituloSeo && `${d.tituloSeo} · Trastea Labs`} descripcion={d.frase} datos={datos}>
   <article>
     <header id="primera" class="cabeza">
       <div class="cabeza__txt">
@@ -54,6 +72,13 @@ const ambientes = d.ambientes ?? [];
               <span class="etiqueta secundario">
                 {version?.bytes ? `${megas(version.bytes)} · .apk desde GitHub` : '.apk desde GitHub'}
               </span>
+              {d.instalar.length > 0 && (
+                <p class="cabeza__instalar">
+                  <a class="ir etiqueta" href="#instalar">
+                    Cómo se instala <span aria-hidden="true">↓</span>
+                  </a>
+                </p>
+              )}
             </div>
           ) : (
             <p class="cabeza__aviso">Todavía no se puede descargar. Aquí te cuento su historia y en qué punto está.</p>
@@ -164,6 +189,15 @@ const ambientes = d.ambientes ?? [];
         )
       }
 
+      {
+        d.instalar.length > 0 && (
+          <section class="bloque" aria-labelledby="instalar" data-entra>
+            <h2 id="instalar" class="rotulo etiqueta">Cómo se instala</h2>
+            <ol class="pasos">{d.instalar.map((t) => <li>{t}</li>)}</ol>
+          </section>
+        )
+      }
+
       <section class="bloque" aria-labelledby="hace" data-entra>
         <h2 id="hace" class="rotulo etiqueta">{publicada ? 'Qué hace' : 'Qué hace hoy'}</h2>
         <ul class="lista">{d.hace.map((t) => <li>{t}</li>)}</ul>
@@ -173,15 +207,6 @@ const ambientes = d.ambientes ?? [];
         <h2 id="no-hace" class="rotulo etiqueta">{publicada ? 'Qué no hace' : 'Qué le falta y qué no hace'}</h2>
         <ul class="lista lista--no">{d.noHace.map((t) => <li>{t}</li>)}</ul>
       </section>
-
-      {
-        d.instalar.length > 0 && (
-          <section class="bloque" aria-labelledby="instalar" data-entra>
-            <h2 id="instalar" class="rotulo etiqueta">Cómo se instala</h2>
-            <ol class="pasos">{d.instalar.map((t) => <li>{t}</li>)}</ol>
-          </section>
-        )
-      }
 
       {
         d.fuentes.length > 0 && (
@@ -292,6 +317,12 @@ const ambientes = d.ambientes ?? [];
     align-items: center;
     gap: 0.75rem 1.25rem;
     margin-top: clamp(1.75rem, 5vh, 2.75rem);
+  }
+
+  /* El enlace a los pasos va en su propia línea, debajo del botón. */
+  .cabeza__instalar {
+    flex-basis: 100%;
+    margin: 0.5rem 0 0;
   }
 
   .cabeza__aviso {

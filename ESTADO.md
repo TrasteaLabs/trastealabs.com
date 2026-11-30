@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Actualizado: 30-11-2026 (plan del 010)
+Actualizado: 30-11-2026 (entrega del 010)
 
 ## Encargo en curso
-010-menu-y-orden · fase: revisión
+010-menu-y-orden · fase: entregado
 
-En marcha el 010 (`docs/encargos/010-menu-y-orden/plan.md`): menú de cuatro entradas, la sección de las piezas pasa a llamarse «Cómo se hacen» y «El proyecto» entra en «Sobre mí». Último entregado: 009 (`docs/encargos/009-capturas-cuaderno-y-tiempo/entrega.md`), solo Tiempo, como aprobó Álvaro el 30-11-2026. Las capturas de Tiempo están al día con la 1.1.0 y el pantallazo de Reddit está repetido. **Cuaderno está aparcado por Álvaro**: no se empieza su vuelta de capturas hasta que él lo pida, aunque su 016 ya esté en `main`. La captura de los widgets de Finanzas se quitó el 29-11-2026 a petición de Álvaro.
+Último entregado: 010 (`docs/encargos/010-menu-y-orden/entrega.md`), menú de cuatro entradas, la sección de las piezas pasa a llamarse «Cómo se hacen» y «El proyecto» entra en «Sobre mí». Antes, el 009, solo Tiempo, como aprobó Álvaro el 30-11-2026. Las capturas de Tiempo están al día con la 1.1.0 y el pantallazo de Reddit está repetido. **Cuaderno está aparcado por Álvaro**: no se empieza su vuelta de capturas hasta que él lo pida, aunque su 016 ya esté en `main`. La captura de los widgets de Finanzas se quitó el 29-11-2026 a petición de Álvaro.
 
 ## Qué hay hecho
 - **Web publicada en https://trastealabs.com** con el rediseño del 28-11-2026. Fondo blanco roto, letra fina y puntos de fondo. Portada con carga y contador, logo de puntos, las cuatro aplicaciones y «Cómo se hacen». Catálogo, páginas de aplicación (Tiempo con descarga), sobre mí (con «El proyecto» como segunda mitad y `/proyecto/` redirigiendo a `/sobre-mi/#proyecto`), privacidad y el 404. El menú tiene cuatro entradas: Aplicaciones, Cómo se hacen, Blog y Sobre mí.
@@ -21,6 +21,7 @@ En marcha el 010 (`docs/encargos/010-menu-y-orden/plan.md`): menú de cuatro ent
 
 ## Pendiente
 - Del usuario:
+  - Del 010: leer `/sobre-mi/` entera para ver si el paso a «El proyecto» suena bien, abrir el menú en el móvil y decidir si el rótulo «Lo demás que hay detrás» del pie de cada pieza se queda.
   - Leer los textos nuevos del 003, los rótulos del 004, las frases de las láminas de Cristal del 005 y los retoques de voz y los dudosos del 007 (las listas están en sus entregas).
   - Mirar en el móvil los esquemas animados y el viaje de la tarjeta de Tiempo de la portada a su página.
   - Leer la «idea» de Finanzas y la frase nueva de Privacidad, que son borradores del 002.

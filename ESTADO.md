@@ -3,7 +3,7 @@
 Actualizado: 29-11-2026 (plan del 009)
 
 ## Encargo en curso
-009-capturas-cuaderno-y-tiempo · fase: construcción (solo Tiempo, aprobado el 30-11-2026; Cuaderno aparcado)
+009-capturas-cuaderno-y-tiempo · fase: revisión
 
 Plan en `docs/encargos/009-capturas-cuaderno-y-tiempo/plan.md`. Segunda vuelta del 008. Cuaderno espera a que su encargo 016 (bebé inventado en la demo) esté en `main`. La captura de los widgets de Finanzas se quitó el 29-11-2026 a petición de Álvaro.
 

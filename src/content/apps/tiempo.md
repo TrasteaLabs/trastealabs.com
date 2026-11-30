@@ -23,12 +23,12 @@ capturas:
     alto: 1603
     pie: El día
   - src: /apps/tiempo/widgets.webp
-    alt: El escritorio de un móvil con los dos widgets de Tiempo, el grande con el parte del día y las seis horas siguientes y el pequeño con la temperatura y tres horas, encima de otras aplicaciones.
+    alt: El escritorio de un móvil con dos widgets de Tiempo, el grande con la temperatura, las seis horas siguientes y los próximos días y el pequeño con la temperatura y tres horas, encima de otras aplicaciones.
     ancho: 720
     alto: 1603
     pie: Los widgets
   - src: /apps/tiempo/ajustes.webp
-    alt: Los ajustes de Tiempo, con el registro de actualizaciones y el aviso de que hay una versión nueva para instalar.
+    alt: Los ajustes de Tiempo, con la notificación de cada mañana, la clave de inteligencia artificial y lo que ha gastado, y la versión al día con la opción de recibir versiones beta.
     ancho: 720
     alto: 1603
     pie: Ajustes

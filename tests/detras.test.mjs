@@ -1,5 +1,6 @@
 // «Lo que hay detrás» (encargo 003): cuatro piezas con su página y la portada enlazando a ellas.
-// Desde el encargo 005 tiene índice en /detras/, entrada en el menú y «qué hace y qué no» en prosa.
+// Desde el encargo 005 tiene índice en /detras/, entrada en el menú y «qué hace y qué no» en prosa. Desde el 010
+// se llama «Cómo se hacen» (el menú y el nombre se miran en menu.test.mjs).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -79,15 +80,13 @@ test('en la web existe la página de cada pieza, con su idea arriba y enlaces a 
   }
 });
 
-test('la portada enlaza una vez a cada pieza y ya no a /proyecto/#…; /proyecto/ también enlaza a cada una', () => {
+test('la portada enlaza una vez a cada pieza y ya no a /proyecto/#…', () => {
   assert.ok(hayDist(), SIN_DIST);
   const portada = pagina('/');
   for (const id of IDS) {
     assert.equal(cuenta(portada, `href="/detras/${id}/"`), 1, `la portada tiene que enlazar exactamente una vez a /detras/${id}/`);
     assert.doesNotMatch(portada, new RegExp(`href="/proyecto/#${id}"`), `la portada sigue enlazando a /proyecto/#${id}`);
   }
-  const proyecto = pagina('/proyecto/');
-  for (const id of IDS) assert.ok(proyecto.includes(`href="/detras/${id}/"`), `/proyecto/ no enlaza a /detras/${id}/`);
 });
 
 test('«qué hace» y «qué no hace» van en prosa, un párrafo cada uno, sin listas', () => {
@@ -120,16 +119,3 @@ test('existe el índice /detras/, con la frase de la portada y un enlace a cada 
   for (const id of IDS) assert.equal(cuenta(html, `href="/detras/${id}/"`), 1, `/detras/ tiene que enlazar una vez a /detras/${id}/`);
 });
 
-test('«Lo que hay detrás» está en el menú y en el pie, entre «Aplicaciones» y «Blog»', () => {
-  assert.ok(hayDist(), SIN_DIST);
-  const html = pagina('/');
-  const menu = html.slice(html.indexOf('<dialog'), html.indexOf('</dialog>'));
-  const pie = html.slice(html.lastIndexOf('<footer'));
-  for (const [donde, trozo] of [['menú', menu], ['pie', pie]]) {
-    const a = trozo.indexOf('href="/apps/"');
-    const d = trozo.indexOf('href="/detras/"');
-    const b = trozo.indexOf('href="/blog/"');
-    assert.ok(a >= 0 && d > a && b > d, `en el ${donde}, /detras/ no va entre /apps/ y /blog/`);
-    assert.ok(trozo.includes('Lo que hay detrás'), `en el ${donde} falta «Lo que hay detrás»`);
-  }
-});

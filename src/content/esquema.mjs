@@ -1,4 +1,4 @@
-// Los campos fijos de cada colección (aplicaciones, «Lo que hay detrás» y el blog).
+// Los campos fijos de cada colección (aplicaciones, «Cómo se hacen» y el blog).
 // Lo usa la colección de Astro (src/content.config.ts) y también los tests.
 // Publicar una aplicación más adelante es pasar su estado a «publicada» y añadirle capturas y descarga.
 import { z } from 'astro/zod';
@@ -54,7 +54,7 @@ export const esquemaApp = z
       ctx.addIssue({ code: 'custom', path: ['descarga'], message: 'una aplicación en camino no enseña descarga' });
   });
 
-// «Lo que hay detrás»: Becario, Cristal, Consumo e Investigación. Un fichero por pieza en src/content/detras/,
+// «Cómo se hacen»: Becario, Cristal, Consumo e Investigación. Un fichero por pieza en src/content/detras/,
 // con su historia como cuerpo. Las filas de la portada salen de aquí (`nombre`, `tipo` y `texto`).
 export const esquemaDetras = z.object({
   nombre: z.string().min(1),

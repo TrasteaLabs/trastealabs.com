@@ -15,7 +15,8 @@ const pagina = (ruta) => {
 
 test('«El proyecto» y «Sobre mí» llevan los textos aprobados, tal cual', () => {
   assert.ok(hayDist(), SIN_DIST);
-  const proyecto = pagina('/proyecto/');
+  // Desde el encargo 010, «El proyecto» es la segunda mitad de /sobre-mi/.
+  const proyecto = pagina('/sobre-mi/');
   for (const t of [
     'Trastea Labs es un experimento. Quiero ver hasta dónde me puede acompañar la inteligencia artificial y cuánto es capaz hoy de convertir la idea que tiene una persona en un producto final. Esto es lo que tengo claro.',
     'Es gratis y sin anuncios',
@@ -25,10 +26,10 @@ test('«El proyecto» y «Sobre mí» llevan los textos aprobados, tal cual', ()
     'De dónde viene la inspiración',
     'Detrás de cada aplicación hay diseñadores que comparten su trabajo con licencia libre, skills que ha hecho otra gente y mucha lectura en GitHub, en Reddit y en las guías de Anthropic. Lo mío es el método, el gusto y la manera de juntarlo todo. La siguiente página que quiero añadir es la de créditos, para reconocer a cada uno lo suyo.',
   ]) {
-    assert.ok(proyecto.includes(t), `/proyecto/: falta, tal cual, «${t.slice(0, 60)}…»`);
+    assert.ok(proyecto.includes(t), `/sobre-mi/ (El proyecto): falta, tal cual, «${t.slice(0, 60)}…»`);
   }
   for (const viejo of ['No busco ganar dinero', 'En castellano', 'Yo no he inventado nada']) {
-    assert.ok(!proyecto.includes(viejo), `/proyecto/ sigue con «${viejo}»`);
+    assert.ok(!proyecto.includes(viejo), `/sobre-mi/ (El proyecto) sigue con «${viejo}»`);
   }
   assert.ok(pagina('/sobre-mi/').includes('Soy Álvaro, y llevo toda la vida trasteando con la tecnología'), '/sobre-mi/: falta el titular nuevo');
 });

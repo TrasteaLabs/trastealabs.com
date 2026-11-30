@@ -1,11 +1,14 @@
 ---
+// «Sobre mí» con «El proyecto» dentro (encargo 010). Primero quién soy y después, como un capítulo nuevo con
+// id="proyecto", lo que me he propuesto. /proyecto/ redirige aquí (public/_redirects). Un solo cierre de contacto,
+// el de «Cómo participar».
 import Base from '../../layouts/Base.astro';
 import { contacto } from '../../lib/sitio';
 ---
 
 <Base
   titulo="Sobre mí"
-  descripcion="Álvaro García, de Córdoba. No soy programador. Trastea Labs es mi manera de comprobar hasta dónde puedo llegar con la inteligencia artificial."
+  descripcion="Álvaro García, de Córdoba. No soy programador, y Trastea Labs es mi manera de comprobar hasta dónde puedo llegar con la inteligencia artificial. Todo se va abriendo, no recojo ningún dato, es gratis y sin anuncios y está en español."
 >
   <header id="primera" class="texto-cabeza envoltura">
     <p class="rotulo etiqueta">Sobre mí</p>
@@ -53,16 +56,74 @@ import { contacto } from '../../lib/sitio';
         Llevo casi seis años de consultor financiero en una multinacional, que no tiene nada que ver con programar. Lo que he
         aprendido ahí intento aplicarlo a mi manera de entender el uso de estas herramientas.
       </p>
-
-      <h2>Si quieres escribirme</h2>
-      <p>
-        Me encantará leer lo que te ha servido, lo que no y lo que harías tú de otra manera. Los principios que sigo están en{' '}
-        <a href="/proyecto/">El proyecto</a>.
-      </p>
-      <div class="contacto">
-        <a class="boton" href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
-        <a class="boton boton--hueco" href={contacto.github}>GitHub</a>
-      </div>
     </div>
   </div>
+
+  <section id="proyecto" class="parte" aria-labelledby="t-proyecto">
+    <header class="texto-cabeza texto-cabeza--parte envoltura">
+      <p class="rotulo etiqueta">El proyecto</p>
+      <h2 id="t-proyecto">Lo que me he propuesto con todo esto</h2>
+      <p class="entrada">
+        Trastea Labs es un experimento. Quiero ver hasta dónde me puede acompañar la inteligencia artificial y cuánto es
+        capaz hoy de convertir la idea que tiene una persona en un producto final. Esto es lo que tengo claro.
+      </p>
+    </header>
+
+    <div class="texto-cuerpo envoltura">
+      <div class="prosa">
+        <h3>Todo se va abriendo</h3>
+        <p>
+          Las aplicaciones las hice primero para mí. He decidido hacerlas públicas y las iré sacando poco a poco, sin datos de casa
+          ni nada comprometido. Hoy son públicas <a href="/apps/tiempo/">Tiempo</a> y esta web, con su código en{' '}
+          <a href={contacto.github}>GitHub</a>. Las demás saldrán cuando las tenga preparadas para que las pueda usar
+          cualquiera.
+        </p>
+
+        <h3>No recojo ningún dato</h3>
+        <p>
+          Mis aplicaciones no recogen ningún dato tuyo ni llevan analíticas, y no hace falta registrarse para usarlas. Lo que
+          guardas se queda en tu móvil o en tu casa. Si una aplicación necesita sacar algo de ahí, como las fotos o lo que se
+          comparte entre dos móviles, va a tu propio Google Drive, y eso lo decides tú. Esta web tampoco pone cookies ni carga
+          nada de fuera, y lo cuento en <a href="/privacidad/">privacidad</a>.
+        </p>
+
+        <h3>Es gratis y sin anuncios</h3>
+        <p>
+          Lo que publico se puede usar sin pagar y su código queda abierto. Si algún día esto crece, puede que abra donaciones
+          para quien quiera apoyarlo. Hoy no hay nada que pagar.
+        </p>
+
+        <h3>En español</h3>
+        <p>
+          Casi todo lo que he leído para aprender a trabajar con inteligencia artificial está en inglés. A mí me apetecía
+          contarlo en español, por si le sirve a alguien que esté empezando como empecé yo.
+        </p>
+
+        <h3>De dónde viene la inspiración</h3>
+        <p>
+          Detrás de cada aplicación hay diseñadores que comparten su trabajo con licencia libre, skills que ha hecho otra gente
+          y mucha lectura en GitHub, en Reddit y en las guías de Anthropic. Lo mío es <a href="/detras/">el método</a>, el
+          gusto y la manera de juntarlo todo. La siguiente página que quiero añadir es la de créditos, para reconocer a cada
+          uno lo suyo.
+        </p>
+
+        <h3>Tendrán cosas por pulir</h3>
+        <p>
+          Está hecho en casa por una sola persona, así que habrá fallos y cosas a medias. Las seguiré cuidando porque las uso
+          yo, y las comparto para que quien las pruebe me ayude a ver lo que a mí se me escapa.
+        </p>
+
+        <h3>Cómo participar</h3>
+        <p>
+          De momento no hay foro ni comunidad. Si algo te sirve, si ves un fallo o si sabes más que yo de algo y me lo quieres
+          contar, escríbeme. Si es de Tiempo, también puedes abrir un aviso en su repo de GitHub. Las críticas constructivas son lo que más
+          me ayuda a crecer. Con que esto le sirva a una persona ya me vale, y con que una persona me aporte algo, también.
+        </p>
+        <div class="contacto">
+          <a class="boton" href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
+          <a class="boton boton--hueco" href={contacto.github}>GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </Base>

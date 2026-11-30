@@ -5,7 +5,7 @@ import { apps } from '../lib/apps';
 import { piezas, enlace } from '../lib/detras';
 import { entradas, enlaceEntrada } from '../lib/blog';
 
-const FIJAS = ['/', '/apps/', '/detras/', '/blog/', '/sobre-mi/', '/proyecto/', '/privacidad/'];
+const FIJAS = ['/', '/apps/', '/detras/', '/blog/', '/sobre-mi/','/privacidad/'];
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL('https://trastealabs.com');

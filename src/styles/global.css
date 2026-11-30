@@ -303,7 +303,7 @@ html.intro.con-carga {
   inset: -12px 0 -10px;
 }
 
-/* Lo mismo para los enlaces pequeños de las cabeceras («Blog», «Lo que hay detrás»). */
+/* Lo mismo para los enlaces pequeños de las cabeceras («Blog», «Cómo se hacen»). */
 .rotulo a,
 .cabeza__meta a {
   position: relative;
@@ -492,7 +492,9 @@ html.intro.con-carga {
   margin-top: 0;
 }
 
-.prosa h2 {
+/* El h3 va igual que el h2: en «Sobre mí» los apartados de «El proyecto» bajan un nivel por la jerarquía, no de tamaño. */
+.prosa h2,
+.prosa h3 {
   font-size: var(--t-sub);
   margin: 2.4em 0 0.7em;
   letter-spacing: -0.03em;
@@ -513,13 +515,20 @@ html.intro.con-carga {
   color: var(--gris);
 }
 
-/* Páginas de texto (sobre mí, el proyecto, privacidad) */
+/* Páginas de texto (sobre mí con el proyecto, privacidad) */
 .texto-cabeza {
   padding-top: calc(var(--cabecera) + clamp(3rem, 12vh, 8rem));
   padding-bottom: clamp(3rem, 9vh, 6rem);
 }
 
-.texto-cabeza h1 {
+/* Una segunda parte dentro de la misma página («El proyecto» en «Sobre mí»): abre como un capítulo nuevo, con su
+   rótulo y su titular, pero sin el hueco de la cabecera fija. */
+.texto-cabeza--parte {
+  padding-top: clamp(5rem, 16vh, 10rem);
+}
+
+.texto-cabeza h1,
+.texto-cabeza--parte h2 {
   font-size: var(--t-titulo);
   font-weight: 200;
   letter-spacing: -0.045em;
@@ -558,7 +567,8 @@ html.intro.con-carga {
   }
 }
 
-.texto-cuerpo .prosa h2:first-child {
+.texto-cuerpo .prosa h2:first-child,
+.texto-cuerpo .prosa h3:first-child {
   margin-top: 0;
 }
 

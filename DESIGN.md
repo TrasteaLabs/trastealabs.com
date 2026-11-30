@@ -44,10 +44,10 @@ Son el motivo de la web. Un lienzo fijo detrás de todo, con miles de puntos de 
 ## Piezas
 
 - **Cabecera** sin fondo, con el logo a la izquierda y el botón del menú a la derecha. El logo se retira al bajar para no pisar el texto.
-- **Botón del menú**, en píldora clara, con tres puntitos que hacen una ola. Al pasar el ratón giran y cogen los colores del logo. Abre una capa con las secciones en letra grande.
+- **Botón del menú**, en píldora clara, con tres puntitos que hacen una ola. Al pasar el ratón giran y cogen los colores del logo. Abre una capa con las secciones en letra grande, cuatro entradas numeradas del 01 al 04 (Aplicaciones, Cómo se hacen, Blog y Sobre mí). No hay «Inicio»: el logo lleva a la portada.
 - **«Qué es Trastea Labs».** Texto grande que entra por líneas, con la segunda mitad en gris, y dos cifras debajo.
 - **Aplicaciones en la portada.** Una por pantalla. Texto a un lado y captura al otro, alternando. La captura va en un marco de móvil, entra subiendo y se mueve un poco más despacio que la página. Mientras una aplicación no tenga captura, el marco lleva su nombre.
-- **«Lo que hay detrás».** Una frase y cuatro filas que se subrayan y se desplazan al pasar por encima.
+- **«Cómo se hacen».** Una frase y cuatro filas que se subrayan y se desplazan al pasar por encima.
 - **Página de aplicación**, clara. El nombre grande y fino, la idea arriba, la captura en el mismo marco de la portada y debajo lo que hace, lo que no hace, en qué punto está y cómo se instala.
 - **Transición.** El marco de la captura crece desde la portada o el catálogo hasta la página de la aplicación, con las transiciones de vista del navegador. Donde no existan, la página cambia de golpe.
 - **Botones en píldora.** Curvas que arrancan rápido y frenan largo. Las entradas al llegar duran alrededor de un segundo.
@@ -76,7 +76,7 @@ Son el motivo de la web. Un lienzo fijo detrás de todo, con miles de puntos de 
 - 3D. El símbolo en 3D de la primera versión se quitó entero.
 - Tríos de ventajas con icono, fotos de banco, degradados morados y demás aspecto de plantilla.
 - Sombras, contornos o degradados sobre el logo.
-- Nombrar a Claude en la portada. En «El proyecto» y en «Sobre mí» sí puede salir.
+- Nombrar a Claude en la portada. En «Sobre mí», que incluye «El proyecto» como segunda mitad, sí puede salir.
 
 ## Voz
 

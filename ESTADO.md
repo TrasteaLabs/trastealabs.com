@@ -21,7 +21,7 @@ Actualizado: 30-11-2026 (entrega del 010)
 
 ## Pendiente
 - Del usuario:
-  - Del 010: leer `/sobre-mi/` entera para ver si el paso a «El proyecto» suena bien, abrir el menú en el móvil y decidir si el rótulo «Lo demás que hay detrás» del pie de cada pieza se queda.
+  - Del 010: leer `/sobre-mi/` entera para ver si el paso a «El proyecto» suena bien y abrir el menú en el móvil.
   - Leer los textos nuevos del 003, los rótulos del 004, las frases de las láminas de Cristal del 005 y los retoques de voz y los dudosos del 007 (las listas están en sus entregas).
   - Mirar en el móvil los esquemas animados y el viaje de la tarjeta de Tiempo de la portada a su página.
   - Leer la «idea» de Finanzas y la frase nueva de Privacidad, que son borradores del 002.

@@ -2,7 +2,7 @@
 
 La web de Trastea Labs, el estudio donde publico las aplicaciones que hago.
 
-Tiene una portada con el símbolo del estudio en 3D, el catálogo de las cuatro aplicaciones, una página para cada una (la de Tiempo deja descargarla), una página sobre mí, otra sobre el proyecto y otra de privacidad.
+Tiene una portada con el símbolo del estudio en 3D, el catálogo de las cuatro aplicaciones, una página para cada una (la de Tiempo deja descargarla), las páginas de «Cómo se hacen», el blog, una página sobre mí que cuenta también el proyecto y otra de privacidad.
 
 No lleva analíticas ni pide nada a otros dominios. Las letras y las librerías se sirven desde la propia web.
 

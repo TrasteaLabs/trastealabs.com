@@ -2,7 +2,9 @@
 // «Lo que hay detrás» en todo lo que se ve.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { hayDist, paginas, SIN_DIST } from './_dist.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { DIST, hayDist, paginas, SIN_DIST } from './_dist.mjs';
 
 const ENTRADAS = [
   ['Aplicaciones', '/apps/'],
@@ -50,12 +52,19 @@ test('en el menú, la sección en la que se está va marcada', () => {
   }
 });
 
-// El nombre viejo de la sección: con mayúscula, o entre comillas angulares. La frase normal de Cristal
-// («deja ver lo que hay detrás») no es el nombre y tiene que pasar.
-const NOMBRE_VIEJO = /Lo que hay detrás|«lo que hay detrás»/;
+// El nombre viejo de la sección: con mayúscula, entre comillas angulares, o en minúscula junto al blog (como
+// decía la línea de tiempo de la entrada). La frase normal de Cristal («deja ver lo que hay detrás») no es el
+// nombre y tiene que pasar.
+const NOMBRE_VIEJO = /Lo que hay detrás|«lo que hay detrás»|lo que hay detrás y (?:el|este) blog/;
 
 test('la expresión del nombre viejo caza el nombre y deja pasar la frase normal', () => {
-  for (const s of ['Lo que hay detrás', 'Las páginas de «Lo que hay detrás» y el blog', '<h2>Lo que hay detrás</h2>', 'en «lo que hay detrás»']) {
+  for (const s of [
+    'Lo que hay detrás',
+    'Las páginas de «Lo que hay detrás» y el blog',
+    '<h2>Lo que hay detrás</h2>',
+    'en «lo que hay detrás»',
+    'y, por último, lo que hay detrás y este blog.',
+  ]) {
     assert.match(s, NOMBRE_VIEJO, `no caza «${s}»`);
   }
   for (const s of ['una capa translúcida que deja ver lo que hay detrás.', 'Lo demás que hay detrás', 'quién hay detrás']) {
@@ -68,6 +77,9 @@ test('ninguna página enseña el nombre viejo de la sección', () => {
   for (const p of paginas()) {
     const visible = p.html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
     assert.doesNotMatch(visible, NOMBRE_VIEJO, `${p.ruta} sigue enseñando «Lo que hay detrás»`);
+  }
+  for (const f of ['rss.xml', 'sitemap.xml']) {
+    assert.doesNotMatch(readFileSync(join(DIST, f), 'utf8'), NOMBRE_VIEJO, `${f} sigue con «Lo que hay detrás»`);
   }
 });
 

@@ -1,6 +1,8 @@
 # 009 · Capturas de Cuaderno y de Tiempo
 
-Aprobado: pendiente · Uso semanal al empezar: pendiente
+Aprobado: 30-11-2026 · Uso semanal al empezar: 27 %
+
+**Alcance aprobado: solo Tiempo.** Álvaro dijo el 30-11-2026 «ya con el tiempo, el cuaderno lo dejamos de momento». Todo lo de Cuaderno de este plan queda fuera (el bloque 2, su ficha y la frase del blog). Se hacen los bloques 1, 3 (solo Tiempo) y 4.
 
 ## Qué se quiere y por qué
 

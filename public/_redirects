@@ -1,0 +1,4 @@
+# Direcciones que cambiaron. Cloudflare las aplica al servir los ficheros (no se ven con «npm run preview»).
+# «El proyecto» es desde el encargo 010 la segunda mitad de «Sobre mí».
+/proyecto/ /sobre-mi/#proyecto 301
+/proyecto /sobre-mi/#proyecto 301

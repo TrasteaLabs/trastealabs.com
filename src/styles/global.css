@@ -303,7 +303,7 @@ html.intro.con-carga {
   inset: -12px 0 -10px;
 }
 
-/* Lo mismo para los enlaces pequeños de las cabeceras («Blog», «Lo que hay detrás»). */
+/* Lo mismo para los enlaces pequeños de las cabeceras («Blog», «Cómo se hacen»). */
 .rotulo a,
 .cabeza__meta a {
   position: relative;

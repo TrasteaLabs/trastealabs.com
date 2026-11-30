@@ -1,4 +1,4 @@
-// «Lo que hay detrás» (encargo 003): cuatro piezas con su página y la portada enlazando a ellas.
+// «Cómo se hacen» (encargo 003): cuatro piezas con su página y la portada enlazando a ellas.
 // Desde el encargo 005 tiene índice en /detras/, entrada en el menú y «qué hace y qué no» en prosa. Desde el 010
 // se llama «Cómo se hacen» (el menú y el nombre se miran en menu.test.mjs).
 import { test } from 'node:test';

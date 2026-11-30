@@ -3,13 +3,13 @@
 Actualizado: 30-11-2026 (plan del 010)
 
 ## Encargo en curso
-010-menu-y-orden · fase: construcción (bloque 2 de 3)
+010-menu-y-orden · fase: construcción (bloque 3 de 3)
 
-En marcha el 010 (`docs/encargos/010-menu-y-orden/plan.md`): menú de cuatro entradas, «Lo que hay detrás» pasa a «Cómo se hacen» y «El proyecto» entra en «Sobre mí». Último entregado: 009 (`docs/encargos/009-capturas-cuaderno-y-tiempo/entrega.md`), solo Tiempo, como aprobó Álvaro el 30-11-2026. Las capturas de Tiempo están al día con la 1.1.0 y el pantallazo de Reddit está repetido. **Cuaderno está aparcado por Álvaro**: no se empieza su vuelta de capturas hasta que él lo pida, aunque su 016 ya esté en `main`. La captura de los widgets de Finanzas se quitó el 29-11-2026 a petición de Álvaro.
+En marcha el 010 (`docs/encargos/010-menu-y-orden/plan.md`): menú de cuatro entradas, la sección de las piezas pasa a llamarse «Cómo se hacen» y «El proyecto» entra en «Sobre mí». Último entregado: 009 (`docs/encargos/009-capturas-cuaderno-y-tiempo/entrega.md`), solo Tiempo, como aprobó Álvaro el 30-11-2026. Las capturas de Tiempo están al día con la 1.1.0 y el pantallazo de Reddit está repetido. **Cuaderno está aparcado por Álvaro**: no se empieza su vuelta de capturas hasta que él lo pida, aunque su 016 ya esté en `main`. La captura de los widgets de Finanzas se quitó el 29-11-2026 a petición de Álvaro.
 
 ## Qué hay hecho
-- **Web publicada en https://trastealabs.com** con el rediseño del 28-11-2026. Fondo blanco roto, letra fina y puntos de fondo. Portada con carga y contador, logo de puntos, las cuatro aplicaciones y «Lo que hay detrás». Catálogo, páginas de aplicación (Tiempo con descarga), sobre mí, el proyecto, privacidad y el 404.
-- **«Lo que hay detrás».** Índice en `/detras/`, con entrada en el menú y el pie. Becario, Cristal, Consumo e Investigación tienen su página en `/detras/<pieza>/`, salida de la colección `src/content/detras/`, con «qué hace y qué no» con los textos de Álvaro (007). Cristal cuenta cómo funciona en seis láminas, sin pasos debajo. Las cabeceras de «detrás» y de aplicación llevan al pie la pista «Sigue bajando» (`Pista.astro`).
+- **Web publicada en https://trastealabs.com** con el rediseño del 28-11-2026. Fondo blanco roto, letra fina y puntos de fondo. Portada con carga y contador, logo de puntos, las cuatro aplicaciones y «Cómo se hacen». Catálogo, páginas de aplicación (Tiempo con descarga), sobre mí (con «El proyecto» como segunda mitad y `/proyecto/` redirigiendo a `/sobre-mi/#proyecto`), privacidad y el 404. El menú tiene cuatro entradas: Aplicaciones, Cómo se hacen, Blog y Sobre mí.
+- **«Cómo se hacen».** Índice en `/detras/`, con entrada en el menú y el pie. Becario, Cristal, Consumo e Investigación tienen su página en `/detras/<pieza>/`, salida de la colección `src/content/detras/`, con «qué hace y qué no» con los textos de Álvaro (007). Cristal cuenta cómo funciona en seis láminas, sin pasos debajo. Las cabeceras de «detrás» y de aplicación llevan al pie la pista «Sigue bajando» (`Pista.astro`).
 - **Letra.** Cuatro tamaños de texto corrido en `global.css` (entrada, lectura, secundario, etiqueta). Los nombres grandes no se parten.
 - **Esquemas de «cómo funciona».** Cada página de «detrás» y la entrada del blog llevan un dibujo animado hecho a mano (`src/components/esquemas/`, `src/scripts/esquemas.ts`), con los pasos como pies que se pulsan. El embudo de Investigación fluye sin parar mientras está en pantalla.
 - **Blog** en `/blog/`, con «Blog» en el menú y el pie, la primera entrada («Cómo se ha hecho esta web») y el canal `/rss.xml`.
@@ -38,4 +38,4 @@ En marcha el 010 (`docs/encargos/010-menu-y-orden/plan.md`): menú de cuatro ent
 - No se recoge ningún dato de quien visita. De visitas, solo lo que ya cuenta Cloudflare al servir la web. El navegador recuerda, solo durante la visita, si ya se vio la carga y si se paró el movimiento.
 - La versión y el tamaño de Tiempo se leen de GitHub al compilar, nunca desde el navegador.
 - El diseño es el de `DESIGN.md` (rediseño del 28-11-2026).
-- «Lo que hay detrás» tiene índice en `/detras/` y su nombre en el menú está solo en `src/lib/sitio.ts`. Los borradores del blog (`borrador: true`) no se publican.
+- «Cómo se hacen» tiene índice en `/detras/` y su nombre en el menú está solo en `src/lib/sitio.ts`. Los borradores del blog (`borrador: true`) no se publican.

@@ -1,5 +1,5 @@
-// «Lo que hay detrás»: Becario, Cristal, Consumo e Investigación, de la colección `detras`, en su orden.
-// Las filas de la portada, del índice /detras/ y de /proyecto/ y las páginas /detras/<pieza>/ salen de aquí.
+// «Cómo se hacen»: Becario, Cristal, Consumo e Investigación, de la colección `detras`, en su orden.
+// Las filas de la portada y del índice /detras/ y las páginas /detras/<pieza>/ salen de aquí.
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Pieza = CollectionEntry<'detras'>;

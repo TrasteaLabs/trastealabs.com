@@ -23,7 +23,7 @@ const pasosDe = (id) => {
   return parse(texto.match(/^---\r?\n([\s\S]*?)\r?\n---/)[1]).pasos ?? [];
 };
 
-test('cada página de «Lo que hay detrás» lleva un esquema con texto alternativo y sus pasos como pies que se pulsan', () => {
+test('cada página de «Cómo se hacen» lleva un esquema con texto alternativo y sus pasos como pies que se pulsan', () => {
   assert.ok(hayDist(), SIN_DIST);
   for (const id of ['becario', 'cristal', 'consumo', 'investigacion']) {
     const figuras = esquemas(pagina(`/detras/${id}/`));

@@ -28,7 +28,7 @@ capturas:
     alto: 1603
     pie: Los widgets
   - src: /apps/tiempo/ajustes.webp
-    alt: Los ajustes de Tiempo, con el aviso de que hay una versión nueva para instalar, sus novedades y la opción de recibir versiones beta.
+    alt: Los ajustes de Tiempo, con la notificación de cada mañana, la clave de inteligencia artificial y lo que ha gastado, y la versión al día con la opción de recibir versiones beta.
     ancho: 720
     alto: 1603
     pie: Ajustes

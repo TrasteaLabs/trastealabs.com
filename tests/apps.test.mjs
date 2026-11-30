@@ -31,7 +31,7 @@ test('el esquema no deja publicar sin descarga ni enseñar descarga en camino', 
   const tiempo = todas.find((a) => a.id === 'tiempo').datos;
   const sinDescarga = { ...tiempo, descarga: undefined };
   assert.equal(esquemaApp.safeParse(sinDescarga).success, false);
-  const enCaminoConDescarga = { ...todas.find((a) => a.id === 'cuaderno').datos, descarga: 'https://ejemplo.com/a.apk' };
+  const enCaminoConDescarga = { ...todas.find((a) => a.id === 'personalos').datos, descarga: 'https://ejemplo.com/a.apk' };
   assert.equal(esquemaApp.safeParse(enCaminoConDescarga).success, false);
   const sinFrase = { ...tiempo, frase: undefined };
   assert.equal(esquemaApp.safeParse(sinFrase).success, false);
@@ -49,7 +49,7 @@ test('cada aplicación tiene su lema y su idea, y la idea empieza por «La idea 
   assert.equal(esquemaApp.safeParse({ ...tiempo, idea: 'Simplificar el tiempo de hoy.' }).success, false);
 });
 
-test('en la web, Tiempo lleva a su última versión y las «en camino» no enseñan descarga', () => {
+test('en la web, las publicadas llevan a su última versión y las «en camino» no enseñan descarga', () => {
   assert.ok(hayDist(), SIN_DIST);
   const porRuta = new Map(paginas().map((p) => [p.ruta, p.html]));
   for (const a of todas) {
@@ -58,7 +58,7 @@ test('en la web, Tiempo lleva a su última versión y las «en camino» no ense�
     const descargas = [...html.matchAll(/<a\b[^>]*data-descarga[^>]*>/g)].map((m) => m[0]);
     if (a.datos.estado === 'publicada') {
       assert.ok(descargas.length > 0, `${a.id}: falta el botón de descarga`);
-      for (const d of descargas) assert.match(d, /href="https:\/\/github\.com\/TrasteaLabs\/tiempo\/releases\/latest"/);
+      for (const d of descargas) assert.ok(d.includes(`href="https://github.com/TrasteaLabs/${a.id}/releases/latest"`), `${a.id}: la descarga no lleva a su última versión`);
     } else {
       assert.equal(descargas.length, 0, `${a.id} está en camino y enseña descarga`);
       assert.doesNotMatch(html, /\.apk/i, `${a.id} habla de un .apk`);

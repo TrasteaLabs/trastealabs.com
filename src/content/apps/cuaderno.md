@@ -10,18 +10,30 @@ plataforma: Android, y en el navegador para el iPhone
 color: '#3F6B4C'
 colorTexto: '#FFFFFF'
 acento: '#E39A78'
-hace:
-  - Un diario con lo que le pasa, siempre con fecha. Fotos, siestas, tomas, comidas e hitos.
-  - Recuerdos y álbumes, pensados para imprimirse en papel de verdad.
-  - Las citas en un calendario, y las vacunas y los papeles de salud a mano.
-  - El sueño apuntado y analizado.
-  - Información sobre vacunas, sueño, alimentación y desarrollo que dice de qué guía oficial sale y cuándo se revisó, sin dar consejos por su cuenta.
-  - Los dos móviles de casa se ponen al día a través de una carpeta de Google Drive de la familia, cifrada.
-  - Un asistente para preguntarle al cuaderno, apagado de fábrica. Si se enciende, va con la clave de inteligencia artificial de cada uno.
-noHace:
-  - Todavía no se puede descargar. Está hecha para mi familia y tengo que prepararla para que la pueda usar cualquiera.
+distinta:
+  - titulo: Todo con su fuente
+    texto: Lo que cuenta sobre vacunas, sueño, alimentación y desarrollo sale de fuentes oficiales de salud, como la Asociación Española de Pediatría, el Ministerio de Sanidad o la OMS. Dentro de la aplicación están todas las fuentes y los estudios que hay detrás, con la fecha en que se revisó cada uno.
+  - titulo: El sueño, a su ritmo
+    texto: Sigue los patrones de sueño de tu bebé y te ayuda a entenderlos, sin compararlo con otros bebés ni con nada que no tenga evidencia científica. Trae guías del sueño según su edad y unas estadísticas que en otras aplicaciones pueden ser de pago, para que tenga una rutina adaptada a su ritmo, porque cada bebé tiene el suyo.
+  - titulo: Sus recuerdos, de muchas maneras
+    texto: Guarda lo que quieres recordar con fotos, vídeos y audios, como la foto de cada mes, sus primeras palabras o una carta para cuando sea mayor. Y con todo eso puedes hacer un álbum en PDF.
+  - titulo: Muy privada
+    texto: No hay registro ni análisis de datos, y todo se queda en tu móvil. Si quieres una copia de seguridad, se guarda en tu Google Drive como un archivo cifrado con una contraseña que eliges tú.
+tambien:
+  - El día a día apuntado, con las tomas y las comidas.
+  - Un widget del sueño para el móvil.
+  - Las citas, las vacunas y las medicinas, con su aviso.
+  - Los papeles y los datos que te piden en un mostrador, como la tarjeta sanitaria.
+  - El peso y la talla sobre las curvas de la OMS.
+  - Un resumen de lo apuntado para enseñárselo al pediatra en la revisión.
+  - Los dos móviles de casa se ponen al día entre ellos.
+  - Un asistente para preguntarle al cuaderno, apagado hasta que lo enciendes con tu propia clave de inteligencia artificial.
+aProposito:
   - No da diagnósticos ni dosis, y no sustituye al pediatra.
-  - El calendario de vacunas es el de Andalucía, que es donde vivo.
+  - No tiene cuentas, ni anuncios, ni analíticas.
+falta:
+  - Todavía no se puede descargar. La hice para mi familia y la estoy preparando para que la pueda usar cualquiera.
+  - De momento está pensada para familias de España.
   - Faltan las capturas, que haré con datos de prueba para no enseñar los de casa.
 punto: En casa la usamos a diario mi pareja y yo, cada uno en su móvil. Es la más avanzada de las que no están publicadas.
 ---

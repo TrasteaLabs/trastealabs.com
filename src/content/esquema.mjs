@@ -41,13 +41,13 @@ export const esquemaApp = z
     androidMinimo: z.string().optional(),
     /**
      * La ficha nueva (03-12-2026), que sustituye a «hace» y «noHace» en la aplicación que la tenga:
-     * - `distinta`: las dos o tres cosas que la hacen distinta, cada una con su titular y una o dos frases.
+     * - `distinta`: las cosas que la hacen distinta (dos o tres; cuatro como mucho), cada una con su titular y una o dos frases.
      *   En el texto, «{peso}» se cambia por lo que ocupa la descarga (o por `pesoAprox` si no se pudo leer).
      * - `tambien`: lo demás que tiene, una línea cada cosa.
      * - `aProposito`: lo que no hace porque no quiere hacerlo (anuncios, cuentas, datos).
      * - `falta`: lo que le falta o todavía no tiene.
      */
-    distinta: z.array(z.object({ titulo: z.string().min(1), texto: z.string().min(1) })).max(3).default([]),
+    distinta: z.array(z.object({ titulo: z.string().min(1), texto: z.string().min(1) })).max(4).default([]),
     pesoAprox: z.string().optional(),
     tambien: z.array(z.string()).default([]),
     aProposito: z.array(z.string()).default([]),

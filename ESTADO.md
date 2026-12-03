@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 03-12-2026 (ficha nueva de Tiempo)
+Actualizado: 03-12-2026 (ficha nueva de Tiempo y Cuaderno)
 
 ## Encargo en curso
 010-menu-y-orden · fase: entregado
@@ -19,7 +19,7 @@ Actualizado: 03-12-2026 (ficha nueva de Tiempo)
 - `check` en verde (53 tests): buscadores, colecciones, sin red hacia GitHub, sin peticiones a otros dominios, voz, enlaces, textos aprobados, «detrás», blog y RSS.
 - Cloudflare (Worker `trastealabs`) publica cada push a `main`. «Usar siempre HTTPS» está activado.
 
-- **Ficha nueva de las aplicaciones (03-12-2026, en marcha).** En vez de «Qué hace» y «Qué no hace», cuatro partes: «Lo que la hace distinta» (dos o tres puntos fuertes, elegidos por Álvaro), «También tiene», «Lo que no hace, a propósito» y «Lo que le falta». Campos `distinta`, `tambien`, `aProposito` y `falta` en `src/content/esquema.mjs`. Hecha en Tiempo. Cuaderno, PersonalOS y Finanzas siguen con la de antes hasta repasarlas con él, una a una.
+- **Ficha nueva de las aplicaciones (03-12-2026, en marcha).** En vez de «Qué hace» y «Qué no hace», cuatro partes: «Lo que la hace distinta» (dos o tres puntos fuertes, elegidos por Álvaro), «También tiene», «Lo que no hace, a propósito» y «Lo que le falta». Campos `distinta`, `tambien`, `aProposito` y `falta` en `src/content/esquema.mjs`. Hecha en Tiempo y en Cuaderno (esta con cuatro puntos fuertes). PersonalOS y Finanzas siguen con la de antes hasta repasarlas con él, una a una.
 
 ## Pendiente
 - Del usuario:

@@ -58,18 +58,26 @@ repoApi: repos/TrasteaLabs/tiempo
 codigo: https://github.com/TrasteaLabs/tiempo
 licencia: GPL-3.0
 androidMinimo: Android 12
-hace:
-  - La previsión de donde estás y de los sitios que quieras guardar.
-  - Dos widgets para el escritorio, de 4×1 y de 4×2. Pintan lo último que se descargó y no descargan nada por su cuenta, así que no gastan batería de más.
-  - Por la mañana te manda una notificación con el parte del día.
+distinta:
+  - titulo: El resumen del día
+    texto: Lo primero que ves al abrirla es el parte del día ya escrito, con la mínima y la máxima, si va a llover y a qué hora. Por la mañana te llega también en una notificación, así que lo miras rápido y no tienes que ir hora por hora.
+  - titulo: Varios modelos de previsión, gratis
+    texto: Combina varios modelos de previsión y, comparando lo que dice cada uno, te cuenta cuánto te puedes fiar de la previsión de cada día. Sin pagos ni suscripciones.
+  - titulo: Muy ligera
+    texto: Ocupa {peso}. No lleva nada que no haga falta, y los widgets enseñan lo último que se descargó sin pedir nada por su cuenta, así que no gastan batería de más.
+pesoAprox: menos de 10 MB
+tambien:
+  - El tiempo de donde estás y de los sitios que quieras guardar.
+  - Dos widgets para el escritorio, uno pequeño y otro grande.
   - Los avisos oficiales de AEMET, explicados en claro.
-  - Te dice cuánto te puedes fiar de la previsión de cada día.
-  - La calidad del aire y los niveles de polen.
-  - Si pegas tu propia clave de un proveedor de inteligencia artificial, escribe el parte del día y contesta tus preguntas sobre el tiempo. Sin clave, el parte lo escribe con sus propias reglas y funciona igual.
+  - La calidad del aire y el polen.
+  - El fondo cambia con el tiempo que hace y con la hora.
+  - Si le pones tu propia clave de inteligencia artificial, el parte lo escribe ella y le puedes preguntar por el tiempo. Sin clave funciona igual.
   - Te avisa cuando hay una versión nueva y la instala cuando tú se lo pides.
-noHace:
-  - No tiene cuentas, ni anuncios, ni analíticas, ni rastreo.
-  - No manda tu ubicación exacta. Open-Meteo, que da la previsión, la recibe redondeada a dos decimales, que es más o menos un kilómetro. Ni AEMET, ni GitHub, ni el proveedor de inteligencia artificial reciben tu ubicación.
+aProposito:
+  - No tiene anuncios, ni cuentas, ni analíticas.
+  - No manda tu ubicación exacta. La previsión se pide con la ubicación redondeada, que es más o menos un kilómetro, y nadie más la recibe.
+falta:
   - No está en la Play Store. Se baja desde GitHub.
   - No hay versión para iPhone.
 punto: Es la primera aplicación que he publicado, y los cambios nuevos salen primero como beta para quien quiera probarlos.

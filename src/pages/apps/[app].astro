@@ -24,6 +24,11 @@ const d = app.data;
 const { Content } = await render(app);
 const publicada = d.estado === 'publicada';
 const version = publicada && d.repoApi ? await ultimaVersion(d.repoApi) : null;
+// La ficha nueva («Lo que la hace distinta») sustituye a «Qué hace» y «Qué no hace» en la aplicación que la tenga.
+const fichaNueva = d.distinta.length > 0;
+// «{peso}» en un texto es lo que ocupa la descarga, leído de GitHub al compilar; sin red, el aproximado de la ficha.
+const peso = version?.bytes ? megas(version.bytes) : (d.pesoAprox ?? '');
+const conPeso = (t: string) => t.replaceAll('{peso}', peso);
 const fecha = (f: Date) => f.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 const repoCorto = d.codigo?.replace('https://github.com/', '');
 const dos = (n: number) => String(n).padStart(2, '0');
@@ -198,15 +203,57 @@ const datos =
         )
       }
 
-      <section class="bloque" aria-labelledby="hace" data-entra>
-        <h2 id="hace" class="rotulo etiqueta">{publicada ? 'Qué hace' : 'Qué hace hoy'}</h2>
-        <ul class="lista">{d.hace.map((t) => <li>{t}</li>)}</ul>
-      </section>
+      {
+        fichaNueva ? (
+          <>
+            <section class="bloque" aria-labelledby="distinta" data-entra>
+              <h2 id="distinta" class="rotulo etiqueta">Lo que la hace distinta</h2>
+              <ol class="distinta">
+                {d.distinta.map((x, i) => (
+                  <li>
+                    <span class="etiqueta secundario" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <h3>{x.titulo}</h3>
+                    <p>{conPeso(x.texto)}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
 
-      <section class="bloque" aria-labelledby="no-hace" data-entra>
-        <h2 id="no-hace" class="rotulo etiqueta">{publicada ? 'Qué no hace' : 'Qué le falta y qué no hace'}</h2>
-        <ul class="lista lista--no">{d.noHace.map((t) => <li>{t}</li>)}</ul>
-      </section>
+            <section class="bloque" aria-labelledby="tambien" data-entra>
+              <h2 id="tambien" class="rotulo etiqueta">También tiene</h2>
+              <ul class="lista">{d.tambien.map((t) => <li>{t}</li>)}</ul>
+            </section>
+
+            {d.aProposito.length > 0 && (
+              <section class="bloque" aria-labelledby="a-proposito" data-entra>
+                <h2 id="a-proposito" class="rotulo etiqueta">Lo que no hace, a propósito</h2>
+                <ul class="lista lista--no">{d.aProposito.map((t) => <li>{t}</li>)}</ul>
+              </section>
+            )}
+
+            {d.falta.length > 0 && (
+              <section class="bloque" aria-labelledby="falta" data-entra>
+                <h2 id="falta" class="rotulo etiqueta">Lo que le falta</h2>
+                <ul class="lista lista--no">{d.falta.map((t) => <li>{t}</li>)}</ul>
+              </section>
+            )}
+          </>
+        ) : (
+          <>
+            <section class="bloque" aria-labelledby="hace" data-entra>
+              <h2 id="hace" class="rotulo etiqueta">{publicada ? 'Qué hace' : 'Qué hace hoy'}</h2>
+              <ul class="lista">{d.hace.map((t) => <li>{t}</li>)}</ul>
+            </section>
+
+            <section class="bloque" aria-labelledby="no-hace" data-entra>
+              <h2 id="no-hace" class="rotulo etiqueta">{publicada ? 'Qué no hace' : 'Qué le falta y qué no hace'}</h2>
+              <ul class="lista lista--no">{d.noHace.map((t) => <li>{t}</li>)}</ul>
+            </section>
+          </>
+        )
+      }
 
       {
         d.fuentes.length > 0 && (
@@ -401,6 +448,42 @@ const datos =
     margin-top: 0.68em;
     border-radius: 50%;
     background: var(--tinta);
+  }
+
+  /* Lo que la hace distinta: dos o tres filas grandes, con su número, su titular y una o dos frases. */
+  .distinta {
+    max-width: 52rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .distinta li {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    align-items: baseline;
+    row-gap: 0.6rem;
+    padding-block: clamp(1.4rem, 3.5vh, 2.2rem);
+    border-top: 1px solid var(--linea);
+  }
+
+  .distinta li:first-child {
+    border-top-color: var(--tinta);
+  }
+
+  .distinta h3 {
+    margin: 0;
+    font-size: var(--t-sub);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .distinta p {
+    grid-column: 2;
+    max-width: 38rem;
+    margin: 0;
+    color: var(--gris);
   }
 
   .lista--no li::before {

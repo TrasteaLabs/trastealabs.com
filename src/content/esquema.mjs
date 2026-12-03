@@ -39,15 +39,32 @@ export const esquemaApp = z
     codigo: z.string().url().optional(),
     licencia: z.string().optional(),
     androidMinimo: z.string().optional(),
-    /** Qué hace (o qué hace hoy) y qué no hace (o qué le falta). */
-    hace: z.array(z.string()).min(1),
-    noHace: z.array(z.string()).min(1),
+    /**
+     * La ficha nueva (03-12-2026), que sustituye a «hace» y «noHace» en la aplicación que la tenga:
+     * - `distinta`: las dos o tres cosas que la hacen distinta, cada una con su titular y una o dos frases.
+     *   En el texto, «{peso}» se cambia por lo que ocupa la descarga (o por `pesoAprox` si no se pudo leer).
+     * - `tambien`: lo demás que tiene, una línea cada cosa.
+     * - `aProposito`: lo que no hace porque no quiere hacerlo (anuncios, cuentas, datos).
+     * - `falta`: lo que le falta o todavía no tiene.
+     */
+    distinta: z.array(z.object({ titulo: z.string().min(1), texto: z.string().min(1) })).max(3).default([]),
+    pesoAprox: z.string().optional(),
+    tambien: z.array(z.string()).default([]),
+    aProposito: z.array(z.string()).default([]),
+    falta: z.array(z.string()).default([]),
+    /** La ficha de antes: qué hace (o qué hace hoy) y qué no hace (o qué le falta). Sigue en las que no tienen la nueva. */
+    hace: z.array(z.string()).default([]),
+    noHace: z.array(z.string()).default([]),
     /** En qué punto está, en una o dos frases. */
     punto: z.string().min(1),
     instalar: z.array(z.string()).default([]),
     fuentes: z.array(z.object({ nombre: z.string(), detalle: z.string(), url: z.string().url().optional() })).default([]),
   })
   .superRefine((app, ctx) => {
+    if (app.distinta.length === 0 && (app.hace.length === 0 || app.noHace.length === 0))
+      ctx.addIssue({ code: 'custom', path: ['hace'], message: 'sin la ficha nueva («distinta»), hacen falta «hace» y «noHace»' });
+    if (app.distinta.length > 0 && (app.tambien.length === 0 || app.aProposito.length + app.falta.length === 0))
+      ctx.addIssue({ code: 'custom', path: ['distinta'], message: 'la ficha nueva necesita también «tambien» y «aProposito» o «falta»' });
     if (app.estado === 'publicada' && !app.descarga)
       ctx.addIssue({ code: 'custom', path: ['descarga'], message: 'una aplicación publicada necesita su enlace de descarga' });
     if (app.estado === 'en camino' && app.descarga)

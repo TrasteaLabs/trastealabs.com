@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 03-12-2026 (ficha nueva de Tiempo y Cuaderno)
+Actualizado: 03-12-2026 (ficha nueva en las cuatro aplicaciones)
 
 ## Encargo en curso
 010-menu-y-orden · fase: entregado
@@ -19,10 +19,11 @@ Actualizado: 03-12-2026 (ficha nueva de Tiempo y Cuaderno)
 - `check` en verde (53 tests): buscadores, colecciones, sin red hacia GitHub, sin peticiones a otros dominios, voz, enlaces, textos aprobados, «detrás», blog y RSS.
 - Cloudflare (Worker `trastealabs`) publica cada push a `main`. «Usar siempre HTTPS» está activado.
 
-- **Ficha nueva de las aplicaciones (03-12-2026, en marcha).** En vez de «Qué hace» y «Qué no hace», cuatro partes: «Lo que la hace distinta» (dos o tres puntos fuertes, elegidos por Álvaro), «También tiene», «Lo que no hace, a propósito» y «Lo que le falta». Campos `distinta`, `tambien`, `aProposito` y `falta` en `src/content/esquema.mjs`. Hecha en Tiempo y en Cuaderno (esta con cuatro puntos fuertes). PersonalOS y Finanzas siguen con la de antes hasta repasarlas con él, una a una.
+- **Ficha nueva de las aplicaciones (03-12-2026).** En vez de «Qué hace» y «Qué no hace», cuatro partes: «Lo que la hace distinta» (dos o tres puntos fuertes, elegidos por Álvaro), «También tiene», «Lo que no hace, a propósito» y «Lo que le falta». Campos `distinta`, `tambien`, `aProposito` y `falta` en `src/content/esquema.mjs`. Hecha en las cuatro. Los puntos fuertes de Tiempo y Cuaderno (esta con cuatro) los eligió Álvaro; los de PersonalOS y Finanzas se escribieron a criterio de Claude por encargo suyo y están por leer.
 
 ## Pendiente
 - Del usuario:
+  - Leer las fichas nuevas de PersonalOS y Finanzas, que no ha revisado.
   - Del 010: leer `/sobre-mi/` entera para ver si el paso a «El proyecto» suena bien y abrir el menú en el móvil.
   - Leer los textos nuevos del 003, los rótulos del 004, las frases de las láminas de Cristal del 005 y los retoques de voz y los dudosos del 007 (las listas están en sus entregas).
   - Mirar en el móvil los esquemas animados y el viaje de la tarjeta de Tiempo de la portada a su página.

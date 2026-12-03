@@ -32,13 +32,23 @@ capturas:
     alto: 1603
     pie: Patrimonio
 notaCapturas: Los datos de estas capturas son inventados, no son de nadie.
-hace:
-  - Un servidor pequeño en casa que sabe dónde está mi dinero, con una web para el ordenador y una aplicación para el móvil Android.
-  - Lee los movimientos de mi banco a través de Enable Banking, un servicio de banca abierta que conecta con el banco con mi permiso. Esa parte está todavía en prueba.
-  - Clasifica cada gasto con reglas, y cuando no lo tiene claro me pregunta en vez de adivinar.
-  - El gasto del mes y del año por categorías, los recibos, los préstamos y lo que tenemos en total.
+distinta:
+  - titulo: Todo el dinero de casa, junto
+    texto: Las cuentas, los ahorros, los préstamos y lo que vale la casa en un solo sitio, para ver de un vistazo cuánto tienes y cómo ha ido cambiando.
+  - titulo: Te avisa si un recibo cambia
+    texto: Lleva los recibos y las suscripciones con su fecha y te dice cuánto te queda libre hasta la nómina. Si alguno sube, te avisa, para que te enteres de que te han subido la luz.
+  - titulo: Pregunta en vez de adivinar
+    texto: Clasifica cada gasto con reglas, y cuando no lo tiene claro te pregunta. Así el gasto del mes por categorías sale como es.
+tambien:
+  - El gasto del mes y del año por categorías, con lo que se aleja de lo normal.
+  - Los préstamos, con lo que queda por pagar.
+  - Una web para el ordenador y una aplicación para el móvil Android.
   - Dos widgets para el móvil.
-noHace:
+  - Lee los movimientos del banco con tu permiso, a través de un servicio de banca abierta. Esa parte está todavía en prueba.
+aProposito:
+  - No guarda tus datos en servidores de nadie. Todo está en un ordenador de casa.
+  - No tiene anuncios ni analíticas.
+falta:
   - Necesita un ordenador en casa que haga de servidor, así que no es algo que se instale y ya está.
   - De momento solo la he conectado a mi banco.
   - El asistente con inteligencia artificial es lo siguiente, y todavía no está.

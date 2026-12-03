@@ -32,16 +32,24 @@ capturas:
     alto: 1603
     pie: El buscador
 notaCapturas: Los datos de estas capturas son inventados, no son de nadie.
-hace:
-  - Las cosas de casa por habitaciones y los vehículos, cada una con su marca, modelo, número de serie, factura, garantía y manuales.
-  - Un buscador para encontrar cualquiera de ellas.
-  - Una lista con lo que vence en los próximos 60 días, como la ITV, el seguro del coche o una garantía.
-  - Una copia de seguridad en un fichero .zip, que guardo donde quiero.
-  - Funciona sin internet, y todo se queda en el móvil.
-noHace:
+distinta:
+  - titulo: Lo que nunca encuentras, a mano
+    texto: El modelo del lavavajillas, el número de serie de la tele o la factura de la lavadora, cada cosa en su ficha, con su garantía y sus manuales. Están ordenadas por habitaciones, y los vehículos van aparte.
+  - titulo: Te avisa de lo que vence
+    texto: Una lista con lo que vence en los próximos 60 días, como la ITV, el seguro del coche o una garantía, para que no se te pase.
+  - titulo: Funciona sin internet
+    texto: Todo se queda en el móvil y no necesita conexión. La copia de seguridad es un fichero que guardas donde tú quieras.
+tambien:
+  - Un buscador para encontrar cualquier cosa por su nombre o por su marca.
+  - La fecha y la tienda de compra de cada cosa.
+  - Los días de garantía que le quedan a cada aparato.
+aProposito:
+  - No tiene cuentas, ni anuncios, ni analíticas.
+  - No manda nada fuera del móvil.
+falta:
   - Está aparcada y no se puede descargar.
   - El apartado de documentos, que copia las carpetas de papeles de casa y trae un escáner para meterlos desde el móvil, está a medias.
-  - La copia en Google Drive y la ayuda con inteligencia artificial para rellenar fichas están pensadas, pero no hechas.
+  - La copia en Google Drive y la ayuda con inteligencia artificial para rellenar las fichas están pensadas, pero no hechas.
   - De momento la uso yo solo.
 punto: Aparcada, dándole forma. La primera versión funciona y la segunda, la de los documentos, está a medias.
 ---

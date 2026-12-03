@@ -467,6 +467,13 @@ html.mov .lienzo {
   border-radius: 14px;
 }
 
+/* El hueco entre los dos móviles: «cqw» en la propia tarjeta se mide contra la ventana, no contra ella, así que
+   en pantallas anchas la tarjeta pequeña los mandaba a los bordes y les cortaba el canto. Aquí va en porcentaje
+   de la tarjeta. */
+.marco--mini.marco--dos {
+  gap: 18%;
+}
+
 .marco--mini .movil {
   box-shadow: 0 0 0 2px #0f1114, 0 14px 24px -16px rgb(21 23 28 / 0.6);
 }

@@ -168,11 +168,6 @@ html.mov .lienzo {
   display: block;
 }
 
-/* En la portada, tras el contador, la cabecera y la frase tardan más en llegar (como en la prueba). */
-html.intro.con-carga {
-  --espera: 2s;
-}
-
 /* Etiqueta pequeña en mayúsculas, la de la mono */
 .etiqueta {
   font-family: var(--mono);

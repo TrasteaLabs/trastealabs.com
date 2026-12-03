@@ -1,7 +1,7 @@
 // Lo que se mueve en la web, fuera del lienzo: las entradas al llegar, el texto que entra por líneas,
 // el movimiento lento de las capturas, la cabecera al bajar y el botón de parar el movimiento.
 // El script de <head> (Base.astro) ya ha puesto en <html> las clases «js», «mov» (movimiento permitido),
-// «intro» (portada con el logo en puntos) y «con-carga» (portada con contador). Aquí se confirma con «vivo».
+// «intro» (portada con el logo en puntos) y «con-entrada» (portada con la entrada de los puntos). Aquí se confirma con «vivo».
 import { montarPuntos, type Puntos } from './puntos';
 
 const raiz = document.documentElement;
@@ -31,19 +31,19 @@ if (clases.contains('mov')) {
   // --- Los puntos ---
   const lienzo = document.getElementById('lienzo') as HTMLCanvasElement | null;
   let puntos: Puntos | null = null;
-  const terminaCarga = () => {
-    guarda('carga', '1');
+  const alFormarse = () => {
+    guarda('entrada', '1');
     clases.add('formado');
   };
   const montar = () => {
     if (puntos || !lienzo) return;
     puntos = montarPuntos(lienzo, {
       portada: esPortada && clases.contains('intro'),
-      carga: clases.contains('con-carga'),
-      alTerminarCarga: terminaCarga,
+      entrada: clases.contains('con-entrada'),
+      alFormarse,
     });
-    // Sin lienzo no hay logo en puntos: vuelve el de verdad y se quita el contador.
-    if (!puntos) clases.remove('intro', 'con-carga');
+    // Sin lienzo no hay logo en puntos: vuelve el de verdad.
+    if (!puntos) clases.remove('intro', 'con-entrada');
   };
   if (!clases.contains('pausa')) montar();
 
@@ -63,12 +63,12 @@ if (clases.contains('mov')) {
     guarda('pausa', parado ? '1' : null);
     if (parado) {
       // Parado no queda el logo en puntos congelado detrás del texto: vuelve el de verdad, quieto.
-      // Si el contador estaba en marcha se da por terminado, para que se pueda bajar.
-      if (clases.contains('con-carga')) guarda('carga', '1');
-      clases.remove('intro', 'con-carga');
+      // Si la entrada estaba en marcha se da por vista.
+      if (clases.contains('con-entrada')) guarda('entrada', '1');
+      clases.remove('intro', 'con-entrada');
       puntos?.parar();
     } else {
-      // El logo en puntos vuelve (o se forma ahora, sin contador, si se entró con todo parado).
+      // El logo en puntos vuelve (o se forma ahora, sin la entrada, si se entró con todo parado).
       if (esPortada) clases.add('intro');
       if (puntos) puntos.seguir();
       else montar();

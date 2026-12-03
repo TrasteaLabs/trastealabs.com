@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 30-11-2026 (entrega del 010)
+Actualizado: 03-12-2026 (entrada de los puntos)
 
 ## Encargo en curso
 010-menu-y-orden · fase: entregado
@@ -8,7 +8,7 @@ Actualizado: 30-11-2026 (entrega del 010)
 Último entregado: 010 (`docs/encargos/010-menu-y-orden/entrega.md`), menú de cuatro entradas, la sección de las piezas pasa a llamarse «Cómo se hacen» y «El proyecto» entra en «Sobre mí». Antes, el 009, solo Tiempo, como aprobó Álvaro el 30-11-2026. Las capturas de Tiempo están al día con la 1.1.0 y el pantallazo de Reddit está repetido. **Cuaderno está aparcado por Álvaro**: no se empieza su vuelta de capturas hasta que él lo pida, aunque su 016 ya esté en `main`. La captura de los widgets de Finanzas se quitó el 29-11-2026 a petición de Álvaro.
 
 ## Qué hay hecho
-- **Web publicada en https://trastealabs.com** con el rediseño del 28-11-2026. Fondo blanco roto, letra fina y puntos de fondo. Portada con carga y contador, logo de puntos, las cuatro aplicaciones y «Cómo se hacen». Catálogo, páginas de aplicación (Tiempo con descarga), sobre mí (con «El proyecto» como segunda mitad y `/proyecto/` redirigiendo a `/sobre-mi/#proyecto`), privacidad y el 404. El menú tiene cuatro entradas: Aplicaciones, Cómo se hacen, Blog y Sobre mí.
+- **Web publicada en https://trastealabs.com** con el rediseño del 28-11-2026. Fondo blanco roto, letra fina y puntos de fondo. Portada con la entrada de los puntos (salen del centro, giran en remolino y forman el logo; sin contador desde el 03-12-2026), logo de puntos, las cuatro aplicaciones y «Cómo se hacen». Catálogo, páginas de aplicación (Tiempo con descarga), sobre mí (con «El proyecto» como segunda mitad y `/proyecto/` redirigiendo a `/sobre-mi/#proyecto`), privacidad y el 404. El menú tiene cuatro entradas: Aplicaciones, Cómo se hacen, Blog y Sobre mí.
 - **«Cómo se hacen».** Índice en `/detras/`, con entrada en el menú y el pie. Becario, Cristal, Consumo e Investigación tienen su página en `/detras/<pieza>/`, salida de la colección `src/content/detras/`, con «qué hace y qué no» con los textos de Álvaro (007). Cristal cuenta cómo funciona en seis láminas, sin pasos debajo. Las cabeceras de «detrás» y de aplicación llevan al pie la pista «Sigue bajando» (`Pista.astro`).
 - **Letra.** Cuatro tamaños de texto corrido en `global.css` (entrada, lectura, secundario, etiqueta). Los nombres grandes no se parten.
 - **Esquemas de «cómo funciona».** Cada página de «detrás» y la entrada del blog llevan un dibujo animado hecho a mano (`src/components/esquemas/`, `src/scripts/esquemas.ts`), con los pasos como pies que se pulsan. El embudo de Investigación fluye sin parar mientras está en pantalla.
@@ -26,7 +26,7 @@ Actualizado: 30-11-2026 (entrega del 010)
   - Mirar en el móvil los esquemas animados y el viaje de la tarjeta de Tiempo de la portada a su página.
   - Leer la «idea» de Finanzas y la frase nueva de Privacidad, que son borradores del 002.
   - Decidir si se quiere `www` redirigiendo a la dirección sin `www` (hoy `www.trastealabs.com` no existe y da error).
-  - De la auditoría, lo que es decisión suya: el título nuevo de la portada y el de Tiempo, la imagen al compartir (hoy el icono cuadrado), la galería de Tiempo con cuatro capturas en filas de tres, el botón del menú que pisa texto en el móvil, la carga con contador en cada pestaña nueva, el peso 300 del texto de lectura y la frase de Tiempo que dice «un widget» teniendo dos.
+  - De la auditoría, lo que es decisión suya: el título nuevo de la portada y el de Tiempo, la imagen al compartir (hoy el icono cuadrado), la galería de Tiempo con cuatro capturas en filas de tres, el botón del menú que pisa texto en el móvil, el peso 300 del texto de lectura y la frase de Tiempo que dice «un widget» teniendo dos.
   - Mirar en el OPPO que los puntos se ven igual de fluidos.
   - Decir si Finanzas apunta los pagos leyendo el aviso del banco.
   - Del 008: mirar si los datos inventados de las capturas le parecen creíbles y leer sus textos (`alt`, `pie` y la frase).
@@ -36,7 +36,7 @@ Actualizado: 30-11-2026 (entrega del 010)
 
 ## Decisiones que siguen vigentes
 - Se publica directamente en trastealabs.com y el repo es público.
-- No se recoge ningún dato de quien visita. De visitas, solo lo que ya cuenta Cloudflare al servir la web. El navegador recuerda, solo durante la visita, si ya se vio la carga y si se paró el movimiento.
+- No se recoge ningún dato de quien visita. De visitas, solo lo que ya cuenta Cloudflare al servir la web. El navegador recuerda, solo durante la visita, si ya se vio la entrada de la portada y si se paró el movimiento.
 - La versión y el tamaño de Tiempo se leen de GitHub al compilar, nunca desde el navegador.
 - El diseño es el de `DESIGN.md` (rediseño del 28-11-2026).
 - «Cómo se hacen» tiene índice en `/detras/` y su nombre en el menú está solo en `src/lib/sitio.ts`. Los borradores del blog (`borrador: true`) no se publican.

@@ -1,4 +1,4 @@
-// Los puntos: el lienzo fijo de detrás de la web y la carga de la portada.
+// Los puntos: el lienzo fijo de detrás de la web y la entrada de la portada.
 // Sale del código de la prueba que aprobó Álvaro (docs/encargos/002-rediseno/prueba.html, «pintaA»).
 // En la portada, miles de puntos dibujan el símbolo y el nombre, se apartan del puntero y al bajar se
 // disuelven hasta quedar un 5 %, muy tenue, flotando. En las demás páginas solo existe ese resto.
@@ -22,6 +22,8 @@ interface Punto {
   k: number;
   /** Profundidad: cuánto le afecta el desplazamiento de la página. */
   prof: number;
+  /** Su turno en la entrada, de 0 a 1: primero las barras, una a una, y después el nombre, de izquierda a derecha. */
+  d: number;
 }
 
 export interface Puntos {
@@ -41,8 +43,8 @@ const SW = 253;
 const SH = 168;
 /** Parte de los puntos que se queda flotando cuando el logo se disuelve. */
 const RESTO = 0.055;
-/** Lo que dura el contador de la carga, en milisegundos. */
-const DURA_CARGA = 2600;
+/** Lo que dura la entrada (del punto del centro al logo formado), en milisegundos. */
+const DURA_ENTRADA = 3000;
 
 const suave = (x: number) => x * x * (3 - 2 * x);
 
@@ -57,20 +59,19 @@ function distSeg(px: number, py: number, b: number[]) {
 /**
  * Monta los puntos en el lienzo.
  * - `portada`: dibuja el logo (si no, solo el resto que flota).
- * - `carga`: empieza con el contador de 0 a 100. Necesita #carga y #carga-n en la página.
- * - `alTerminarCarga`: se llama cuando el contador llega a 100 (o enseguida, si no hay contador).
+ * - `entrada`: empieza con la entrada. Todos los puntos salen del centro, se abren girando en un remolino y van
+ *   cayendo a su sitio por turnos hasta formar el logo. Sin ella, el logo se forma despacio desde los puntos sueltos.
+ * - `alFormarse`: se llama cuando el logo ya está formado (o enseguida, si no hay entrada).
  */
 export function montarPuntos(
   lienzo: HTMLCanvasElement,
-  { portada, carga, alTerminarCarga }: { portada: boolean; carga: boolean; alTerminarCarga?: () => void },
+  { portada, entrada, alFormarse }: { portada: boolean; entrada: boolean; alFormarse?: () => void },
 ): Puntos | null {
   const cx = lienzo.getContext('2d');
   if (!cx) return null;
 
   const tactil = matchMedia('(pointer: coarse)').matches;
   const ptr = { x: -9999, y: -9999 };
-  const capa = document.getElementById('carga');
-  const numero = document.getElementById('carga-n');
 
   let W = 0;
   let H = 0;
@@ -85,8 +86,8 @@ export function montarPuntos(
   let logo: Punto[] = [];
   let resto: Punto[] = [];
 
-  // Estado de la carga: «lista» es que el contador ya acabó y el logo se puede formar.
-  let lista = !carga;
+  // Estado de la entrada: «lista» es que ya acabó (o que no la hay) y el logo responde al puntero y a la página.
+  let lista = !(entrada && portada);
   let tc = 0;
   let tl = 0;
   let nacio = 0;
@@ -111,7 +112,7 @@ export function montarPuntos(
     ty0 = oy + SH * s + fs * 1.05;
   }
 
-  function nuevo(X: number, Y: number, r: number, seQueda = Math.random() < RESTO) {
+  function nuevo(X: number, Y: number, r: number, d: number, seQueda = Math.random() < RESTO) {
     const sx = Math.random();
     const sy = Math.random();
     (seQueda ? resto : logo).push({
@@ -127,6 +128,7 @@ export function montarPuntos(
       f: Math.random() * 6.28,
       k: 0.018 + Math.random() * 0.03,
       prof: 0.3 + Math.random(),
+      d,
     });
   }
 
@@ -140,7 +142,7 @@ export function montarPuntos(
     if (!portada) {
       // Fuera de la portada no hay logo: solo los pocos que flotan, los mismos que quedarían allí.
       const n = Math.round(nSimbolo * 2 * RESTO);
-      for (let i = 0; i < n; i++) nuevo(0, 0, 0.4 + Math.random() * 0.9, true);
+      for (let i = 0; i < n; i++) nuevo(0, 0, 0.4 + Math.random() * 0.9, 0, true);
       return;
     }
 
@@ -157,7 +159,12 @@ export function montarPuntos(
       const hy = y0 + Math.random() * (y1 - y0);
       const d = distSeg(hx, hy, b);
       if (d > R) continue;
-      nuevo(ox + hx * s, oy + hy * s, 0.5 + Math.random() * 0.9 + (d > R - 4 ? 0.2 : 0));
+      nuevo(
+        ox + hx * s,
+        oy + hy * s,
+        0.5 + Math.random() * 0.9 + (d > R - 4 ? 0.2 : 0),
+        (i % 3) * 0.22 + Math.random() * 0.08,
+      );
       i++;
       hechos++;
     }
@@ -184,7 +191,12 @@ export function montarPuntos(
     const tx0 = (W - ancho) / 2;
     for (let k = 0; k < nNombre; k++) {
       const q = ((Math.random() * tinta.length) / 2 | 0) * 2;
-      nuevo(tx0 + (tinta[q] + Math.random()) / E, ty0 - fs + (tinta[q + 1] + Math.random()) / E, 0.4 + Math.random() * 0.5);
+      nuevo(
+        tx0 + (tinta[q] + Math.random()) / E,
+        ty0 - fs + (tinta[q + 1] + Math.random()) / E,
+        0.4 + Math.random() * 0.5,
+        0.6 + (tinta[q] / c.width) * 0.34 + Math.random() * 0.06,
+      );
     }
   }
 
@@ -239,24 +251,61 @@ export function montarPuntos(
     cx!.fill();
   }
 
-  function cuentaCarga(ahora: number) {
-    if (lista) return;
-    if (!tc) tc = ahora;
-    const x = Math.min(1, (ahora - tc) / DURA_CARGA);
-    const c = x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
-    if (numero) numero.textContent = String(Math.round(c * 100));
-    capa?.style.setProperty('--c', c.toFixed(3));
-    if (x >= 1) {
-      lista = true;
-      tl = performance.now();
-      alTerminarCarga?.();
+  /**
+   * La entrada. `e` va de 0 a 1. Los puntos salen del centro y se abren en un remolino que gira; desde ahí cada uno
+   * cae a su sitio cuando le toca (`d`), sin dejar de girar, así que entra en espiral. Aquí no hay muelles: la
+   * posición sale de la cuenta, y al acabar cada punto está justo en su sitio y quieto.
+   */
+  function entra(grupo: Punto[], e: number) {
+    const cxo = W / 2;
+    const cyo = oy + (ty0 - oy) / 2;
+    const abre = suave(Math.min(1, e / 0.32));
+    const base = Math.min(W, H) * 0.16;
+    const vuelo = Math.min(W, H) * 0.34;
+    for (const a of grupo) {
+      const q = Math.max(0, Math.min(1, (e - 0.3 - a.d * 0.4) / 0.3));
+      const cae = q * q * q * (q * (6 * q - 15) + 10);
+      const ang = a.f + e * (2.4 + a.prof * 1.6) * (1 - cae * 0.5);
+      const rad = abre * (base + a.sx * vuelo) * (1 - cae);
+      const gx = cxo + Math.cos(ang) * rad;
+      const gy = cyo + Math.sin(ang) * rad * 0.62;
+      a.x = gx + (a.X - gx) * cae;
+      a.y = gy + (a.Y - gy) * cae;
+      a.vx = a.vy = 0;
     }
+  }
+
+  /** Lleva la cuenta de la entrada y devuelve por dónde va, de 0 a 1. */
+  function avanzaEntrada(ahora: number) {
+    if (!tc) tc = ahora;
+    const e = Math.min(1, (ahora - tc) / DURA_ENTRADA);
+    if (e >= 1) {
+      lista = true;
+      // El logo ya está formado: el muelle sigue con toda su fuerza, sin el arranque blando.
+      tl = performance.now() - 3200;
+      alFormarse?.();
+    }
+    return e;
   }
 
   function cuadro(ahora: number) {
     const t = ahora / 1000;
     const sc = scrollY;
-    cuentaCarga(ahora);
+
+    if (!lista && !pausado) {
+      const e = avanzaEntrada(ahora);
+      const nace = suave(Math.min(1, (performance.now() - nacio) / 700));
+      cx!.setTransform(D, 0, 0, D, 0, 0);
+      cx!.clearRect(0, 0, W, H);
+      cx!.fillStyle = TINTA;
+      entra(logo, e);
+      entra(resto, e);
+      const alfa = (0.55 + 0.37 * suave(e)) * nace;
+      pinta(logo, alfa);
+      pinta(resto, alfa);
+      cx!.globalAlpha = 1;
+      return;
+    }
     // En la portada, el logo se disuelve en el primer tercio de pantalla que se baja.
     const p = pausado ? 1 : portada && lista ? suave(Math.max(0, Math.min(1, (sc - H * 0.015) / (H * 0.3)))) : 1;
     // Al formarse el logo, el muelle arranca blando para que no haya tirón.
@@ -353,11 +402,11 @@ export function montarPuntos(
       nacio = performance.now();
       if (lista) {
         tl = nacio;
-        alTerminarCarga?.();
+        alFormarse?.();
       }
       arranca();
     })
-    .catch(() => document.documentElement.classList.remove('intro', 'con-carga'));
+    .catch(() => document.documentElement.classList.remove('intro', 'con-entrada'));
 
   return {
     parar() {

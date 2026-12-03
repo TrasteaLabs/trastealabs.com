@@ -3,12 +3,11 @@
 import '../styles/global.css';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
-import Carga from '../components/Carga.astro';
 
 interface Props {
   titulo: string;
   descripcion: string;
-  /** La portada lleva el logo en puntos y, la primera vez de cada visita, la carga con contador. */
+  /** La portada lleva el logo en puntos y, la primera vez de cada visita, la entrada de los puntos. */
   portada?: boolean;
   /** El título tal cual, sin añadirle el nombre del estudio (para la portada y los que llevan una explicación). */
   tituloEntero?: string;
@@ -61,7 +60,7 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <!--
       Antes de pintar nada se decide qué se va a mover, para que no haya parpadeos. Clases en <html>:
       «js», hay JavaScript. «mov», además se permite el movimiento. «pausa», quien visita lo ha parado.
-      «intro», portada con el logo en puntos. «con-carga», portada con contador (la primera vez de cada visita).
+      «intro», portada con el logo en puntos. «con-entrada», portada con la entrada de los puntos (la primera vez de cada visita).
       Si a los cinco segundos el resto del código no ha llegado («vivo»), se vuelve a la web quieta.
     -->
     <script is:inline>
@@ -94,10 +93,10 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
         if (lee('pausa')) c.add('pausa');
         else if (raiz.hasAttribute('data-portada')) {
           c.add('intro');
-          if (!lee('carga')) c.add('con-carga');
+          if (!lee('entrada')) c.add('con-entrada');
         }
         setTimeout(() => {
-          if (!c.contains('vivo')) c.remove('mov', 'intro', 'con-carga');
+          if (!c.contains('vivo')) c.remove('mov', 'intro', 'con-entrada');
         }, 5000);
       })();
     </script>
@@ -105,7 +104,6 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <canvas class="lienzo" id="lienzo" aria-hidden="true"></canvas>
-    {portada && <Carga />}
     <a class="saltar" href="#contenido">Saltar al contenido</a>
     <Cabecera />
     <main id="contenido" tabindex="-1">

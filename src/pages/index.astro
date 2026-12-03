@@ -181,13 +181,9 @@ const datos = {
     }
   }
 
-  /* La frase espera a que el logo se forme. Tras la carga tarda más, como en la prueba. */
+  /* La frase espera a que el logo se forme. */
   :global(html.intro) .portada__pie {
     transition: opacity 1.8s var(--espera, 0.5s), transform 2s var(--espera, 0.5s) var(--curva);
-  }
-
-  :global(html.intro.con-carga) .portada__pie {
-    --espera: 2s;
   }
 
   :global(html.intro:not(.formado)) .portada__pie {

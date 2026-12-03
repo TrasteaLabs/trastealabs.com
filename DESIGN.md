@@ -36,7 +36,7 @@ El texto corrido tiene cuatro tamaños y no más (encargo 005): la entrada de la
 
 Son el motivo de la web. Un lienzo fijo detrás de todo, con miles de puntos de tinta.
 
-- **Carga**, solo en la portada y solo la primera vez de cada visita. Un contador grande de 0 a 100 abajo a la izquierda, la palabra «Trasteando» y una línea que avanza. Mientras tanto los puntos flotan sueltos. Al llegar a 100, el número sube y desaparece y los puntos van a formar el logo. El 100 no se deshace en puntos (se probó y se rechazó).
+- **Entrada**, solo en la portada y solo la primera vez de cada visita. No hay contador ni pantalla de carga (Álvaro los quitó el 03-12-2026). Todos los puntos salen de un punto en el centro, se abren girando en un remolino y van cayendo a su sitio por turnos, primero las tres barras y después el nombre de izquierda a derecha, hasta formar el logo. Dura unos tres segundos y no bloquea la página. Las demás veces el logo se forma despacio desde los puntos sueltos.
 - **Portada.** El símbolo y el nombre «trastea labs» dibujados con puntos. Se apartan del puntero. Al bajar, el logo se disuelve rápido y solo queda un 5 % de puntos, muy tenues, flotando de fondo.
 - **El texto se lee siempre sobre fondo liso.** Los puntos no pasan por encima con fuerza, no estallan al pulsar y nunca compiten con lo que se lee.
 - En las páginas interiores solo queda el resto tenue de puntos.

@@ -35,6 +35,7 @@ notaCapturas: Con datos inventados de la demo. El calendario de vacunas cambia s
 descarga: https://github.com/TrasteaLabs/cuaderno/releases/latest
 repoApi: repos/TrasteaLabs/cuaderno
 codigo: https://github.com/TrasteaLabs/cuaderno
+privacidad: https://cuaderno.trastealabs.com/privacidad.html
 licencia: GPL-3.0
 androidMinimo: Android 8
 distinta:

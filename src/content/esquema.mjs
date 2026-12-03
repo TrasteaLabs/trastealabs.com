@@ -37,6 +37,8 @@ export const esquemaApp = z
     /** Dirección de la API de GitHub de su repo, para leer versión y tamaño al compilar. */
     repoApi: z.string().optional(),
     codigo: z.string().url().optional(),
+    /** Su política de privacidad, si tiene una propia (Cuaderno: la que enlaza Google al pedir permiso de Drive). */
+    privacidad: z.string().url().optional(),
     licencia: z.string().optional(),
     androidMinimo: z.string().optional(),
     /**

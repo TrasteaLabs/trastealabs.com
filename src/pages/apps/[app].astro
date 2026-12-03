@@ -284,6 +284,13 @@ const datos =
               <p class="codigo secundario">El código todavía no es público. Lo abriré cuando la publique.</p>
             )
           }
+          {
+            d.privacidad && (
+              <p class="codigo">
+                Su <a href={d.privacidad}>política de privacidad</a> cuenta qué guarda y qué sale del móvil.
+              </p>
+            )
+          }
         </div>
       </section>
     </div>

@@ -19,7 +19,7 @@ const todas = readdirSync(CARPETA)
   .map(leer);
 
 test('hay cuatro aplicaciones y cada una cumple el esquema y tiene su historia', () => {
-  assert.deepEqual(todas.map((a) => a.id).sort(), ['cuaderno', 'finanzas', 'personalos', 'tiempo']);
+  assert.deepEqual(todas.map((a) => a.id).sort(), ['cuaderno', 'dosier', 'finanzas', 'tiempo']);
   for (const a of todas) {
     const r = esquemaApp.safeParse(a.datos);
     assert.ok(r.success, `${a.id}: ${r.error?.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
@@ -31,7 +31,7 @@ test('el esquema no deja publicar sin descarga ni enseñar descarga en camino', 
   const tiempo = todas.find((a) => a.id === 'tiempo').datos;
   const sinDescarga = { ...tiempo, descarga: undefined };
   assert.equal(esquemaApp.safeParse(sinDescarga).success, false);
-  const enCaminoConDescarga = { ...todas.find((a) => a.id === 'personalos').datos, descarga: 'https://ejemplo.com/a.apk' };
+  const enCaminoConDescarga = { ...todas.find((a) => a.id === 'finanzas').datos, descarga: 'https://ejemplo.com/a.apk' };
   assert.equal(esquemaApp.safeParse(enCaminoConDescarga).success, false);
   const sinFrase = { ...tiempo, frase: undefined };
   assert.equal(esquemaApp.safeParse(sinFrase).success, false);
@@ -63,5 +63,33 @@ test('en la web, las publicadas llevan a su última versión y las «en camino»
       assert.equal(descargas.length, 0, `${a.id} está en camino y enseña descarga`);
       assert.doesNotMatch(html, /\.apk/i, `${a.id} habla de un .apk`);
     }
+  }
+});
+
+test('el catálogo y «Sobre mí» no dicen que Tiempo sea la única que se puede bajar', () => {
+  assert.ok(hayDist(), SIN_DIST);
+  const porRuta = new Map(paginas().map((p) => [p.ruta, p.html]));
+  assert.doesNotMatch(porRuta.get('/apps/'), /se puede descargar Tiempo\.|Tiempo ya se puede descargar y las demás/);
+  assert.match(porRuta.get('/sobre-mi/'), /href="\/apps\/dosier\/"/);
+  assert.doesNotMatch(porRuta.get('/sobre-mi/'), /Si es de Tiempo, también/);
+});
+
+test('Dosier (antes PersonalOS) está publicada, con descarga y código, y la dirección vieja redirige', () => {
+  const dosier = todas.find((a) => a.id === 'dosier').datos;
+  assert.equal(dosier.nombre, 'Dosier');
+  assert.equal(dosier.estado, 'publicada');
+  assert.equal(dosier.descarga, 'https://github.com/TrasteaLabs/dosier/releases/latest');
+  assert.equal(dosier.repoApi, 'repos/TrasteaLabs/dosier');
+  assert.equal(dosier.codigo, 'https://github.com/TrasteaLabs/dosier');
+  for (const c of dosier.capturas) assert.match(c.src, /^\/apps\/dosier\//, `${c.src} no está en /apps/dosier/`);
+  const reglas = readFileSync('public/_redirects', 'utf8')
+    .split(/\r?\n/)
+    .filter((l) => l.trim() && !l.startsWith('#'))
+    .map((l) => l.trim().split(/\s+/));
+  for (const origen of ['/apps/personalos/', '/apps/personalos']) {
+    assert.ok(
+      reglas.some(([de, a, codigo]) => de === origen && a === '/apps/dosier/' && codigo === '301'),
+      `falta la redirección 301 de ${origen} a /apps/dosier/`,
+    );
   }
 });

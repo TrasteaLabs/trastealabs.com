@@ -31,7 +31,7 @@
   --letra: 'Manrope', ui-sans-serif, system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
   --mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --t-nombre: clamp(3rem, 8.5vw, 8rem); /* nombres de aplicación, en 200 */
-  /* El mismo, sin pasar nunca del ancho de su caja: el nombre más largo (PersonalOS) mide 4,8 veces su tamaño.
+  /* El mismo, sin pasar nunca del ancho de su caja: con 18cqi cabe un nombre que mida hasta 5,5 veces su tamaño, y los de hoy miden menos de 4,8.
      Hace falta que la caja del nombre sea contenedor (container-type: inline-size). Así un nombre no se parte. */
   --t-nombre-cabe: min(var(--t-nombre), 18cqi);
   --t-grande: clamp(1.7rem, 4.3vw, 4rem); /* el texto grande de la portada */

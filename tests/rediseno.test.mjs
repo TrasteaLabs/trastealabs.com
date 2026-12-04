@@ -50,7 +50,7 @@ const FILAS = [
 export const LEMAS = {
   tiempo: 'El tiempo de hoy, simple por fuera y preciso por dentro.',
   cuaderno: 'Lo que importa de tu bebé, a su ritmo y con sitio para los recuerdos.',
-  personalos: 'Lo que algún día te hace falta y nunca encuentras, siempre a mano.',
+  dosier: 'Los papeles que importan, unidos a lo que tienes y siempre a mano.',
   finanzas: 'Las finanzas de casa en un solo sitio, a pequeña escala.',
 };
 export const IDEAS = {
@@ -58,8 +58,8 @@ export const IDEAS = {
     'La idea es simplificar. Abrirla y tener el parte del día, si hace frío y si llueve, sin nada más. Por dentro combina varios modelos de previsión para acertar lo máximo posible.',
   cuaderno:
     'La idea es apuntar solo lo que de verdad importa. Cada niño tiene su ritmo, así que Cuaderno sigue el de tu bebé en el sueño, la alimentación y el desarrollo, y guarda los recuerdos que algún día veréis juntos.',
-  personalos:
-    'La idea es tener a mano todo lo que algún día te hace falta y nunca encuentras. El número de la póliza, el modelo del lavavajillas o los papeles de la hipoteca, ordenados en una carpeta digital que llevas encima.',
+  dosier:
+    'La idea es tener a mano lo que algún día te hace falta y nunca encuentras. La garantía de la lavadora, el seguro del coche o la última analítica, cada papel junto a la cosa o el vehículo al que pertenece, en un archivador que llevas en el móvil.',
   finanzas:
     'La idea es ver las finanzas de casa de un vistazo. Cuánto tienes, cuánto estás gastando y en qué, con tus préstamos y suscripciones a la vista. Y te avisa si un recibo cambia, para que te enteres de que te han subido la luz.',
 };

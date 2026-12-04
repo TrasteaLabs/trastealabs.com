@@ -7,6 +7,7 @@
       "Read(~/.ssh/**)",
       "Read(~/.weatherapp/**)",
       "Read(~/.cuaderno/**)",
+      "Read(~/.dosier/**)",
       "Read(~/.personalos/**)",
       "Read(~/.balootv/**)",
       "Bash(git push --force *)",

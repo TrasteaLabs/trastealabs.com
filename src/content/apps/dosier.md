@@ -11,26 +11,26 @@ color: '#2C463B'
 colorTexto: '#FFFCF5'
 acento: '#EAE2D2'
 capturas:
-  - src: /apps/dosier/inicio.webp
-    alt: El inicio de Dosier, con el hogar, los vehículos y los documentos, y debajo lo que vence pronto, como la ITV del coche, una garantía o un seguro.
+  - src: /apps/dosier/vence.webp
+    alt: Lo que vence, ordenado por fecha. El cambio de aceite del coche a los 600 kilómetros, la ITV y el documento de identidad en 19 días, la garantía del portátil, el seguro de la moto, la revisión del coche, la garantía del lavavajillas y el seguro del hogar.
     ancho: 720
-    alto: 1603
-    pie: Inicio
-  - src: /apps/dosier/hogar.webp
-    alt: El hogar por estancias, con cuántas cosas hay en cada una.
+    alto: 1602
+    pie: Lo que vence
+  - src: /apps/dosier/coche.webp
+    alt: La ficha del coche, con su matrícula y su etiqueta ambiental, la próxima ITV en 19 días, el seguro hasta abril y los kilómetros en una gráfica que sube desde 2024.
     ancho: 720
-    alto: 1603
-    pie: La casa
-  - src: /apps/dosier/ficha.webp
-    alt: La ficha del lavavajillas, con su marca y modelo, los días de garantía que le quedan, la fecha y la tienda de compra y el número de serie.
+    alto: 1602
+    pie: Un vehículo
+  - src: /apps/dosier/caldera.webp
+    alt: La ficha de la caldera, con su marca, su modelo y la fecha de compra, y en sus papeles la factura, que está enlazada.
     ancho: 720
-    alto: 1603
+    alto: 1602
     pie: Una ficha
-  - src: /apps/dosier/buscador.webp
-    alt: El buscador con las tres cosas de casa que son de la misma marca.
+  - src: /apps/dosier/documentos.webp
+    alt: Los documentos ordenados por tipo, como la analítica, la receta de las gafas y los seguros del coche y del hogar, con un filtro para ver los de cada persona.
     ancho: 720
-    alto: 1603
-    pie: El buscador
+    alto: 1602
+    pie: Documentos
 notaCapturas: Los datos de estas capturas son inventados, no son de nadie.
 descarga: https://github.com/TrasteaLabs/dosier/releases/latest
 repoApi: repos/TrasteaLabs/dosier

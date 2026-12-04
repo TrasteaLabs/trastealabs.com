@@ -1,9 +1,11 @@
 # Estado del proyecto
 
-Actualizado: 03-12-2026 (ficha nueva en las cuatro aplicaciones)
+Actualizado: 04-12-2026 (encargo 011 en construcción)
 
 ## Encargo en curso
-010-menu-y-orden · fase: entregado
+011-dosier · fase: construcción
+
+PersonalOS ahora se llama Dosier y está publicada: ficha nueva, capturas en Cristal, redirect, carpeta renombrada y menciones vivas en los otros repos (`docs/encargos/011-dosier/plan.md`).
 
 Último entregado: 010 (`docs/encargos/010-menu-y-orden/entrega.md`), menú de cuatro entradas, la sección de las piezas pasa a llamarse «Cómo se hacen» y «El proyecto» entra en «Sobre mí». Antes, el 009, solo Tiempo, como aprobó Álvaro el 30-11-2026. Las capturas de Tiempo están al día con la 1.1.0 y el pantallazo de Reddit está repetido. **Cuaderno está aparcado por Álvaro**: no se empieza su vuelta de capturas hasta que él lo pida, aunque su 016 ya esté en `main`. La captura de los widgets de Finanzas se quitó el 29-11-2026 a petición de Álvaro.
 

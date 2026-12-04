@@ -2,3 +2,6 @@
 # «El proyecto» es desde el encargo 010 la segunda mitad de «Sobre mí».
 /proyecto/ /sobre-mi/#proyecto 301
 /proyecto /sobre-mi/#proyecto 301
+# PersonalOS se llama Dosier desde el 04-12-2026 (encargo 011).
+/apps/personalos/ /apps/dosier/ 301
+/apps/personalos /apps/dosier/ 301

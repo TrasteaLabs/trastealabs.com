@@ -3,7 +3,7 @@
 Actualizado: 04-12-2026 (encargo 011 en construcción)
 
 ## Encargo en curso
-011-dosier · fase: construcción
+011-dosier · fase: construcción (bloque 1 de 4)
 
 PersonalOS ahora se llama Dosier y está publicada: ficha nueva, capturas en Cristal, redirect, carpeta renombrada y menciones vivas en los otros repos (`docs/encargos/011-dosier/plan.md`).
 

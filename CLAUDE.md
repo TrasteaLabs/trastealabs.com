@@ -27,7 +27,7 @@ Se lleva con **Becario** (plugin `becario@alvaro`): lo nuevo o grande empieza co
 - Las decisiones de `DESIGN.md` son de Álvaro. No se reabren ni se cambian sin él.
 - El logo y sus colores salen del kit del estudio. No se redibujan ni se retocan aquí.
 - De las webs de otros se aprende la técnica. No se copian su código, sus imágenes, sus modelos 3D ni sus fuentes de pago.
-- Las claves de firma de las aplicaciones (`~/.weatherapp`, `~/.cuaderno`, `~/.personalos`, `~/.balootv`) no se leen.
+- Las claves de firma de las aplicaciones (`~/.weatherapp`, `~/.cuaderno`, `~/.dosier`, `~/.personalos` (la de Dosier antes de cambiar de nombre), `~/.balootv`) no se leen.
 
 ## Trampas
 - El tamaño del texto corrido sale de la escala de `src/styles/global.css` (`--t-entrada`, `--t-lectura`, `--t-secundario`, `--t-etiqueta`). Nada de tamaños sueltos ni de primer párrafo más grande. Los nombres grandes usan `--t-nombre-cabe` dentro de una caja con `container-type: inline-size`, para que no se partan.

@@ -11,27 +11,22 @@ color: '#2C463B'
 colorTexto: '#FFFCF5'
 acento: '#EAE2D2'
 capturas:
-  - src: /apps/dosier/vence.webp
-    alt: Lo que vence, ordenado por fecha. El cambio de aceite del coche dentro de 600 kilómetros, la ITV y el documento de identidad en 19 días, la garantía del portátil, el seguro de la moto, la revisión del coche, la garantía del lavavajillas y el seguro del hogar.
+  - src: /apps/dosier/casa.webp
+    alt: La casa por habitaciones, cada cosa con su foto. En el salón, el aire acondicionado, la barra de sonido y la televisión, y en la cocina, el frigorífico, el horno, el lavavajillas y el microondas.
     ancho: 720
     alto: 1602
-    pie: Lo que vence
-  - src: /apps/dosier/coche.webp
-    alt: La ficha del coche, con su matrícula y su etiqueta ambiental, la próxima ITV en 19 días, el seguro hasta abril y los kilómetros en una gráfica que sube desde 2024.
+    pie: La casa
+  - src: /apps/dosier/vehiculos.webp
+    alt: Los vehículos con su foto, un coche azul y una moto blanca. Del coche se ve la matrícula, la ITV, que vence en 19 días, y el seguro hasta abril.
     ancho: 720
     alto: 1602
-    pie: Un vehículo
-  - src: /apps/dosier/caldera.webp
-    alt: La ficha de la caldera, con su marca, su modelo y la fecha de compra, y en sus papeles la factura, que está enlazada.
-    ancho: 720
-    alto: 1602
-    pie: Una ficha
+    pie: Los vehículos
   - src: /apps/dosier/documentos.webp
     alt: Los documentos ordenados por tipo, como la analítica, la receta de las gafas y los seguros del coche y del hogar, con un filtro para ver los de cada persona.
     ancho: 720
     alto: 1602
     pie: Documentos
-notaCapturas: Los datos de estas capturas son inventados, no son de nadie.
+notaCapturas: Los datos de estas capturas son inventados, y las fotos son de bancos de imágenes libres.
 descarga: https://github.com/TrasteaLabs/dosier/releases/latest
 repoApi: repos/TrasteaLabs/dosier
 codigo: https://github.com/TrasteaLabs/dosier

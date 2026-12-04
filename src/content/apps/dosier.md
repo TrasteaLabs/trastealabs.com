@@ -11,22 +11,94 @@ color: '#2C463B'
 colorTexto: '#FFFCF5'
 acento: '#EAE2D2'
 capturas:
+  - src: /apps/dosier/inicio.webp
+    alt: El inicio, con la búsqueda, lo que vence en las próximas semanas y lo último que se ha guardado, cada cosa con su foto.
+    ancho: 720
+    alto: 1602
+    pie: Inicio
   - src: /apps/dosier/casa.webp
     alt: La casa por habitaciones, cada cosa con su foto. En el salón, el aire acondicionado, la barra de sonido y la televisión, y en la cocina, el frigorífico, el horno, el lavavajillas y el microondas.
     ancho: 720
     alto: 1602
     pie: La casa
+  - src: /apps/dosier/lavavajillas.webp
+    alt: La ficha del lavavajillas, con su foto, su marca, su modelo, el número de serie y los días de garantía que le quedan.
+    ancho: 720
+    alto: 1602
+    pie: Una ficha
   - src: /apps/dosier/vehiculos.webp
-    alt: Los vehículos con su foto, un coche azul y una moto blanca. Del coche se ve la matrícula, la ITV, que vence en 19 días, y el seguro hasta abril.
+    alt: Los vehículos con su foto, un Toyota C-HR y una Honda PCX, con su matrícula, la próxima ITV y hasta cuándo dura el seguro.
     ancho: 720
     alto: 1602
     pie: Los vehículos
+  - src: /apps/dosier/coche.webp
+    alt: La ficha del coche, con su matrícula y su etiqueta ECO, la ITV, el seguro y los kilómetros en una gráfica que sube desde 2024.
+    ancho: 720
+    alto: 1602
+    pie: El coche
   - src: /apps/dosier/documentos.webp
     alt: Los documentos ordenados por tipo, como la analítica, la receta de las gafas y los seguros del coche y del hogar, con un filtro para ver los de cada persona.
     ancho: 720
     alto: 1602
     pie: Documentos
-notaCapturas: Los datos de estas capturas son inventados, y las fotos son de bancos de imágenes libres.
+notaCapturas: Los datos de estas capturas son inventados. Las fotos son de Wikimedia Commons, con licencias libres.
+creditosFotos:
+  - que: El coche
+    autor: MoCars
+    licencia: CC0
+    enlace: https://commons.wikimedia.org/wiki/File:2024_Toyota_C-HR_2.0_HEV_Premiere_Edition_in_Sulfur_Bi-tone_color_(Front).jpg
+  - que: La moto
+    autor: Millermaster
+    licencia: CC BY-SA 4.0
+    enlace: https://commons.wikimedia.org/wiki/File:Honda_PCX125_240617_(8_bearb_Sp).jpg
+  - que: El lavavajillas
+    autor: Stilfehler
+    licencia: CC BY-SA 4.0
+    enlace: https://commons.wikimedia.org/wiki/File:California_Kitchen_Dishwasher.jpg
+  - que: El frigorífico
+    autor: Tomwsulcer
+    licencia: CC0
+    enlace: https://commons.wikimedia.org/wiki/File:Newly_renovated_kitchen_with_cabinets_refrigerator_stove_and_hardwood_floor.jpg
+  - que: El horno
+    autor: Downtowngal
+    licencia: CC BY-SA 3.0
+    enlace: https://commons.wikimedia.org/wiki/File:Whirlpool_Gold_built-in_ovens.jpg
+  - que: El microondas
+    autor: Wrightmt
+    licencia: dominio público
+    enlace: https://commons.wikimedia.org/wiki/File:Microwave_oven_flashon.jpg
+  - que: La lavadora
+    autor: Dany kg
+    licencia: dominio público
+    enlace: https://commons.wikimedia.org/wiki/File:Fagor_washing_machine_front_FF6314.jpg
+  - que: La televisión
+    autor: CHG
+    licencia: dominio público
+    enlace: https://commons.wikimedia.org/wiki/File:Mirai_LCD_TV.JPG
+  - que: La barra de sonido
+    autor: Pittigrilli
+    licencia: CC BY-SA 4.0
+    enlace: https://commons.wikimedia.org/wiki/File:Samsung_TV_UE55F9000_with_Sonos_wireless_speakers_PLAY_5_and_Sonos_soundbar.jpg
+  - que: El aire acondicionado
+    autor: Dinkun Chen
+    licencia: CC BY-SA 4.0
+    enlace: https://commons.wikimedia.org/wiki/File:Panasonic_AIR_CONDITIONER_INDOOR_UNIT_CS-R13KR10.jpg
+  - que: El portátil
+    autor: PantheraLeo1359531
+    licencia: CC BY 4.0
+    enlace: https://commons.wikimedia.org/wiki/File:Laptop_der_Marke_exone_go_20240203_HOF06886_RAW-Export_000276.png
+  - que: La impresora
+    autor: Smartway777
+    licencia: CC BY-SA 3.0
+    enlace: https://commons.wikimedia.org/wiki/File:Canon_Inkjet_Printer_2009.JPG
+  - que: El colchón
+    autor: Jeffrey M. Vinocur
+    licencia: CC BY 2.5
+    enlace: https://commons.wikimedia.org/wiki/File:Pillowtop-mattress.jpg
+  - que: La caldera
+    autor: The RedBurn
+    licencia: CC BY-SA 4.0
+    enlace: https://commons.wikimedia.org/wiki/File:Chaudi%C3%A8re_%C3%A0_gaz_Br%C3%B6tje_WGB_28_C_(ext%C3%A9rieur).jpg
 descarga: https://github.com/TrasteaLabs/dosier/releases/latest
 repoApi: repos/TrasteaLabs/dosier
 codigo: https://github.com/TrasteaLabs/dosier

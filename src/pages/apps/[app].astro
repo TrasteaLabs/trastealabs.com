@@ -121,6 +121,18 @@ const datos =
                 ))}
               </ul>
               <p class="capturas__nota etiqueta">{d.notaCapturas ?? 'Con datos de ejemplo'}</p>
+              {(d.creditosFotos ?? []).length > 0 && (
+                <details class="capturas__creditos">
+                  <summary class="etiqueta">De dónde son las fotos</summary>
+                  <ul>
+                    {(d.creditosFotos ?? []).map((f) => (
+                      <li>
+                        {f.que}, de <a href={f.enlace} rel="noopener">{f.autor}</a> ({f.licencia})
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
             </div>
           </section>
         )
@@ -547,6 +559,28 @@ const datos =
   .capturas__nota {
     margin: 1.1rem 0 0;
     color: var(--gris);
+  }
+
+  .capturas__creditos {
+    margin-top: 0.6rem;
+    color: var(--gris);
+    font-size: var(--t-secundario);
+  }
+
+  .capturas__creditos summary {
+    cursor: pointer;
+    width: fit-content;
+  }
+
+  .capturas__creditos ul {
+    display: block;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .capturas__creditos li + li {
+    margin-top: 0.25rem;
   }
 
   @media (max-width: 760px) {

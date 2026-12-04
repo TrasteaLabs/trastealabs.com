@@ -31,6 +31,10 @@ export const esquemaApp = z
     capturas: z.array(captura).default([]),
     /** La frase debajo de las capturas; sin ella, «Con datos de ejemplo». */
     notaCapturas: z.string().optional(),
+    /** De dónde salen las fotos que salen dentro de las capturas, cuando su licencia pide citar al autor. */
+    creditosFotos: z
+      .array(z.object({ que: z.string().min(1), autor: z.string().min(1), licencia: z.string().min(1), enlace: z.string().url() }))
+      .default([]),
     /** La misma pantalla con otro tiempo u otra hora, para enseñar cómo cambia el fondo. */
     ambientes: z.array(captura).default([]),
     descarga: z.string().url().optional(),

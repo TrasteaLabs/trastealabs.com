@@ -1,13 +1,11 @@
 # Estado del proyecto
 
-Actualizado: 04-12-2026 (encargo 011 en construcción)
+Actualizado: 04-12-2026 (encargo 011 entregado)
 
 ## Encargo en curso
-011-dosier · fase: revisión
+011-dosier · fase: entregado
 
-PersonalOS ahora se llama Dosier y está publicada: ficha nueva, capturas en Cristal, redirect, carpeta renombrada y menciones vivas en los otros repos (`docs/encargos/011-dosier/plan.md`).
-
-Último entregado: 010 (`docs/encargos/010-menu-y-orden/entrega.md`), menú de cuatro entradas, la sección de las piezas pasa a llamarse «Cómo se hacen» y «El proyecto» entra en «Sobre mí». Antes, el 009, solo Tiempo, como aprobó Álvaro el 30-11-2026. Las capturas de Tiempo están al día con la 1.1.0 y el pantallazo de Reddit está repetido. **Cuaderno está aparcado por Álvaro**: no se empieza su vuelta de capturas hasta que él lo pida, aunque su 016 ya esté en `main`. La captura de los widgets de Finanzas se quitó el 29-11-2026 a petición de Álvaro.
+Último entregado: 011 (`docs/encargos/011-dosier/entrega.md`). PersonalOS se llama ahora Dosier y sale publicada, con descarga, ficha nueva, cuatro capturas en Cristal y `/apps/personalos/` redirigiendo a `/apps/dosier/`. El catálogo y «Sobre mí» cuentan que Tiempo, Cuaderno y Dosier se pueden bajar. La carpeta `../PersonalOS` aún no se ha renombrado (tarea de Álvaro, con el paso en la entrega). Antes, el 010, menú de cuatro entradas, «Cómo se hacen» y «El proyecto» dentro de «Sobre mí». El 009, solo Tiempo, como aprobó Álvaro el 30-11-2026. Las capturas de Tiempo están al día con la 1.1.0 y el pantallazo de Reddit está repetido. **Cuaderno está aparcado por Álvaro**: no se empieza su vuelta de capturas hasta que él lo pida, aunque su 016 ya esté en `main`. La captura de los widgets de Finanzas se quitó el 29-11-2026 a petición de Álvaro.
 
 ## Qué hay hecho
 - **Web publicada en https://trastealabs.com** con el rediseño del 28-11-2026. Fondo blanco roto, letra fina y puntos de fondo. Portada con la entrada de los puntos (salen del centro, giran en remolino y forman el logo; sin contador desde el 03-12-2026), logo de puntos, las cuatro aplicaciones y «Cómo se hacen». Catálogo, páginas de aplicación (Tiempo con descarga), sobre mí (con «El proyecto» como segunda mitad y `/proyecto/` redirigiendo a `/sobre-mi/#proyecto`), privacidad y el 404. El menú tiene cuatro entradas: Aplicaciones, Cómo se hacen, Blog y Sobre mí.
@@ -15,17 +13,18 @@ PersonalOS ahora se llama Dosier y está publicada: ficha nueva, capturas en Cri
 - **Letra.** Cuatro tamaños de texto corrido en `global.css` (entrada, lectura, secundario, etiqueta). Los nombres grandes no se parten.
 - **Esquemas de «cómo funciona».** Cada página de «detrás» y la entrada del blog llevan un dibujo animado hecho a mano (`src/components/esquemas/`, `src/scripts/esquemas.ts`), con los pasos como pies que se pulsan. El embudo de Investigación fluye sin parar mientras está en pantalla.
 - **Blog** en `/blog/`, con «Blog» en el menú y el pie, la primera entrada («Cómo se ha hecho esta web») y el canal `/rss.xml`.
-- **Capturas.** Tarjeta apaisada común y visor que abre el móvil en grande con un zoom suave (`Tarjeta.astro`, `Visor.astro`). La tarjeta de cada aplicación lleva las mismas capturas en la portada, el catálogo y su página, y viaja entre ellas. Tiempo con capturas a 720 px de la 1.1.0 (009, demo en Madrid), widgets y «Ambientes». Finanzas y PersonalOS con capturas de datos inventados (008), que salen de `Finanzas/scripts/datos-inventados.mjs` y de `PersonalOS/src/dev/datos-inventados.seed.ts`. La frase de debajo de las capturas va en `notaCapturas`.
+- **Capturas.** Tarjeta apaisada común y visor que abre el móvil en grande con un zoom suave (`Tarjeta.astro`, `Visor.astro`). La tarjeta de cada aplicación lleva las mismas capturas en la portada, el catálogo y su página, y viaja entre ellas. Tiempo con capturas a 720 px de la 1.1.0 (009, demo en Madrid), widgets y «Ambientes». Finanzas (008) y Dosier (011, ya en Cristal) con capturas de datos inventados, que salen de `Finanzas/scripts/datos-inventados.mjs` y de `src/dev/datos-inventados.seed.ts` de Dosier (en la web de Dosier, a 360 px con escala 2). La frase de debajo de las capturas va en `notaCapturas`.
 - **Catálogo.** En el móvil, las cuatro filas llevan su tarjeta al lado del nombre (la de las aplicaciones sin capturas, con el nombre dentro). Sin la plataforma debajo del nombre, que solo sale en la página de cada aplicación.
 - **Arreglos de la auditoría del 29-11-2026.** En la página de aplicación, «Cómo se instala» va justo después de «Descarga» y el botón de arriba lleva un enlace a esos pasos. Para buscadores hay `/sitemap.xml`, `robots.txt` propio, datos estructurados (portada, Tiempo y entradas del blog), título largo en la portada y en Tiempo (campo `tituloSeo`) y el 404 sin indexar. Las capturas de Tiempo tienen versión de 360 px (`node tools/capturas.mjs` al añadir o cambiar capturas) y la tarjeta ofrece las dos. Los puntos bajan a unos 30 cuadros por segundo con la página quieta y vuelven a todo ritmo al mover el puntero o la página. Cabecera HSTS, el pie de la web ya no hereda los estilos de los pies de los esquemas, las filas del catálogo, de «detrás» y del blog se anuncian por su nombre y la cifra de plugins de la portada se cuenta sola.
 - `check` en verde (53 tests): buscadores, colecciones, sin red hacia GitHub, sin peticiones a otros dominios, voz, enlaces, textos aprobados, «detrás», blog y RSS.
 - Cloudflare (Worker `trastealabs`) publica cada push a `main`. «Usar siempre HTTPS» está activado.
 
-- **Ficha nueva de las aplicaciones (03-12-2026).** En vez de «Qué hace» y «Qué no hace», cuatro partes: «Lo que la hace distinta» (dos o tres puntos fuertes, elegidos por Álvaro), «También tiene», «Lo que no hace, a propósito» y «Lo que le falta». Campos `distinta`, `tambien`, `aProposito` y `falta` en `src/content/esquema.mjs`. Hecha en las cuatro. Los puntos fuertes de Tiempo y Cuaderno (esta con cuatro) los eligió Álvaro; los de PersonalOS y Finanzas se escribieron a criterio de Claude por encargo suyo y están por leer.
+- **Ficha nueva de las aplicaciones (03-12-2026).** En vez de «Qué hace» y «Qué no hace», cuatro partes: «Lo que la hace distinta» (dos o tres puntos fuertes, elegidos por Álvaro), «También tiene», «Lo que no hace, a propósito» y «Lo que le falta». Campos `distinta`, `tambien`, `aProposito` y `falta` en `src/content/esquema.mjs`. Hecha en las cuatro. Los puntos fuertes de Tiempo y Cuaderno (esta con cuatro) los eligió Álvaro; los de Finanzas se escribieron a criterio de Claude por encargo suyo y están por leer. Los cuatro de Dosier los eligió Álvaro en el 011.
 
 ## Pendiente
 - Del usuario:
-  - Leer las fichas nuevas de PersonalOS y Finanzas, que no ha revisado.
+  - Del 011: renombrar la carpeta `PersonalOS` a `Dosier` (antes, cerrar la sesión que sigue abierta dentro), leer la ficha y el texto de Dosier, mirar sus capturas y pedir el enlace a la Play Store cuando Google la apruebe.
+  - Leer la ficha nueva de Finanzas, que no ha revisado.
   - Del 010: leer `/sobre-mi/` entera para ver si el paso a «El proyecto» suena bien y abrir el menú en el móvil.
   - Leer los textos nuevos del 003, los rótulos del 004, las frases de las láminas de Cristal del 005 y los retoques de voz y los dudosos del 007 (las listas están en sus entregas).
   - Mirar en el móvil los esquemas animados y el viaje de la tarjeta de Tiempo de la portada a su página.

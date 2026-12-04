@@ -12,7 +12,7 @@ colorTexto: '#FFFCF5'
 acento: '#EAE2D2'
 capturas:
   - src: /apps/dosier/vence.webp
-    alt: Lo que vence, ordenado por fecha. El cambio de aceite del coche a los 600 kilómetros, la ITV y el documento de identidad en 19 días, la garantía del portátil, el seguro de la moto, la revisión del coche, la garantía del lavavajillas y el seguro del hogar.
+    alt: Lo que vence, ordenado por fecha. El cambio de aceite del coche dentro de 600 kilómetros, la ITV y el documento de identidad en 19 días, la garantía del portátil, el seguro de la moto, la revisión del coche, la garantía del lavavajillas y el seguro del hogar.
     ancho: 720
     alto: 1602
     pie: Lo que vence
@@ -61,7 +61,7 @@ falta:
   - Todavía no está en la Play Store. De momento se baja desde GitHub, mientras Google la revisa.
   - La copia en Google Drive y la ayuda con inteligencia artificial para rellenar las fichas están pensadas, pero no hechas.
   - Solo hay versión para Android.
-punto: Publicada, de código abierto, y la uso a diario. Se baja desde GitHub mientras Google la revisa para la Play Store.
+punto: Está publicada con el código abierto, y la uso a diario. Se baja desde GitHub mientras Google la revisa para la Play Store.
 instalar:
   - Pulsa «Descargar» y baja el fichero que acaba en .apk.
   - Ábrelo en el móvil. La primera vez, Android te pide permiso para instalar aplicaciones desde el navegador o el gestor de ficheros que uses.

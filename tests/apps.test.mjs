@@ -66,6 +66,14 @@ test('en la web, las publicadas llevan a su última versión y las «en camino»
   }
 });
 
+test('el catálogo y «Sobre mí» no dicen que Tiempo sea la única que se puede bajar', () => {
+  assert.ok(hayDist(), SIN_DIST);
+  const porRuta = new Map(paginas().map((p) => [p.ruta, p.html]));
+  assert.doesNotMatch(porRuta.get('/apps/'), /se puede descargar Tiempo\.|Tiempo ya se puede descargar y las demás/);
+  assert.match(porRuta.get('/sobre-mi/'), /href="\/apps\/dosier\/"/);
+  assert.doesNotMatch(porRuta.get('/sobre-mi/'), /Si es de Tiempo, también/);
+});
+
 test('Dosier (antes PersonalOS) está publicada, con descarga y código, y la dirección vieja redirige', () => {
   const dosier = todas.find((a) => a.id === 'dosier').datos;
   assert.equal(dosier.nombre, 'Dosier');

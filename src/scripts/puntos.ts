@@ -91,6 +91,10 @@ export function montarPuntos(
   let tc = 0;
   let tl = 0;
   let nacio = 0;
+  /** Cuándo acabó la entrada (0 si no la hubo). Desde ahí, el vaivén y el empuje del puntero entran poco a poco. */
+  let tf = 0;
+  /** Lo que dura ese despertar, en milisegundos. */
+  const DESPIERTA = 1800;
 
   function medidas() {
     D = Math.min(devicePixelRatio || 1, 2);
@@ -201,14 +205,15 @@ export function montarPuntos(
   }
 
   /** Mueve un grupo de puntos hacia su sitio. `p` va de 0 (logo formado) a 1 (sueltos). */
-  function mueve(grupo: Punto[], t: number, p: number, sc: number, blando: number) {
+  function mueve(grupo: Punto[], t: number, p: number, sc: number, blando: number, despierta: number) {
     const radio = tactil ? 64 : 110;
-    const fuerza = tactil ? 2.2 : 4.6;
+    const fuerza = (tactil ? 2.2 : 4.6) * despierta;
+    const vaiven = 1.1 * despierta;
     const r2 = radio * radio;
     const rigidez = (1 + p * 2.5) * (0.12 + 0.88 * blando);
     for (const a of grupo) {
-      const bx = a.X + Math.sin(t * 0.9 + a.f) * 1.1;
-      const by = a.Y + Math.cos(t * 0.7 + a.f * 1.3) * 1.1;
+      const bx = a.X + Math.sin(t * 0.9 + a.f) * vaiven;
+      const by = a.Y + Math.cos(t * 0.7 + a.f * 1.3) * vaiven;
       const ax = a.sx * W + Math.sin(t * 0.18 + a.f) * 26;
       let ay = (a.sy * H - sc * 0.12 * a.prof + Math.cos(t * 0.15 + a.f) * 26) % H;
       if (ay < 0) ay += H;
@@ -283,6 +288,8 @@ export function montarPuntos(
       lista = true;
       // El logo ya está formado: el muelle sigue con toda su fuerza, sin el arranque blando.
       tl = performance.now() - 3200;
+      // Pero el logo acaba quieto y en su sitio: el vaivén y el puntero se despiertan despacio, sin sacudida.
+      tf = performance.now();
       alFormarse?.();
     }
     return e;
@@ -312,6 +319,7 @@ export function montarPuntos(
     const blando = lista ? suave(Math.min(1, (performance.now() - tl) / 3200)) : 0;
     // Los puntos no aparecen de golpe al cargar la página.
     const nace = suave(Math.min(1, (performance.now() - nacio) / 900));
+    const despierta = tf ? suave(Math.min(1, (performance.now() - tf) / DESPIERTA)) : 1;
 
     cx!.setTransform(D, 0, 0, D, 0, 0);
     cx!.clearRect(0, 0, W, H);
@@ -320,10 +328,10 @@ export function montarPuntos(
     // Pasada la portada, los del logo ni se mueven ni se pintan: solo trabaja el resto.
     // Parado tampoco se pintan: el logo quieto es el de verdad.
     if ((p < 1 || !lista) && !pausado) {
-      mueve(logo, t, p, sc, blando);
+      mueve(logo, t, p, sc, blando, despierta);
       pinta(logo, (0.4 + (0.92 * (1 - p) * (1 - p) - 0.4) * blando) * nace);
     }
-    mueve(resto, t, p, sc, blando);
+    mueve(resto, t, p, sc, blando, despierta);
     pinta(resto, (0.4 + (0.92 + (0.2 - 0.92) * p - 0.4) * blando) * nace);
     cx!.globalAlpha = 1;
   }
@@ -341,7 +349,7 @@ export function montarPuntos(
   };
   const vuelta = (ahora: number) => {
     pedido = requestAnimationFrame(vuelta);
-    const vivo = !lista || ahora - tl < 4000 || ahora - nacio < 1200 || ahora - actividad < 2500;
+    const vivo = !lista || ahora - tl < 4000 || (tf > 0 && ahora - tf < DESPIERTA + 500) || ahora - nacio < 1200 || ahora - actividad < 2500;
     if (!vivo && ahora - ultimo < 30) return;
     ultimo = ahora;
     cuadro(ahora);

@@ -23,7 +23,7 @@ Actualizado: 04-12-2026 (retoque: final de la entrada de los puntos sin salto)
 
 ## Pendiente
 - Del usuario:
-  - Del 011: renombrar la carpeta `PersonalOS` a `Dosier` (antes, cerrar la sesión que sigue abierta dentro), leer la ficha y el texto de Dosier, mirar sus capturas nuevas con fotos y pedir el enlace a la Play Store cuando Google la apruebe.
+  - Del 011: leer la ficha y el texto de Dosier, mirar sus capturas nuevas con fotos y pedir el enlace a la Play Store cuando Google la apruebe.
   - Leer la ficha nueva de Finanzas, que no ha revisado.
   - Del 010: leer `/sobre-mi/` entera para ver si el paso a «El proyecto» suena bien y abrir el menú en el móvil.
   - Leer los textos nuevos del 003, los rótulos del 004, las frases de las láminas de Cristal del 005 y los retoques de voz y los dudosos del 007 (las listas están en sus entregas).

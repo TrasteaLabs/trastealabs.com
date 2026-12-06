@@ -24,8 +24,8 @@ Los nombres de los menús de Cloudflare cambian de vez en cuando. Si alguno no c
 ## Comprobar que salió bien
 
 1. Abre https://trastealabs.com.
-2. Mira que se ve la portada con el símbolo.
-3. Entra en la página de Tiempo y comprueba que el botón de descarga lleva a GitHub.
+2. Mira que se ve la portada.
+3. Entra en la página de una aplicación publicada y comprueba que el botón de descarga lleva a GitHub.
 
 ## Después
 

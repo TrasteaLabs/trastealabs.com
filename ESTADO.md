@@ -21,20 +21,20 @@ Actualizado: 04-12-2026 (retoque: final de la entrada de los puntos sin salto)
 
 - **Ficha nueva de las aplicaciones (03-12-2026).** En vez de «Qué hace» y «Qué no hace», cuatro partes: «Lo que la hace distinta» (dos o tres puntos fuertes, elegidos por Álvaro), «También tiene», «Lo que no hace, a propósito» y «Lo que le falta». Campos `distinta`, `tambien`, `aProposito` y `falta` en `src/content/esquema.mjs`. Hecha en las cuatro. Los puntos fuertes de Tiempo y Cuaderno (esta con cuatro) los eligió Álvaro; los de Finanzas se escribieron a criterio de Claude por encargo suyo y están por leer. Los cuatro de Dosier los eligió Álvaro en el 011.
 
+## Del usuario
+- [sofá] ¿Te valen la ficha de Dosier y su texto en primera persona, que son borradores, y sus seis capturas con fotos? · Me vale / Cambiarlo / Verlo · 011 · 2026-12-04
+- [sofá] ¿Te vale la ficha de Finanzas? Son borradores míos la idea, los puntos fuertes y los textos y datos inventados de las capturas · Me vale / Cambiarla / Verla · 002 y 008 · 2026-11-28
+- [sofá] ¿Te vale la frase nueva de Privacidad? Dice que el navegador recuerda, solo durante la visita, si ya viste la entrada y si paraste el movimiento · Me vale / Cambiarla · recomiendo Me vale · 002 · 2026-11-28
+- [sofá] ¿Te valen los textos de «Cómo se hacen» y del blog? Son los borradores del 003, los rótulos de los dibujos del 004, las frases de las láminas de Cristal del 005 y las frases dudosas del 007 · Me valen / Cambiarlos / Verlos · 003 a 007 · 2026-11-28
+- [sofá] ¿Suena bien en «Sobre mí» el paso a su segunda mitad, «El proyecto»? · Me vale / Cambiarlo / Verlo · 010 · 2026-11-30
+- [sofá] ¿Te valen las capturas nuevas de Tiempo y los textos que las describen para quien no ve (widgets y ajustes)? · Me valen / Cambiarlos / Verlos · 009 · 2026-11-30
+- [sofá] ¿Te valen los títulos para buscadores de la portada y de Tiempo, y que la frase de Tiempo diga «en un widget» teniendo varios? · Me valen / Cambiarlos / Verlos · auditoría · 2026-11-29
+- [sofá] De la auditoría, ¿cambio la imagen al compartir (hoy el icono cuadrado), la galería de Tiempo en filas de tres, el botón del menú que pisa texto en el móvil y la letra tan fina del texto? · Verlo uno a uno / Cambiarlo todo / Dejarlo así · recomiendo Verlo uno a uno · auditoría · 2026-11-29
+- [sofá] ¿Cuento en la web que Finanzas apunta los pagos leyendo el aviso del banco? Hoy esa parte está guardada sin usar y por eso la quité · No / Sí · recomiendo No · 001 · 2026-11-27
+- [oppo] Abre trastealabs.com en el Oppo y mira que van fluidos los puntos de la portada, los dibujos animados de «Cómo se hacen», el viaje de la tarjeta de Tiempo a su página y el menú · Va bien / Algo falla · repaso · 2026-11-28
+- [fuera] ¿Hacemos que www.trastealabs.com lleve a trastealabs.com? Hoy da error, y se pone en Cloudflare con el paso 9 de `docs/publicar.md` · Sí / No · recomiendo Sí · 001 · 2026-11-27
+
 ## Pendiente
-- Del usuario:
-  - Del 011: leer la ficha y el texto de Dosier, mirar sus capturas nuevas con fotos y pedir el enlace a la Play Store cuando Google la apruebe.
-  - Leer la ficha nueva de Finanzas, que no ha revisado.
-  - Del 010: leer `/sobre-mi/` entera para ver si el paso a «El proyecto» suena bien y abrir el menú en el móvil.
-  - Leer los textos nuevos del 003, los rótulos del 004, las frases de las láminas de Cristal del 005 y los retoques de voz y los dudosos del 007 (las listas están en sus entregas).
-  - Mirar en el móvil los esquemas animados y el viaje de la tarjeta de Tiempo de la portada a su página.
-  - Leer la «idea» de Finanzas y la frase nueva de Privacidad, que son borradores del 002.
-  - Decidir si se quiere `www` redirigiendo a la dirección sin `www` (hoy `www.trastealabs.com` no existe y da error).
-  - De la auditoría, lo que es decisión suya: el título nuevo de la portada y el de Tiempo, la imagen al compartir (hoy el icono cuadrado), la galería de Tiempo con cuatro capturas en filas de tres, el botón del menú que pisa texto en el móvil, el peso 300 del texto de lectura y la frase de Tiempo que dice «un widget» teniendo dos.
-  - Mirar en el OPPO que los puntos se ven igual de fluidos.
-  - Decir si Finanzas apunta los pagos leyendo el aviso del banco.
-  - Del 008: mirar si los datos inventados de las capturas le parecen creíbles y leer sus textos (`alt`, `pie` y la frase).
-  - Del 009: mirar las capturas nuevas de Tiempo y leer los dos `alt` nuevos (widgets y ajustes), y avisar cuando quiera retomar Cuaderno para su vuelta de capturas y otro pantallazo.
 - Al sacar una versión nueva de Tiempo: volver a compilar la web (paso en `docs/publicar.md`).
 - Para más adelante: más entradas del blog, créditos, inglés, un vídeo corto de cada aplicación, capturas con datos inventados de Cuaderno, casos de estudio, y llevar a `global.css` los estilos de bloques y de «las otras» que se repiten en las páginas de aplicación y de «detrás».
 

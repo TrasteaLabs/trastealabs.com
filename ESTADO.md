@@ -19,22 +19,13 @@ Actualizado: 04-12-2026 (retoque: final de la entrada de los puntos sin salto)
 - `check` en verde (53 tests): buscadores, colecciones, sin red hacia GitHub, sin peticiones a otros dominios, voz, enlaces, textos aprobados, «detrás», blog y RSS.
 - Cloudflare (Worker `trastealabs`) publica cada push a `main`. «Usar siempre HTTPS» está activado.
 
-- **Ficha nueva de las aplicaciones (03-12-2026).** En vez de «Qué hace» y «Qué no hace», cuatro partes: «Lo que la hace distinta» (dos o tres puntos fuertes, elegidos por Álvaro), «También tiene», «Lo que no hace, a propósito» y «Lo que le falta». Campos `distinta`, `tambien`, `aProposito` y `falta` en `src/content/esquema.mjs`. Hecha en las cuatro. Los puntos fuertes de Tiempo y Cuaderno (esta con cuatro) los eligió Álvaro; los de Finanzas se escribieron a criterio de Claude por encargo suyo y están por leer. Los cuatro de Dosier los eligió Álvaro en el 011.
+- **Ficha nueva de las aplicaciones (03-12-2026).** En vez de «Qué hace» y «Qué no hace», cuatro partes: «Lo que la hace distinta» (dos o tres puntos fuertes, elegidos por Álvaro), «También tiene», «Lo que no hace, a propósito» y «Lo que le falta». Campos `distinta`, `tambien`, `aProposito` y `falta` en `src/content/esquema.mjs`. Hecha en las cuatro. Los puntos fuertes de Tiempo y Cuaderno (esta con cuatro) los eligió Álvaro; los de Finanzas se escribieron a criterio de Claude por encargo suyo y Álvaro los dio por buenos el 06-12, igual que la ficha de Dosier. Los cuatro de Dosier los eligió Álvaro en el 011.
 
 ## Del usuario
-- [sofá] ¿Te valen la ficha de Dosier y su texto en primera persona, que son borradores, y sus seis capturas con fotos? · Me vale / Cambiarlo / Verlo · 011 · 2026-12-04
-- [sofá] ¿Te vale la ficha de Finanzas? Son borradores míos la idea, los puntos fuertes y los textos y datos inventados de las capturas · Me vale / Cambiarla / Verla · 002 y 008 · 2026-11-28
-- [sofá] ¿Te vale la frase nueva de Privacidad? Dice que el navegador recuerda, solo durante la visita, si ya viste la entrada y si paraste el movimiento · Me vale / Cambiarla · recomiendo Me vale · 002 · 2026-11-28
-- [sofá] ¿Te valen los textos de «Cómo se hacen» y del blog? Son los borradores del 003, los rótulos de los dibujos del 004, las frases de las láminas de Cristal del 005 y las frases dudosas del 007 · Me valen / Cambiarlos / Verlos · 003 a 007 · 2026-11-28
-- [sofá] ¿Suena bien en «Sobre mí» el paso a su segunda mitad, «El proyecto»? · Me vale / Cambiarlo / Verlo · 010 · 2026-11-30
-- [sofá] ¿Te valen las capturas nuevas de Tiempo y los textos que las describen para quien no ve (widgets y ajustes)? · Me valen / Cambiarlos / Verlos · 009 · 2026-11-30
-- [sofá] ¿Te valen los títulos para buscadores de la portada y de Tiempo, y que la frase de Tiempo diga «en un widget» teniendo varios? · Me valen / Cambiarlos / Verlos · auditoría · 2026-11-29
-- [sofá] De la auditoría, ¿cambio la imagen al compartir (hoy el icono cuadrado), la galería de Tiempo en filas de tres, el botón del menú que pisa texto en el móvil y la letra tan fina del texto? · Verlo uno a uno / Cambiarlo todo / Dejarlo así · recomiendo Verlo uno a uno · auditoría · 2026-11-29
-- [sofá] ¿Cuento en la web que Finanzas apunta los pagos leyendo el aviso del banco? Hoy esa parte está guardada sin usar y por eso la quité · No / Sí · recomiendo No · 001 · 2026-11-27
-- [oppo] Abre trastealabs.com en el Oppo y mira que van fluidos los puntos de la portada, los dibujos animados de «Cómo se hacen», el viaje de la tarjeta de Tiempo a su página y el menú · Va bien / Algo falla · repaso · 2026-11-28
 - [fuera] ¿Hacemos que www.trastealabs.com lleve a trastealabs.com? Hoy da error, y se pone en Cloudflare con el paso 9 de `docs/publicar.md` · Sí / No · recomiendo Sí · 001 · 2026-11-27
 
 ## Pendiente
+- Encargo por hacer, de la auditoría (sí de Álvaro a los cuatro el 2026-12-06): imagen al compartir (hoy el icono cuadrado), galería de Tiempo en filas de tres, botón del menú que pisa texto en el móvil y letra tan fina del texto. Se lanza con «quiero…».
 - Al sacar una versión nueva de Tiempo: volver a compilar la web (paso en `docs/publicar.md`).
 - Para más adelante: más entradas del blog, créditos, inglés, un vídeo corto de cada aplicación, capturas con datos inventados de Cuaderno, casos de estudio, y llevar a `global.css` los estilos de bloques y de «las otras» que se repiten en las páginas de aplicación y de «detrás».
 

@@ -22,7 +22,7 @@ Actualizado: 04-12-2026 (retoque: final de la entrada de los puntos sin salto)
 - **Ficha nueva de las aplicaciones (03-12-2026).** En vez de «Qué hace» y «Qué no hace», cuatro partes: «Lo que la hace distinta» (dos o tres puntos fuertes, elegidos por Álvaro), «También tiene», «Lo que no hace, a propósito» y «Lo que le falta». Campos `distinta`, `tambien`, `aProposito` y `falta` en `src/content/esquema.mjs`. Hecha en las cuatro. Los puntos fuertes de Tiempo y Cuaderno (esta con cuatro) los eligió Álvaro; los de Finanzas se escribieron a criterio de Claude por encargo suyo y Álvaro los dio por buenos el 06-12, igual que la ficha de Dosier. Los cuatro de Dosier los eligió Álvaro en el 011.
 
 ## Del usuario
-- [fuera] ¿Hacemos que www.trastealabs.com lleve a trastealabs.com? Hoy da error, y se pone en Cloudflare con el paso 9 de `docs/publicar.md` · Sí / No · recomiendo Sí · 001 · 2026-11-27
+- [fuera] En Cloudflare, en el Worker de la web › Configuración › Dominios y rutas, añade `www.trastealabs.com` y haz que redirija a `trastealabs.com` (paso 9 de `docs/publicar.md`) · 001 · 2026-12-14
 
 ## Pendiente
 - Encargo por hacer, de la auditoría (sí de Álvaro a los cuatro el 2026-12-06): imagen al compartir (hoy el icono cuadrado), galería de Tiempo en filas de tres, botón del menú que pisa texto en el móvil y letra tan fina del texto. Se lanza con «quiero…».

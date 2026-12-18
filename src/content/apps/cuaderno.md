@@ -42,19 +42,19 @@ distinta:
   - titulo: Todo con su fuente
     texto: Lo que cuenta sobre vacunas, sueño, alimentación y desarrollo sale de fuentes oficiales de salud, como la Asociación Española de Pediatría, el Ministerio de Sanidad o la OMS. Dentro de la aplicación están todas las fuentes y los estudios que hay detrás, con la fecha en que se revisó cada uno.
   - titulo: El sueño, a su ritmo
-    texto: Sigue los patrones de sueño de tu bebé y te ayuda a entenderlos, sin compararlo con otros bebés ni con nada que no tenga evidencia científica. Trae guías del sueño según su edad y unas estadísticas que en otras aplicaciones pueden ser de pago, para que tenga una rutina adaptada a su ritmo, porque cada bebé tiene el suyo.
+    texto: Sigue los patrones de sueño de tu bebé y te ayuda a entenderlos, sin compararlo con otros bebés ni con nada que no tenga evidencia científica. Trae guías del sueño según su edad y unas estadísticas que en otras aplicaciones pueden ser de pago, para que tenga una rutina adaptada a su ritmo, porque cada bebé tiene el suyo. Te dice cuándo puede tocar la próxima siesta según lo que suele aguantar despierto a esa hora, y si no hay datos suficientes para saberlo, no se lo inventa.
   - titulo: Sus recuerdos, de muchas maneras
     texto: Guarda lo que quieres recordar con fotos, vídeos y audios, como la foto de cada mes, sus primeras palabras o una carta para cuando sea mayor. Y con todo eso puedes hacer un álbum en PDF.
   - titulo: Muy privada
     texto: No hay registro ni análisis de datos, y todo se queda en tu móvil. Si quieres una copia de seguridad, se guarda en tu Google Drive como un archivo cifrado con una contraseña que eliges tú.
 tambien:
   - El día a día apuntado, con las tomas y las comidas.
-  - Un widget del sueño para el móvil.
+  - Un widget del sueño para el móvil, que se pone al día con lo que apunta el otro móvil aunque la aplicación esté cerrada.
   - Las citas, las vacunas y las medicinas, con su aviso.
   - Los papeles y los datos que te piden en un mostrador, como la tarjeta sanitaria.
   - El peso y la talla sobre las curvas de la OMS.
   - Un resumen de lo apuntado para enseñárselo al pediatra en la revisión.
-  - Dos móviles de la misma familia se ponen al día a través de una carpeta cifrada en vuestro Google Drive.
+  - Dos móviles de la misma familia se ponen al día a través de una carpeta cifrada en vuestro Google Drive. Si se corta la red, lo vuelve a intentar sola, y lo apuntado llega antes que las fotos y los vídeos grandes.
   - El calendario de vacunas y las ayudas de cada comunidad autónoma de España, y las del Estado.
   - No da por hecho si tu bebé es niña o niño, y puedes llevar a varios hijos en el mismo cuaderno.
   - Un asistente para preguntarle al cuaderno, apagado hasta que lo enciendes con tu propia clave de inteligencia artificial.

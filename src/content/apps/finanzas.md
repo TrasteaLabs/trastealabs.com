@@ -32,6 +32,9 @@ capturas:
     alto: 1603
     pie: Patrimonio
 notaCapturas: Los datos de estas capturas son inventados, no son de nadie.
+codigo: https://github.com/TrasteaLabs/finanzas
+privacidad: https://github.com/TrasteaLabs/finanzas/blob/main/PRIVACY.md
+licencia: GPL-3.0
 distinta:
   - titulo: Todo el dinero de casa, junto
     texto: Las cuentas, los ahorros, los préstamos y lo que vale la casa en un solo sitio, para ver de un vistazo cuánto tienes y cómo ha ido cambiando.
@@ -42,18 +45,22 @@ distinta:
 tambien:
   - El gasto del mes y del año por categorías, con lo que se aleja de lo normal.
   - Los préstamos, con lo que queda por pagar.
+  - El valor de la casa se pone al día solo cada trimestre, con el índice de precios de vivienda del INE de tu comunidad.
   - Una web para el ordenador y una aplicación para el móvil Android.
   - Dos widgets para el móvil.
-  - Lee los movimientos del banco con tu permiso, a través de un servicio de banca abierta. Esa parte está todavía en prueba.
+  - Trae cada mañana los movimientos del banco con tu permiso, a través de un servicio de banca abierta. Vale cualquier banco de su lista, y dos personas de casa pueden conectar cada una el suyo.
+  - Si el ordenador de casa no contesta, la web y el móvil enseñan lo último que vieron y te dicen de cuándo es.
+  - Un asistente para preguntarle a Claude por tus cuentas desde su aplicación de escritorio. Solo lee y propone, no puede cambiar nada.
 aProposito:
   - No guarda tus datos en servidores de nadie. Todo está en un ordenador de casa.
   - No tiene anuncios ni analíticas.
 falta:
   - Necesita un ordenador en casa que haga de servidor, así que no es algo que se instale y ya está.
-  - De momento solo la he conectado a mi banco.
-  - El asistente con inteligencia artificial es lo siguiente, y todavía no está.
-  - No se puede descargar y no hay versión para iPhone.
-punto: En uso en casa. La parte del servidor, la web y la aplicación del móvil funcionan, y lo siguiente es el asistente.
+  - No hay nada que descargar y usar. El servidor se monta con Docker y la aplicación del móvil se compila en tu ordenador, con una guía paso a paso en GitHub.
+  - Los extractos que se suben a mano solo los entiende de BBVA y MyInvestor, además del formato Norma 43.
+  - No hay versión para iPhone.
+  - Lo siguiente es llevar los gastos compartidos con otra persona, como una cuenta a medias.
+punto: En uso en casa a diario, con el servidor, la web y la aplicación del móvil. Su código ya es público, para quien quiera montársela en su propio ordenador.
 ---
 
 Finanzas nace de mi manera de entender cómo quiero ver repartido el dinero de casa, el mío, el de mi pareja y ahora el de mi hija. No tengo muchas cuentas, unas tres en mi banco, un fondo de inversión y una cuenta de ahorro, pero están en sitios distintos y yo quería verlo todo junto, con ayuda para analizar el gasto y hecho a mi medida.

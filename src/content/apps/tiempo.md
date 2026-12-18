@@ -68,7 +68,7 @@ distinta:
 pesoAprox: menos de 10 MB
 tambien:
   - El tiempo de donde estás y de los sitios que quieras guardar.
-  - Dos widgets para el escritorio, uno pequeño y otro grande.
+  - Tres widgets para el escritorio, de distintos tamaños.
   - Los avisos oficiales de AEMET, explicados en claro.
   - La calidad del aire y el polen.
   - El fondo cambia con el tiempo que hace y con la hora.

@@ -22,6 +22,8 @@ Intento aplicar lo que he aprendido en casi seis años de consultor financiero e
 
 Mi parte es la idea y las decisiones. Yo no le digo cómo programarla ni cómo ordenar el código. Le digo qué quiero que haga la aplicación, qué me gusta y qué no, y apruebo el plan una sola vez. Lo demás lo decide Becario, lo deja apuntado y lo veo al final, con la aplicación ya funcionando.
 
-Cada encargo termina con una entrega de una página, y lo que sale mal se apunta para no repetirlo. El manual de lecciones ya pasa de ochenta, como que en Windows hay que editar los ficheros de una manera concreta para no estropearlos o que una prueba que depende de la fecha tiene que fijar el reloj, porque si no falla al día siguiente.
+Cada encargo termina con una entrega de una página, y lo que sale mal se apunta para no repetirlo. El manual de lecciones ya pasa de cien, como que en Windows hay que editar los ficheros de una manera concreta para no estropearlos o que una prueba que depende de la fecha tiene que fijar el reloj, porque si no falla al día siguiente.
 
 Y como esto cambia cada semana, una tarea programada revisa cada pocos días lo nuevo de Anthropic y me deja propuestas para poner la casa al día. Solo entra lo que yo apruebo.
+
+Con tantos proyectos a la vez, lo que espera por mí se acaba repartiendo entre muchos sitios. Para eso está la Bandeja. Le pregunto «¿qué me toca?» y junta en un solo sitio lo pendiente de todos los proyectos, como una prueba en el móvil o una decisión que solo puedo tomar yo, y me lo pregunta con botones. Cada respuesta vuelve sola a su proyecto.

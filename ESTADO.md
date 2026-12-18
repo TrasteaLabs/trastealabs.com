@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 04-12-2026 (retoque: final de la entrada de los puntos sin salto)
+Actualizado: 18-12-2026 (puesta al día con lo nuevo de cada proyecto y de Becario)
 
 ## Encargo en curso
 011-dosier · fase: entregado
@@ -20,6 +20,8 @@ Actualizado: 04-12-2026 (retoque: final de la entrada de los puntos sin salto)
 - Cloudflare (Worker `trastealabs`) publica cada push a `main`. «Usar siempre HTTPS» está activado.
 
 - **Ficha nueva de las aplicaciones (03-12-2026).** En vez de «Qué hace» y «Qué no hace», cuatro partes: «Lo que la hace distinta» (dos o tres puntos fuertes, elegidos por Álvaro), «También tiene», «Lo que no hace, a propósito» y «Lo que le falta». Campos `distinta`, `tambien`, `aProposito` y `falta` en `src/content/esquema.mjs`. Hecha en las cuatro. Los puntos fuertes de Tiempo y Cuaderno (esta con cuatro) los eligió Álvaro; los de Finanzas se escribieron a criterio de Claude por encargo suyo y Álvaro los dio por buenos el 06-12, igual que la ficha de Dosier. Los cuatro de Dosier los eligió Álvaro en el 011.
+
+- **Puesta al día del 18-12-2026.** Finanzas enseña su código abierto (GitHub, GPL-3.0, privacidad), cualquier banco, la vivienda con el INE, lo que ve sin servidor y el asistente; sigue «en camino» porque no hay descarga. Cuaderno cuenta la sincronización que reintenta sola, el widget al día con la app cerrada y la próxima siesta (2.21.0). Tiempo, tres widgets. Becario cuenta la Bandeja y pasa de cien lecciones. Cristal va por la 1.7 (28 decisiones). «Sobre mí» nombra Finanzas entre lo público.
 
 ## Del usuario
 - [fuera] En Cloudflare, en el Worker de la web › Configuración › Dominios y rutas, añade `www.trastealabs.com` y haz que redirija a `trastealabs.com` (paso 9 de `docs/publicar.md`) · 001 · 2026-12-14

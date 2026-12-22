@@ -44,8 +44,8 @@ creditosFotos:
 distinta:
   - titulo: Everything linked
     texto: Each paper is tied to its item or its vehicle, and you can see it from both sides. From the dishwasher’s page you get to its invoice and its warranty, and from the invoice you go back to the dishwasher.
-  - titulo: What expires, with a warning
-    texto: Warranties, the ITV (the vehicle inspection required in Spain), insurance and papers that expire show up on the start screen. And if you turn on notifications, your phone reminds you before the date goes by.
+  - titulo: A warning before things expire
+    texto: Warranties, insurance, the ITV (Spain’s required vehicle inspection) and any papers with an expiration date show up on the start screen. And if you turn on notifications, your phone reminds you before the date goes by.
   - titulo: Vehicles in depth
     texto: Each car or motorcycle has its history of maintenance and breakdowns, its mileage over time and the dates for the ITV, the insurance and the road tax.
   - titulo: Private and offline
@@ -64,17 +64,17 @@ falta:
   - It isn’t on the Play Store yet. For now you download it from GitHub, while Google reviews it.
   - Backup to Google Drive and help from AI for filling in the details are planned, but not done.
   - There’s only an Android version.
-punto: It’s released with its code open, and I use it every day. You download it from GitHub while Google reviews it for the Play Store.
+punto: It’s released and open source, and I use it every day. You download it from GitHub while Google reviews it for the Play Store.
 instalar:
   - Press “Download” and you’ll get the file, which ends in .apk.
   - Open it on your phone. The first time, Android asks you for permission to install apps from the browser or file manager you’re using.
-  - Android will warn you that it doesn’t recognize the app, because it doesn’t come from the Play Store. If Google Play Protect says it doesn’t recognize this developer, tap “More details” and then “Install anyway”.
+  - Android will warn you that it doesn’t recognize the app, because it doesn’t come from the Play Store. If Google Play Protect says it doesn’t recognize this developer, tap “More details” and then “Install anyway.”
   - If you’d rather check what you’re installing first, the code is open and every version has its SHA-256 fingerprint on GitHub.
   - After that you don’t need to come back here. When you open Ajustes (settings), the app checks for a new version and installs it when you ask it to, under Actualizaciones (updates). In the same place you can also ask for the betas, which come out earlier and may have bugs.
 ---
 
-Dosier is an idea I started out very strong with and then left parked for a while. The first version was very ambitious, like having an operating system for my whole house that revolved around me, with all the information from my day-to-day in one place.
+I started Dosier at full speed and then set it aside for a while. The first version was very ambitious, like having an operating system for my whole house that revolved around me, with all the information from my day-to-day in one place.
 
-Over time I saw that I had to reshape it, and in the end it has become a filing cabinet. It keeps what I have at home, the vehicles and each person’s papers, each thing tied to what it belongs with. It’s for when I’m out and need to know what model the TV, the soundbar, the microwave or the dishwasher is, or what they told me at that doctor’s appointment that was important.
+Over time I saw that I had to reshape it, and in the end it has become a filing cabinet. It keeps what I have at home, the vehicles and each person’s papers, each thing tied to what it belongs with. It’s for when I’m out and need to know what model the TV, the soundbar, the microwave or the dishwasher is, or the important thing they told me at that doctor’s appointment.
 
 Now it’s released and I use it every day. You download it from GitHub and the code is open, under a GPL-3.0 license. It isn’t on the Play Store for now, because Google is still reviewing it. It has a way to go, and I’d rather describe it as it is.

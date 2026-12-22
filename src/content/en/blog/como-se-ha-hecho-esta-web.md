@@ -26,11 +26,11 @@ It was built and published the same afternoon, on November 27. It worked, and on
 
 The next morning I started over, with a clearer idea. I wanted a clean site with an off-white background and something alive behind it. Instead of asking for the whole site, I asked for a test of the home page in a single file and kept adjusting it until I was convinced.
 
-Some things got left behind along the way. I turned down two flashier tests because they were hard to read, and a portfolio has to be understood. I tried having the apps stay pinned on the screen while you scroll, and that didn’t work either. And there was the loading counter that broke up into dots when it reached 100 and joined the logo, which sounded good in my head and didn’t convince me on the screen.
+Some things got left behind along the way. I turned down two flashier tests because they were hard to read, and a portfolio has to be easy to follow. I tried having the apps stay pinned on the screen while you scroll, and that didn’t work either. And there was the loading counter that broke up into dots when it reached 100 and joined the logo, which sounded good in my head and didn’t work for me on the screen.
 
 <div data-dibujo="antes-despues"></div>
 
-The home page that stayed is the one you see now. The logo is drawn with thousands of dots that move away from the pointer, and when you scroll down it dissolves and only a very faint trace is left in the background. The 3D symbol was removed completely, along with its library.
+The home page I kept is the one you see now. The logo is drawn with thousands of dots that move away from the pointer, and when you scroll down it dissolves and only a very faint trace is left in the background. The 3D symbol was removed completely, along with its library.
 
 ## What I was sure about from the start
 
@@ -38,13 +38,13 @@ There are things I decided at the beginning that the redesign hasn’t changed. 
 
 You also have to be able to read it any way you like. It works without JavaScript, and with “reduce motion” turned on there’s no counter and no dots moving. There’s a button to stop the motion, in the menu and in the footer, because the dots never stop, and anything that moves on its own for more than five seconds has to have a way to be stopped.
 
-So that it doesn’t depend on me remembering, a check runs before publishing. It makes sure that no file asks another domain for anything, that the texts don’t have the tics that give a machine away, and that the texts I chose one by one are still word for word as I left them.
+So that it doesn’t depend on me remembering, a check runs before publishing. It makes sure that no file asks another domain for anything, that the writing doesn’t have the tics that give a machine away, and that the lines I chose one by one are still word for word as I left them.
 
 ## How the work was done
 
 It was all done with [Becario](/en/how-theyre-made/becario/), my way of working with Claude. I say what I want, a one-page plan gets written, I approve it, and another session builds it in parts, tests it in the browser and goes through a review before publishing it. The site is on its third plan, and this is the one that brought the blog.
 
-The review of the redesign caught a bug I wouldn’t have seen. When you pressed “Stop the motion”, the logo made of dots stayed stuck behind the text. Now, when you stop it, the real logo comes back and the dots stay still in the background.
+The review of the redesign caught a bug I wouldn’t have seen. When you pressed “Stop the motion,” the logo made of dots stayed stuck behind the text. Now, when you stop it, the real logo comes back and the dots stay still in the background.
 
 ## What didn’t work the first time
 

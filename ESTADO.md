@@ -3,7 +3,7 @@
 Actualizado: 22-12-2026 (encargo 012, la web en inglés)
 
 ## Encargo en curso
-012-ingles · fase: construcción (bloque 7 de 7)
+012-ingles · fase: revisión
 
 Último entregado: 011 (`docs/encargos/011-dosier/entrega.md`). PersonalOS se llama ahora Dosier y sale publicada, con descarga, ficha nueva, seis capturas en Cristal y `/apps/personalos/` redirigiendo a `/apps/dosier/`. El catálogo y «Sobre mí» cuentan que Tiempo, Cuaderno y Dosier se pueden bajar. Antes, el 010, menú de cuatro entradas, «Cómo se hacen» y «El proyecto» dentro de «Sobre mí». El 009, solo Tiempo, como aprobó Álvaro el 30-11-2026. Las capturas de Tiempo están al día con la 1.1.0 y el pantallazo de Reddit está repetido. Cuaderno ya no está aparcado. Su ficha está publicada, con descarga y capturas de la demo. La captura de los widgets de Finanzas se quitó el 29-11-2026 a petición de Álvaro.
 

@@ -39,7 +39,7 @@ distinta:
   - titulo: Several forecast models, for free
     texto: It combines several forecast models and, by comparing what each one says, tells you how much you can trust the forecast for each day. No payments or subscriptions.
   - titulo: Very light
-    texto: It takes up {peso}. It carries nothing it doesn’t need, and the widgets show the last thing that was downloaded without asking for anything on their own, so they don’t use extra battery.
+    texto: It takes up {peso}. It carries nothing it doesn’t need, and the widgets show the last forecast the app downloaded and never go online on their own, so they don’t use extra battery.
 pesoAprox: less than 10 MB
 tambien:
   - The weather where you are and in the places you want to save.
@@ -59,7 +59,7 @@ punto: It’s the first app I’ve released, and new changes come out first as a
 instalar:
   - Press “Download” and you’ll get the file, which ends in .apk.
   - Open it on your phone. The first time, Android asks you for permission to install apps from the browser or file manager you’re using.
-  - Android will warn you that it doesn’t recognize the app, because it doesn’t come from the Play Store and Google doesn’t have the developer registered yet. If Google Play Protect says “App blocked to protect your device”, tap “More details” and then “Install anyway”. It may come up again with each update.
+  - Android will warn you that it doesn’t recognize the app, because it doesn’t come from the Play Store and I’m not registered with Google as a developer yet. If Google Play Protect says “App blocked to protect your device,” tap “More details” and then “Install anyway.” It may come up again with each update.
   - If you’d rather check what you’re installing first, the code is open and every version has its SHA-256 fingerprint on GitHub.
   - After that you don’t need to come back here. The app lets you know about new versions on its own.
 fuentes:
@@ -70,6 +70,6 @@ fuentes:
   NASA: The map of the Moon, from the CGI Moon Kit, made with data from the LRO spacecraft. It’s in the public domain.
 ---
 
-Tiempo puts the full forecast, the temperature and the rain in one place, but the first thing you see is a summary of the day. The app writes it itself with its own rules or, if you add the key from your AI provider, you get a proper weather report every day. In the morning it arrives as a notification with what I consider essential, which is the low and the high, whether it’s going to rain and at what time, and whether there’s anything worth pointing out. That way you check it quickly and don’t have to go hour by hour.
+Tiempo puts the full forecast, the temperature and the rain in one place, but the first thing you see is a summary of the day. The app writes it itself with its own rules or, if you add the key from your AI provider, AI writes you a weather report every day. In the morning it arrives as a notification with what I consider essential, which is the low and the high, whether it’s going to rain and at what time, and whether there’s anything worth pointing out. That way you check it quickly and don’t have to go hour by hour.
 
-It doesn’t collect any of your data and the code is open, in case you want to see how it works or change it to your liking.
+It doesn’t collect any of your data and the code is open, in case you want to see how it works or make your own changes.

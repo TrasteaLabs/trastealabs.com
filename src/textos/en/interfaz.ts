@@ -186,7 +186,7 @@ export const sobreMi = {
   proyecto: 'The project',
   proyectoTitular: 'What I’ve set out to do with all this',
   proyectoEntrada:
-    'Trastea Labs is an experiment. I want to see how far AI can go with me, and how good it is today at turning one person’s idea into a finished product. This is what I’m sure about.',
+    'Trastea Labs is an experiment. I want to see how far I can get with AI, and how good it is today at turning one person’s idea into a finished product. Here’s what I’m sure of.',
   ancla: 'project',
 };
 

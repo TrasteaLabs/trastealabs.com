@@ -1,5 +1,5 @@
 // Los textos de los dibujos en inglés, con la misma forma que ../es/esquemas.ts.
-// huella: a31da425bd8a
+// huella: aa2e0bfb132e
 
 const coma = (n: number) => n.toFixed(1);
 

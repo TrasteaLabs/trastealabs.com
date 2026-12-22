@@ -40,15 +40,18 @@ if (matchMedia('(pointer: coarse)').matches)
 
 // --- El idioma ---
 // Al elegir con el botón, el navegador lo recuerda. Esa elección manda sobre el idioma del navegador.
-document.querySelectorAll<HTMLElement>('[data-idioma]').forEach((a) =>
-  a.addEventListener('click', () => {
+document.querySelectorAll<HTMLElement>('[data-idioma]').forEach((a) => {
+  const elige = () => {
     try {
       localStorage.setItem('idioma', a.dataset.idioma ?? '');
     } catch {
       // Sin almacenamiento, el enlace lleva igual a la otra página.
     }
-  }),
-);
+  };
+  a.addEventListener('click', elige);
+  // El botón central lo abre en otra pestaña y no cuenta como «click».
+  a.addEventListener('auxclick', (e) => e.button === 1 && elige());
+});
 // Si la página no está en el idioma de quien la lee, se le ofrece la otra (AvisoIdioma.astro). Nunca se le lleva sola.
 const aviso = document.querySelector<HTMLElement>('[data-aviso-idioma]');
 if (aviso) {

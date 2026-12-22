@@ -119,7 +119,7 @@ export const esquemaBlog = z.object({
 // Cada fichero lleva solo lo que se lee. Lo demás (colores, orden, estado, capturas, enlaces) se hereda del español en
 // src/content/unir.mjs, y un campo que no sea de texto aquí no pasa el esquema. `huella` dice de qué español salió la
 // traducción (tools/huellas.mjs).
-const huella = z.string().regex(/^[0-9a-f]{12}$/, 'la huella la pone «node tools/huellas.mjs --al-dia»');
+const huella = z.string().regex(/^[0-9a-f]{12}$/, 'la huella la pone «node tools/huellas.mjs --al-dia <fichero>»');
 /** Por el nombre de su fichero, sin carpeta ni extensión: `hoy` es /apps/cuaderno/hoy.webp. */
 const textosCapturas = z.record(z.string(), z.strictObject({ alt: z.string().min(1), pie: z.string().optional() }));
 

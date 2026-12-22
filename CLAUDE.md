@@ -13,7 +13,7 @@ Se lleva con **Becario** (plugin `becario@alvaro`): lo nuevo o grande empieza co
 - La versión y el tamaño de Tiempo se leen de la API de GitHub al compilar (`src/lib/github.ts`). `TRASTEA_GITHUB_API` cambia la dirección (los tests la apuntan a una que no existe).
 - `node tools/huellas.mjs` → mira que cada texto inglés esté al día con su español (el `check` también lo hace). Con `--al-dia [ficheros]` se marca como repasado, y solo después de haber repasado el inglés.
 - `node tools/capturas.mjs` → la versión de 360 px de cada captura. Al añadir o cambiar capturas, que van siempre en WebP.
-- `node tools/compartir.mjs` → las imágenes que salen al compartir un enlace (`public/compartir/`, y en inglés `public/compartir/en/`), con el Chrome del ordenador. Al añadir una aplicación o cambiar su lema o sus dos primeras capturas.
+- `node tools/compartir.mjs` → las imágenes que salen al compartir un enlace (`public/compartir/`, y en inglés `public/compartir/en/`), con el Chrome del ordenador. Al añadir una aplicación o cambiar su lema, en cualquiera de los dos idiomas, o sus dos primeras capturas. Nada avisa si se olvida.
 - Medir: `../Estudio/tools/despiece` (procedimiento en `../Estudio/web/despiece.md`) y Lighthouse en móvil simulado, contra la compilada.
 - Ver la elección de idioma: `web-cloudflare` de `.claude/launch.json` (http://localhost:4323, sobre la compilada). `npm run preview` no pasa por el Worker.
 - Publicar: cada push a `main` publica la web en https://trastealabs.com (Cloudflare conectado desde el 27-11-2026; detalles en `docs/publicar.md`).

@@ -1,5 +1,5 @@
 // Los textos de la interfaz en inglés, con la misma forma que ../es/interfaz.ts.
-// huella: 019fd242be0d
+// huella: ca67872a4274
 
 const number = (n: number, decimals = 0) =>
   n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });

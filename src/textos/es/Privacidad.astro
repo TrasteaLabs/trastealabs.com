@@ -1,6 +1,6 @@
 ---
 // La página de privacidad. La política de cada aplicación sale de su ficha, así una nueva aparece aquí sola.
-// Al cambiar algo aquí, repasa ../en/Privacidad.astro y después `node tools/huellas.mjs --al-dia`.
+// Al cambiar algo aquí, repasa ../en/Privacidad.astro y después `node tools/huellas.mjs --al-dia src/textos/es/Privacidad.astro`.
 import { contacto } from '../../lib/sitio';
 import type { App } from '../../lib/apps';
 
@@ -23,8 +23,8 @@ const union = (i: number) => (i === 0 ? '' : i === apps.length - 1 ? ' y ' : ', 
   para enseñarte la web en ese la próxima vez.
 </p>
 <p>
-  Al abrir la portada, la web mira el idioma que dice tu navegador para enseñártela en el tuyo, en español o en inglés. No
-  mira desde qué país te conectas, y no lo guarda.
+  La web mira el idioma que dice tu navegador para enseñarte la portada en el tuyo, en español o en inglés, y para avisarte
+  si otra página también está en él. No mira desde qué país te conectas, y no lo guarda.
 </p>
 <p>
   La sirve Cloudflare. Como pasa con cualquier web, su servidor recibe la dirección de tu conexión para poder mandarte

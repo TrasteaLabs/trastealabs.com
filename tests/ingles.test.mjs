@@ -93,6 +93,24 @@ test('en /en/ no se cuela texto español ni enlaces a páginas españolas', () =
   assert.deepEqual(fallos, []);
 });
 
+// Lo que se escribe igual en los dos idiomas: nombres propios, cifras y etiquetas técnicas.
+const IGUALES = new Set(
+  (
+    'Blog|GitHub|Trastea Labs|Tiempo|Cuaderno|Dosier|Finanzas|Becario|Cristal|Consumo|Plugin|plugins|GPL-3.0|Open-Meteo|AEMET|Copernicus|' +
+    'GeoNames|NASA|Opus|Fable|Sonnet|Aa|#ebebe7|light|no-referrer|website|article|image/jpeg|en_US|es_ES|summary_large_image'
+  ).split('|'),
+);
+
+test('ningún texto corto se queda igual que en la página española', () => {
+  assert.ok(hayDist(), SIN_DIST);
+  const iguales = new Set();
+  for (const p of paginas().filter((x) => enIngles(x) && !es404(x))) {
+    const es = new Set(todoElTexto(pagina(gemela(p.ruta))));
+    for (const t of todoElTexto(p.html)) if (es.has(t) && /\p{L}{2}/u.test(t) && !/^[{\d]|https?:|@|width=/.test(t) && !IGUALES.has(t.replace(' · Trastea Labs', ''))) iguales.add(t);
+  }
+  assert.deepEqual([...iguales], []);
+});
+
 test('en las españolas, los enlaces internos siguen en español', () => {
   assert.ok(hayDist(), SIN_DIST);
   for (const p of paginas().filter((x) => !enIngles(x)))

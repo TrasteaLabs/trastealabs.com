@@ -1,5 +1,5 @@
 // Los textos de los dibujos de «Cómo se hacen» y del blog (src/components/esquemas/) en español.
-// Al cambiar algo aquí, repasa ../en/esquemas.ts y después `node tools/huellas.mjs --al-dia`.
+// Al cambiar algo aquí, repasa ../en/esquemas.ts y después `node tools/huellas.mjs --al-dia src/textos/es/esquemas.ts`.
 
 const coma = (n: number) => n.toFixed(1).replace('.', ',');
 

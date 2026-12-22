@@ -92,13 +92,17 @@ const enEl = (i: (typeof IDIOMAS)[number]) => new URL(enIdioma(Astro.url.pathnam
         const c = raiz.classList;
         // Quien eligió idioma con el botón entra por la portada en el suyo, diga lo que diga su navegador. Solo en las
         // portadas. Al volver atrás se respeta la página a la que se vuelve, salvo que el Worker la haya cambiado.
-        // Ir de una portada a la otra es «same-origin», así que el Worker no vuelve a redirigir y no hay bucle.
+        // Ir de una portada a la otra es «same-origin», así que el Worker no vuelve a redirigir. Por si algún navegador
+        // no lo dijera, solo se salta una vez seguida: `window.name` lo recuerda en esa pestaña hasta que se llega.
         if (raiz.hasAttribute('data-portada')) {
           try {
             const elegido = localStorage.getItem('idioma');
             const viaje = performance.getEntriesByType('navigation')[0];
             const vuelve = viaje && viaje.type === 'back_forward' && !viaje.redirectCount;
-            if ((elegido === 'es' || elegido === 'en') && elegido !== raiz.lang && !vuelve) {
+            const yaHaSaltado = window.name === 'salto-idioma';
+            if (yaHaSaltado) window.name = '';
+            if ((elegido === 'es' || elegido === 'en') && elegido !== raiz.lang && !vuelve && !yaHaSaltado) {
+              if (!window.name) window.name = 'salto-idioma';
               location.replace((elegido === 'en' ? '/en/' : '/') + location.search + location.hash);
               return;
             }

@@ -1,5 +1,5 @@
 // Los textos de la interfaz en español. Los de la portada los eligió Álvaro uno a uno y no se reescriben.
-// Al cambiar algo aquí, repasa ../en/interfaz.ts y después `node tools/huellas.mjs --al-dia`.
+// Al cambiar algo aquí, repasa ../en/interfaz.ts y después `node tools/huellas.mjs --al-dia src/textos/es/interfaz.ts`.
 
 const numero = (n: number, decimales = 0) =>
   n.toLocaleString('es-ES', { minimumFractionDigits: decimales, maximumFractionDigits: decimales });

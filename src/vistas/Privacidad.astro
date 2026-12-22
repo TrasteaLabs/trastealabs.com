@@ -1,0 +1,25 @@
+---
+// La página de privacidad. El texto va en un fichero por idioma, en src/textos/.
+import Base from '../layouts/Base.astro';
+import { apps } from '../lib/apps';
+import { deLaPagina } from '../textos';
+import TextoEs from '../textos/es/Privacidad.astro';
+import TextoEn from '../textos/en/Privacidad.astro';
+
+const { idioma, t } = deLaPagina(Astro.url);
+const Texto = { es: TextoEs, en: TextoEn }[idioma];
+const conPrivacidad = (await apps(idioma)).filter((a) => a.data.privacidad);
+---
+
+<Base titulo={t.comun.privacidad} descripcion={t.privacidad.descripcion}>
+  <header id="primera" class="texto-cabeza envoltura">
+    <p class="rotulo etiqueta">{t.comun.privacidad}</p>
+    <h1>{t.privacidad.titular}</h1>
+  </header>
+
+  <div class="texto-cuerpo envoltura">
+    <div class="prosa">
+      <Texto apps={conPrivacidad} />
+    </div>
+  </div>
+</Base>

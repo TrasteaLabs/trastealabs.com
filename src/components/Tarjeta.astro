@@ -3,6 +3,7 @@
 // una pieza suelta como el widget o, si la aplicación aún no tiene capturas, su nombre.
 // Los estilos están en global.css (.marco), porque la usan la portada, el catálogo y la página de aplicación.
 import { existsSync } from 'node:fs';
+import { deLaPagina } from '../textos';
 
 interface Captura {
   src: string;
@@ -42,9 +43,10 @@ const {
   transicion,
   urgente = false,
   adorno = false,
-  textoHueco = 'captura en camino',
+  textoHueco,
   ampliable = false,
 } = Astro.props;
+const { t } = deLaPagina(Astro.url);
 
 // Si la captura tiene su versión pequeña (tools/capturas.mjs), se ofrecen las dos y el navegador elige.
 // «sizes» dice cuánto mide el móvil dentro de la tarjeta, más o menos, en cada sitio.
@@ -91,7 +93,7 @@ const estilo = [color && `--tinte:${color}`, transicion && `view-transition-name
             type="button"
             data-amplia
             data-pie={c.pie ?? pie}
-            aria-label={`Ampliar la captura. ${c.alt}`}
+            aria-label={t.app.ampliar(c.alt)}
           >
             {imagen}
           </button>
@@ -104,7 +106,7 @@ const estilo = [color && `--tinte:${color}`, transicion && `view-transition-name
     ) : (
       <span class="marco__hueco etiqueta" aria-hidden="true">
         <b>{nombre}</b>
-        {!mini && textoHueco}
+        {!mini && (textoHueco ?? t.app.hueco)}
       </span>
     )
   }

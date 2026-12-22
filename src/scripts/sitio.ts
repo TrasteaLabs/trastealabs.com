@@ -3,6 +3,7 @@
 // El script de <head> (Base.astro) ya ha puesto en <html> las clases «js», «mov» (movimiento permitido),
 // «intro» (portada con el logo en puntos) y «con-entrada» (portada con la entrada de los puntos). Aquí se confirma con «vivo».
 import { montarPuntos, type Puntos } from './puntos';
+import { preferido } from '../lib/preferencia.mjs';
 
 const raiz = document.documentElement;
 const clases = raiz.classList;
@@ -35,7 +36,39 @@ alBajar();
 
 // La pista de la portada cambia en pantallas táctiles.
 if (matchMedia('(pointer: coarse)').matches)
-  document.querySelectorAll('[data-pista]').forEach((el) => (el.textContent = 'Desliza'));
+  document.querySelectorAll<HTMLElement>('[data-pista]').forEach((el) => (el.textContent = el.dataset.pista ?? ''));
+
+// --- El idioma ---
+// Al elegir con el botón, el navegador lo recuerda. Esa elección manda sobre el idioma del navegador.
+document.querySelectorAll<HTMLElement>('[data-idioma]').forEach((a) =>
+  a.addEventListener('click', () => {
+    try {
+      localStorage.setItem('idioma', a.dataset.idioma ?? '');
+    } catch {
+      // Sin almacenamiento, el enlace lleva igual a la otra página.
+    }
+  }),
+);
+// Si la página no está en el idioma de quien la lee, se le ofrece la otra (AvisoIdioma.astro). Nunca se le lleva sola.
+const aviso = document.querySelector<HTMLElement>('[data-aviso-idioma]');
+if (aviso) {
+  let elegido: string | null = null;
+  let cerrado = false;
+  try {
+    elegido = localStorage.getItem('idioma');
+    cerrado = sessionStorage.getItem('aviso-idioma') === '1';
+  } catch {
+    // Sin almacenamiento, cuenta solo el navegador.
+  }
+  const suyo = elegido === 'es' || elegido === 'en' ? elegido : preferido(navigator.languages ?? [navigator.language]);
+  aviso.hidden = cerrado || suyo === raiz.lang;
+  aviso.querySelector('button')?.addEventListener('click', () => {
+    aviso.hidden = true;
+    guarda('aviso-idioma', '1');
+    // El foco no se pierde con el botón: pasa al contenido.
+    document.getElementById('contenido')?.focus({ preventScroll: true });
+  });
+}
 
 if (clases.contains('mov')) {
   // --- Los puntos ---
@@ -64,8 +97,8 @@ if (clases.contains('mov')) {
     botones.forEach((b) => {
       b.hidden = false;
       b.toggleAttribute('data-parado', parado);
-      const texto = b.querySelector('[data-texto]');
-      if (texto) texto.textContent = parado ? 'Reanudar el movimiento' : 'Parar el movimiento';
+      const texto = b.querySelector<HTMLElement>('[data-texto]');
+      if (texto) texto.textContent = (parado ? texto.dataset.seguir : texto.dataset.parar) ?? '';
     });
   };
   const pon = (parado: boolean) => {

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { esquemaBlog } from '../src/content/esquema.mjs';
 import { textosVisibles } from '../tools/voz.mjs';
-import { hayDist, paginas, SIN_DIST } from './_dist.mjs';
+import { enIngles, hayDist, paginas, SIN_DIST } from './_dist.mjs';
 
 const CARPETA = 'src/content/blog';
 const leer = (f) => {
@@ -161,8 +161,9 @@ test('todas las páginas anuncian el RSS en su head y enseñan «Blog» en el me
     const cabeza = p.html.match(/<head[\s\S]*?<\/head>/i)?.[0] ?? '';
     const alterna = [...cabeza.matchAll(/<link\b[^>]*>/g)].map((m) => m[0]).find((l) => l.includes('rel="alternate"') && l.includes('type="application/rss+xml"'));
     assert.ok(alterna, `${p.ruta}: falta el <link rel="alternate" type="application/rss+xml"> en el head`);
-    assert.ok(alterna.includes('href="/rss.xml"'), `${p.ruta}: el enlace al RSS no apunta a /rss.xml`);
-    const menu = [...p.html.matchAll(/<a\b[^>]*href="\/blog\/"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+    const raiz = enIngles(p) ? '/en/' : '/';
+    assert.ok(alterna.includes(`href="${raiz}rss.xml"`), `${p.ruta}: el enlace al RSS no apunta a ${raiz}rss.xml`);
+    const menu = [...p.html.matchAll(/<a\b[^>]*href="(?:\/en)?\/blog\/"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
     assert.ok(
       menu.some((t) => t.includes('Blog')),
       `${p.ruta}: el menú no enseña «Blog»`,

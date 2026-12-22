@@ -4,18 +4,21 @@
 // con el dedo, con las flechas o con el teclado. Al cerrar vuelve a la tarjeta desde la que se abrió.
 // Es un <dialog> nativo, así que el navegador se encarga del foco y de Escape. Donde no hay transiciones
 // de vista, o con el movimiento parado, se abre y se cierra sin animación.
+import { deLaPagina } from '../textos';
+
+const { t } = deLaPagina(Astro.url);
 ---
 
-<dialog class="visor" id="visor" aria-label="Capturas en grande" closedby="any">
+<dialog class="visor" id="visor" aria-label={t.visor.nombre} closedby="any">
   <div class="visor__movil">
-    <div class="visor__carril" tabindex="0" role="group" aria-label="Capturas, se pasan hacia los lados"></div>
+    <div class="visor__carril" tabindex="0" role="group" aria-label={t.visor.carril}></div>
   </div>
   <div class="visor__barra etiqueta">
-    <button class="visor__paso" type="button" data-paso="-1" aria-label="Captura anterior">←</button>
+    <button class="visor__paso" type="button" data-paso="-1" aria-label={t.visor.anterior}>←</button>
     <p class="visor__pie" aria-live="polite"></p>
-    <button class="visor__paso" type="button" data-paso="1" aria-label="Captura siguiente">→</button>
+    <button class="visor__paso" type="button" data-paso="1" aria-label={t.visor.siguiente}>→</button>
   </div>
-  <button class="visor__cerrar etiqueta" type="button" data-cerrar>Cerrar</button>
+  <button class="visor__cerrar etiqueta" type="button" data-cerrar>{t.visor.cerrar}</button>
 </dialog>
 
 <script>

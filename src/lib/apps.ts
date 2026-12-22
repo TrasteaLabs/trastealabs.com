@@ -1,10 +1,15 @@
-// Las aplicaciones de la colección, en su orden.
-import { getCollection, type CollectionEntry } from 'astro:content';
+// Las aplicaciones de la colección, en su orden y en el idioma que se pida.
+import { getCollection } from 'astro:content';
+import { enSuIdioma, type Ficha } from './colecciones';
+import { unirApp } from '../content/unir.mjs';
+import type { Idioma } from './idiomas.mjs';
+import type { Textos } from '../textos';
 
-export type App = CollectionEntry<'apps'>;
+export type App = Ficha<'apps'>;
 
-export async function apps(): Promise<App[]> {
-  return (await getCollection('apps')).sort((a, b) => a.data.orden - b.data.orden);
+export async function apps(idioma: Idioma): Promise<App[]> {
+  const es = (await getCollection('apps')).sort((a, b) => a.data.orden - b.data.orden);
+  return enSuIdioma<'apps'>(idioma, 'apps', es, await getCollection('appsEn'), unirApp);
 }
 
 /**
@@ -21,8 +26,10 @@ export function capturasCabecera(app: App) {
 /** Nombre de la transición de vista que une la ficha con la cabecera de su página. */
 export const transicion = (app: App) => `app-${app.id}`;
 
-export const textoEstado = (app: App) => (app.data.estado === 'publicada' ? 'Publicada' : 'En camino');
+export const textoEstado = (app: App, t: Textos) => (app.data.estado === 'publicada' ? t.app.publicada : t.app.enCamino);
 
 /** El estado con el aparato detrás, como sale en la portada: «Publicada · Android». */
-export const textoEstadoLargo = (app: App) =>
-  app.data.estado === 'publicada' ? `Publicada · ${app.data.plataforma.split(' ')[0].replace(/[,.;]$/, '')}` : 'En camino';
+export const textoEstadoLargo = (app: App, t: Textos) =>
+  app.data.estado === 'publicada'
+    ? `${t.app.publicada} · ${app.data.plataforma.split(' ')[0].replace(/[,.;]$/, '')}`
+    : t.app.enCamino;

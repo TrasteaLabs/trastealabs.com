@@ -2,21 +2,24 @@
 // Cómo funciona Consumo: la tarjeta dibujada, con cifras inventadas (lo dice la etiqueta «Con datos de ejemplo»).
 // No es una captura del panel real, que lleva nombres de proyectos y gastos de casa. Al entrar, las barras crecen
 // y cada paso enciende la parte de la tarjeta que sale de él. Las cifras cuadran entre sí, como en el panel de verdad.
+import { deLaPagina } from '../../textos';
 import Pies from './Pies.astro';
 
 interface Props {
   pasos: string[];
 }
 const { pasos } = Astro.props;
+const t = deLaPagina(Astro.url).t.esquemas.consumo;
+const { coma, porciento } = t;
 
 // Tres tonos de tinta, uno por modelo (el panel real usa cuatro colores; aquí la web se queda en su tinta).
 const tono = { Opus: 1, Fable: 0.55, Sonnet: 0.3 } as const;
 type Modelo = keyof typeof tono;
 const sesiones: { nombre: string; modelo: Modelo; m: number; nivel: number; trabajando?: boolean; abierta?: boolean }[] = [
-  { nombre: 'Plan del encargo', modelo: 'Fable', m: 4.1, nivel: 0 },
-  { nombre: 'Construcción', modelo: 'Opus', m: 19.6, nivel: 1, trabajando: true, abierta: true },
-  { nombre: 'Revisión', modelo: 'Opus', m: 2.9, nivel: 2 },
-  { nombre: 'Bloque rutinario', modelo: 'Sonnet', m: 0.8, nivel: 2 },
+  { nombre: t.sesionesNombres[0], modelo: 'Fable', m: 4.1, nivel: 0 },
+  { nombre: t.sesionesNombres[1], modelo: 'Opus', m: 19.6, nivel: 1, trabajando: true, abierta: true },
+  { nombre: t.sesionesNombres[2], modelo: 'Opus', m: 2.9, nivel: 2 },
+  { nombre: t.sesionesNombres[3], modelo: 'Sonnet', m: 0.8, nivel: 2 },
 ];
 const total = sesiones.reduce((s, x) => s + x.m, 0);
 const modelos = (Object.keys(tono) as Modelo[]).map((nombre) => {
@@ -24,32 +27,31 @@ const modelos = (Object.keys(tono) as Modelo[]).map((nombre) => {
   return { nombre, m, pc: Math.round((m / total) * 100) };
 });
 const semanaPC = 61.8;
-const coma = (n: number) => n.toFixed(1).replace('.', ',');
 const mayor = Math.max(...sesiones.map((s) => s.m));
 ---
 
 <figure class="esquema consumo" data-esquema data-dura="3400">
   <div class="consumo__cuerpo">
     <div class="consumo__hueco">
-      <p class="etiqueta consumo__ejemplo">Con datos de ejemplo</p>
+      <p class="etiqueta consumo__ejemplo">{t.ejemplo}</p>
       <div
         class="panel"
         role="img"
-        aria-label={`Dibujo de la tarjeta de Consumo con datos de ejemplo. Arriba, 6,2 % del límite semanal, aprox. Debajo, cuatro sesiones que suman ${coma(total)} millones de tokens, el reparto por modelo (${modelos.map((m) => `${m.nombre} ${m.pc} %`).join(', ')}) y los límites de la cuenta, el semanal al 41 % y el de cinco horas al 18 %.`}
+        aria-label={t.alt(total, modelos.map((m) => `${m.nombre} ${porciento(m.pc)}`).join(', '))}
       >
         <div class="panel__cab" data-parte="1">
-          <span><b>Proyecto de ejemplo</b> · {sesiones.length} sesiones</span>
+          <span><b>{t.proyecto}</b> · {sesiones.length} {t.sesiones}</span>
           <span class="tenue">12:40</span>
         </div>
 
         <div class="prota" data-parte="4">
-          <p class="prota__cifra">6,2<small>%</small></p>
-          <p>del límite semanal, aprox.</p>
-          <p class="tenue">{coma(total)} M tokens desde lun 09:00</p>
+          <p class="prota__cifra">{coma(6.2)}<small>%</small></p>
+          <p>{t.delLimite}</p>
+          <p class="tenue">{t.desde(total)}</p>
         </div>
 
         <div class="seccion" data-parte="2">
-          <p class="seccion__titulo">Sesiones</p>
+          <p class="seccion__titulo">{t.tituloSesiones}</p>
           <ul>
             {
               sesiones.map((s, i) => (
@@ -65,13 +67,13 @@ const mayor = Math.max(...sesiones.map((s) => s.m));
             }
           </ul>
           <p class="leyenda tenue">
-            <span><i class="punto" style="--tono:1" /> trabajando</span>
-            <span><i class="punto punto--aro" style="--tono:1" /> acabada</span>
+            <span><i class="punto" style="--tono:1" /> {t.trabajando}</span>
+            <span><i class="punto punto--aro" style="--tono:1" /> {t.acabada}</span>
           </p>
         </div>
 
         <div class="seccion" data-parte="3">
-          <p class="seccion__titulo">Modelos</p>
+          <p class="seccion__titulo">{t.modelos}</p>
           <span class="apilada">
             {modelos.map((m) => <span style={`flex:${m.m};--tono:${tono[m.nombre]}`} />)}
           </span>
@@ -82,7 +84,7 @@ const mayor = Math.max(...sesiones.map((s) => s.m));
                   <i class="punto" />
                   <span class="fila__nombre">{m.nombre}</span>
                   <span class="fila__cifra">
-                    {coma(m.m)} M · {m.pc} %
+                    {coma(m.m)} M · {porciento(m.pc)}
                   </span>
                 </li>
               ))
@@ -91,27 +93,27 @@ const mayor = Math.max(...sesiones.map((s) => s.m));
         </div>
 
         <div class="seccion" data-parte="3">
-          <p class="seccion__titulo">Límites de la cuenta</p>
+          <p class="seccion__titulo">{t.limites}</p>
           <ul>
             <li class="limite">
-              <span>Semanal · se renueva lun 09:00</span>
-              <span class="fila__cifra">41 %</span>
+              <span>{t.semanal}</span>
+              <span class="fila__cifra">{porciento(41)}</span>
               <span class="barra barra--limite"><span style="--v:0.41;--i:1" /></span>
             </li>
             <li class="limite">
-              <span>5 horas · se renueva a las 15:10</span>
-              <span class="fila__cifra">18 %</span>
+              <span>{t.cincoHoras}</span>
+              <span class="fila__cifra">{porciento(18)}</span>
               <span class="barra barra--limite"><span style="--v:0.18;--i:2" /></span>
             </li>
           </ul>
         </div>
 
         <div class="seccion" data-parte="1">
-          <p class="seccion__titulo">En este ordenador</p>
+          <p class="seccion__titulo">{t.ordenador}</p>
           <ul>
             <li class="limite">
-              <span>Esta semana · {coma(semanaPC)} M</span>
-              <span class="fila__cifra">este proyecto {Math.round((total / semanaPC) * 100)} %</span>
+              <span>{t.semana} · {coma(semanaPC)} M</span>
+              <span class="fila__cifra">{t.esteProyecto} {porciento(Math.round((total / semanaPC) * 100))}</span>
               <span class="barra barra--limite"><span style={`--v:${(total / semanaPC).toFixed(3)};--i:3`} /></span>
             </li>
           </ul>

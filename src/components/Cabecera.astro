@@ -2,41 +2,47 @@
 // Cabecera sin fondo: el logo a la izquierda y el botón del menú a la derecha, en píldora y con tres puntitos.
 // El menú es un <dialog> nativo: el navegador se encarga del foco, de Escape y de dejar quieta la página de detrás.
 import { secciones, contacto } from '../lib/sitio';
+import { deLaPagina } from '../textos';
+import Idioma from './Idioma.astro';
 import Movimiento from './Movimiento.astro';
 
+const { t, ir } = deLaPagina(Astro.url);
 const ruta = Astro.url.pathname;
-const actual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(href));
+const actual = (href: string) => ruta.startsWith(href);
 ---
 
 <header class="cabecera">
-  <a class="cabecera__logo" href="/" aria-label="Trastea Labs, inicio">
+  <a class="cabecera__logo" href={ir('/')} aria-label={t.comun.logo}>
     <img src="/logo/trastea-horizontal-color.svg" alt="" width="138" height="25" />
   </a>
-  <button class="pildora etiqueta" type="button" command="show-modal" commandfor="menu" aria-haspopup="dialog">
-    Menú <span class="puntitos" aria-hidden="true"><i></i><i></i><i></i></span>
-  </button>
+  <div class="cabecera__derecha">
+    <Idioma corto />
+    <button class="pildora etiqueta" type="button" command="show-modal" commandfor="menu" aria-haspopup="dialog">
+      {t.comun.menu} <span class="puntitos" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
 </header>
 
-<dialog id="menu" class="menu oscuro" aria-label="Menú" closedby="any">
+<dialog id="menu" class="menu oscuro" aria-label={t.comun.menu} closedby="any">
   <div class="menu__dentro">
     <div class="menu__arriba">
-      <a class="menu__logo" href="/" aria-label="Trastea Labs, inicio">
+      <a class="menu__logo" href={ir('/')} aria-label={t.comun.logo}>
         <img src="/logo/trastea-horizontal-oscuro.svg" alt="" width="138" height="25" />
       </a>
       <button class="pildora pildora--clara etiqueta" type="button" command="close" commandfor="menu" autofocus>
-        Cerrar <span class="puntitos puntitos--quietos" aria-hidden="true"><i></i><i></i><i></i></span>
+        {t.comun.cerrar} <span class="puntitos puntitos--quietos" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
     </div>
-    <nav aria-label="Secciones">
+    <nav aria-label={t.comun.navSecciones}>
       <ol class="menu__lista">
         {
           secciones.map((s, i) => (
             <li style={`--i:${i}`}>
-              <a href={s.href} aria-current={actual(s.href) ? 'page' : undefined}>
+              <a href={ir(s.ruta)} aria-current={actual(ir(s.ruta)) ? 'page' : undefined}>
                 <span class="etiqueta" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <span class="menu__nombre">{s.nombre}</span>
+                <span class="menu__nombre">{t.secciones[s.clave]}</span>
                 <i aria-hidden="true">→</i>
               </a>
             </li>
@@ -47,7 +53,8 @@ const actual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(
     <div class="menu__pie etiqueta">
       <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
       <a href={contacto.github}>GitHub</a>
-      <a href="/privacidad/">Privacidad</a>
+      <a href={ir('/privacidad/')}>{t.comun.privacidad}</a>
+      <Idioma />
       <Movimiento />
     </div>
   </div>
@@ -95,12 +102,21 @@ const actual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(
     border-radius: 6px;
   }
 
-  /* El logo se retira al bajar, para no pisar lo que se lee. Queda el botón, que lleva su propio fondo. */
-  .cabecera__logo {
+  .cabecera__derecha {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 1.6vw, 1.25rem);
+  }
+
+  /* El logo y el cambio de idioma se retiran al bajar, para no pisar lo que se lee. Queda el botón, que lleva su propio
+     fondo. */
+  .cabecera__logo,
+  .cabecera :global(.idioma--corto) {
     transition: opacity 0.4s, transform 0.6s var(--curva), visibility 0s;
   }
 
-  :global(html.bajada) .cabecera__logo {
+  :global(html.bajada) .cabecera__logo,
+  :global(html.bajada) .cabecera :global(.idioma--corto) {
     opacity: 0;
     transform: translateY(-10px);
     visibility: hidden;

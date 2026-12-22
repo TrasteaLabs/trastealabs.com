@@ -1,5 +1,5 @@
 // Hace las imágenes que salen al compartir un enlace de la web (WhatsApp, redes): una del estudio y una por aplicación,
-// de 1200 × 630, en public/compartir/. Se pasa a mano al cambiar un lema o las dos primeras capturas de una aplicación,
+// de 1200 × 630, en public/compartir/, y las mismas en inglés en public/compartir/en/. Se pasa a mano al cambiar un lema o las dos primeras capturas de una aplicación,
 // o al añadir una: node tools/compartir.mjs
 // Las pinta el Chrome del ordenador con la letra, los colores y el logo de la web. Si Chrome está en otro sitio, CHROME_PATH.
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -23,9 +23,10 @@ if (!CHROME) throw new Error('No encuentro Chrome. Dile dónde está con CHROME_
 
 const publico = (ruta) => pathToFileURL(resolve(join('public', ruta))).href;
 const dirApps = join('src', 'content', 'apps');
+const datosDe = (f) => parse(readFileSync(f, 'utf8').split(/^---\r?$/m)[1]);
 const apps = readdirSync(dirApps)
   .filter((f) => f.endsWith('.md'))
-  .map((f) => ({ id: f.slice(0, -3), ...parse(readFileSync(join(dirApps, f), 'utf8').split(/^---\r?$/m)[1]) }))
+  .map((f) => ({ id: f.slice(0, -3), ...datosDe(join(dirApps, f)), lemaEn: datosDe(join('src', 'content', 'en', 'apps', f)).lema }))
   .sort((a, b) => a.orden - b.orden);
 const pantallas = (app) => (app.capturas ?? []).filter((c) => c.alto > c.ancho);
 const movil = (c) => `<span class="movil"><img src="${publico(c.src)}"></span>`;
@@ -53,25 +54,26 @@ const estilo = `
 `;
 const hoja = (cuerpo) => `<!doctype html><meta charset="utf-8"><style>${estilo}</style><body>${cuerpo}`;
 
-const hojas = {
-  'trastea-labs': hoja(`
-    <div class="txt"><img class="grande" src="${publico('logo/trastea-horizontal-color.svg')}"><p>Aplicaciones de<br>Álvaro García</p></div>
-    <div class="fondo tres" style="--tinte:#dcdcd7">${apps.slice(0, 3).map((a) => movil(pantallas(a)[0])).join('')}</div>`),
-};
-for (const a of apps) {
-  hojas[a.id] = hoja(`
-    <div class="txt"><h1>${a.nombre}</h1><p>${a.lema}</p></div>
+const hojas = {};
+for (const [carpeta, estudio] of [['', 'Aplicaciones de'], ['en/', 'Apps by']])
+  hojas[`${carpeta}trastea-labs`] = hoja(`
+    <div class="txt"><img class="grande" src="${publico('logo/trastea-horizontal-color.svg')}"><p>${estudio}<br>Álvaro García</p></div>
+    <div class="fondo tres" style="--tinte:#dcdcd7">${apps.slice(0, 3).map((a) => movil(pantallas(a)[0])).join('')}</div>`);
+for (const a of apps) for (const [carpeta, lema] of [['', a.lema], ['en/', a.lemaEn]]) {
+  hojas[`${carpeta}${a.id}`] = hoja(`
+    <div class="txt"><h1>${a.nombre}</h1><p>${lema}</p></div>
     <img class="logo" src="${publico('logo/trastea-horizontal-color.svg')}">
     <div class="fondo" style="--tinte:${a.color ?? '#dcdcd7'}">${pantallas(a).slice(0, 2).map(movil).join('')}</div>`);
 }
 
-mkdirSync(SALIDA, { recursive: true });
+mkdirSync(join(SALIDA, 'en'), { recursive: true });
 const taller = mkdtempSync(join(tmpdir(), 'compartir-'));
 try {
-  // Todas a la vez, cada una con su perfil de Chrome para que no se pisen.
+  // De cinco en cinco, cada una con su perfil de Chrome para que no se pisen.
   const pinta = async ([nombre, html]) => {
-    const pagina = join(taller, `${nombre}.html`);
-    const foto = join(taller, `${nombre}.png`);
+    const suelto = nombre.replace('/', '-');
+    const pagina = join(taller, `${suelto}.html`);
+    const foto = join(taller, `${suelto}.png`);
     writeFileSync(pagina, html);
     // La ventana va más alta que la imagen, porque Chrome le quita a lo alto la barra que no se ve; luego se recorta.
     const orden = [
@@ -79,7 +81,7 @@ try {
       '--disable-gpu',
       '--hide-scrollbars',
       '--allow-file-access-from-files',
-      `--user-data-dir=${join(taller, `perfil-${nombre}`)}`,
+      `--user-data-dir=${join(taller, `perfil-${suelto}`)}`,
       `--window-size=${ANCHO},${ALTO + 200}`,
       '--virtual-time-budget=3000',
       `--screenshot=${foto}`,
@@ -91,7 +93,8 @@ try {
     await sharp(foto).extract({ left: 0, top: 0, width: ANCHO, height: ALTO }).jpeg({ quality: 86, mozjpeg: true }).toFile(jpg);
     console.log(`${jpg} (${Math.round(statSync(jpg).size / 1024)} KB)`);
   };
-  await Promise.all(Object.entries(hojas).map(pinta));
+  const todas = Object.entries(hojas);
+  while (todas.length) await Promise.all(todas.splice(0, 5).map(pinta));
 } finally {
   rmSync(taller, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 }

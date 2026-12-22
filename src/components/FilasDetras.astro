@@ -1,7 +1,7 @@
 ---
 // Las filas de «Cómo se hacen»: número, nombre, tipo y su frase, y cada una lleva a su página.
 // Las usan la portada y el índice /detras/, así que se ven igual en los dos sitios.
-import { enlace, type Pieza } from '../lib/detras';
+import type { Pieza } from '../lib/detras';
 
 interface Props {
   piezas: Pieza[];
@@ -15,7 +15,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
   {
     piezas.map((f, i) => (
       <li>
-        <a class="fila" href={enlace(f)} aria-labelledby={`pieza-${f.id}`} aria-describedby={`pieza-${f.id}-texto`} data-entra>
+        <a class="fila" href={f.ruta} aria-labelledby={`pieza-${f.id}`} aria-describedby={`pieza-${f.id}-texto`} data-entra>
           <span class="etiqueta fila__n">{dos(i + 1)}</span>
           <b id={`pieza-${f.id}`}>{f.data.nombre}</b>
           <span class="etiqueta fila__tipo">{f.data.tipo}</span>

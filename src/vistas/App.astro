@@ -1,0 +1,851 @@
+---
+// La página de cada aplicación. Arriba, el nombre grande y fino, la idea y la captura en el mismo marco de la
+// portada. Debajo, lo que ya contaba: su historia, qué hace, qué no hace, en qué punto está y cómo se instala.
+// La misma plantilla vale para las publicadas y para las que están en camino: publicar una más adelante es
+// cambiar su estado y añadirle capturas y descarga en su fichero de src/content/apps/.
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Tarjeta from '../components/Tarjeta.astro';
+import Visor from '../components/Visor.astro';
+import Pista from '../components/Pista.astro';
+import { type App, transicion, textoEstado, capturasCabecera } from '../lib/apps';
+import { ultimaVersion } from '../lib/github';
+import { deLaPagina } from '../textos';
+
+interface Props {
+  app: App;
+  numero: number;
+  total: number;
+  otras: App[];
+}
+
+const { idioma, t, ir } = deLaPagina(Astro.url);
+const { megas, fechaLarga } = t.formato;
+const anclas = t.app.anclas;
+const { app, numero, total, otras } = Astro.props;
+const d = app.data;
+const { Content } = await render(app.entrada);
+const publicada = d.estado === 'publicada';
+const version = publicada && d.repoApi ? await ultimaVersion(d.repoApi) : null;
+// La ficha nueva («Lo que la hace distinta») sustituye a «Qué hace» y «Qué no hace» en la aplicación que la tenga.
+const fichaNueva = d.distinta.length > 0;
+// «{peso}» en un texto es lo que ocupa la descarga, leído de GitHub al compilar; sin red, el aproximado de la ficha.
+const peso = version?.bytes ? megas(version.bytes) : (d.pesoAprox ?? '');
+const conPeso = (t: string) => t.replaceAll('{peso}', peso);
+const repoCorto = d.codigo?.replace('https://github.com/', '');
+const dos = (n: number) => String(n).padStart(2, '0');
+// Arriba, las dos primeras pantallas enteras (las mismas que en la portada y el catálogo, ver capturasCabecera).
+// Debajo, todas, cada una en su tarjeta.
+// Con «?? []» porque una caché de contenido antigua puede traer aplicaciones sin este campo.
+const ambientes = d.ambientes ?? [];
+// Lo que leen los buscadores de una aplicación publicada: qué es, para qué aparato y que es gratis.
+const compartir = `/compartir/${idioma === 'es' ? '' : `${idioma}/`}${app.id}.jpg`;
+const pagina = new URL(app.ruta, Astro.site).href;
+const datos =
+  publicada && d.descarga
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: d.nombre,
+        description: d.frase,
+        operatingSystem: d.androidMinimo ? t.app.oSuperior(d.androidMinimo) : d.plataforma,
+        applicationCategory: 'UtilitiesApplication',
+        // La aplicación está en español; la página, en el suyo.
+        inLanguage: 'es',
+        url: pagina,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': pagina, inLanguage: idioma },
+        downloadUrl: d.descarga,
+        ...(version ? { softwareVersion: version.version } : {}),
+        image: new URL(compartir, Astro.site).href,
+        ...(d.licencia === 'GPL-3.0' ? { license: 'https://www.gnu.org/licenses/gpl-3.0.html' } : {}),
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+        author: { '@type': 'Person', name: 'Álvaro García', url: new URL(ir('/sobre-mi/'), Astro.site).href },
+      }
+    : undefined;
+---
+
+<Base
+  titulo={d.nombre}
+  tituloEntero={d.tituloSeo && `${d.tituloSeo} · Trastea Labs`}
+  descripcion={d.frase}
+  datos={datos}
+  imagen={{ src: compartir, alt: `${d.nombre}. ${d.lema}` }}
+>
+  <article>
+    <header id="primera" class="cabeza">
+      <div class="cabeza__txt">
+        <p class="cabeza__meta etiqueta">
+          <span>{dos(numero)} / {dos(total)}</span>
+          <span class:list={['estado', { 'estado--ok': publicada }]}>{textoEstado(app, t)}</span>
+          <span>{d.plataforma}</span>
+          {d.significa && <span>{t.app.significa(d.significa)}</span>}
+        </p>
+        <h1>{d.nombre}</h1>
+        <p class="cabeza__idea">{d.idea}</p>
+        {
+          publicada && d.descarga ? (
+            <div class="cabeza__acciones">
+              <a class="boton" href={d.descarga} data-descarga>
+                {version ? t.app.descargarVersion(version.version) : t.app.descargarUltima}
+                <span class="flecha" aria-hidden="true">↓</span>
+              </a>
+              <span class="etiqueta secundario">
+                {[version?.bytes && megas(version.bytes), t.app.desdeGithub, t.app.soloEspanol].filter(Boolean).join(' · ')}
+              </span>
+              {d.instalar.length > 0 && (
+                <p class="cabeza__instalar">
+                  <a class="ir etiqueta" href={`#${anclas.instalar}`}>
+                    {t.app.comoSeInstala} <span aria-hidden="true">↓</span>
+                  </a>
+                  {d.web && (
+                    <a class="ir etiqueta" href={d.web}>
+                      {t.app.usarEnIphone} <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </p>
+              )}
+            </div>
+          ) : (
+            <p class="cabeza__aviso">{t.app.sinDescarga}</p>
+          )
+        }
+      </div>
+      <Tarjeta
+        capturas={capturasCabecera(app)}
+        nombre={d.nombre}
+        color={d.color}
+        paralaje
+        urgente
+        ampliable
+        transicion={transicion(app)}
+      />
+      <Pista />
+    </header>
+
+    <div class="cuerpo">
+      <section class="bloque" aria-labelledby={anclas.historia} data-entra>
+        <h2 id={anclas.historia} class="rotulo etiqueta">{t.app.historia}</h2>
+        <div class="prosa historia"><Content /></div>
+      </section>
+
+      {
+        d.capturas.length > 1 && (
+          <section class="bloque" aria-labelledby={anclas.capturas} data-entra>
+            <h2 id={anclas.capturas} class="rotulo etiqueta">{t.app.capturas}</h2>
+            <div class:list={['capturas', { 'capturas--cuatro': d.capturas.length % 4 === 0 }]}>
+              <ul>
+                {d.capturas.map((c) => (
+                  <li>
+                    <Tarjeta capturas={[c]} nombre={d.nombre} color={d.color} pie={c.pie} ampliable />
+                  </li>
+                ))}
+              </ul>
+              <p class="capturas__nota etiqueta">{t.app.notaCapturas(d.notaCapturas)}</p>
+              {(d.creditosFotos ?? []).length > 0 && (
+                <details class="capturas__creditos">
+                  <summary class="etiqueta">{t.app.creditos}</summary>
+                  <ul>
+                    {(d.creditosFotos ?? []).map((f) => (
+                      <li>
+                        {f.que}{t.app.creditoDe}<a href={f.enlace} rel="noopener">{f.autor}</a> ({f.licencia})
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        ambientes.length > 0 && (
+          <section class="bloque" aria-labelledby={anclas.ambientes} data-entra>
+            <h2 id={anclas.ambientes} class="rotulo etiqueta">{t.app.ambientes}</h2>
+            <div class="capturas capturas--cuatro">
+              <p class="capturas__entrada">{t.app.ambientesTexto}</p>
+              <ul>
+                {ambientes.map((c) => (
+                  <li>
+                    <Tarjeta capturas={[c]} nombre={d.nombre} color={d.color} pie={c.pie} ampliable />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )
+      }
+
+      {
+        publicada && d.descarga && (
+          <section class="bloque" aria-labelledby={anclas.descarga} data-entra>
+            <h2 id={anclas.descarga} class="rotulo etiqueta">{t.app.descarga}</h2>
+            <div class="descarga">
+              <div class="descarga__botones">
+                <a class="boton boton--grande" href={d.descarga} data-descarga>
+                  {t.app.descargar(d.nombre)}
+                  <span class="flecha" aria-hidden="true">↓</span>
+                </a>
+                {d.web && (
+                  <a class="boton boton--grande boton--hueco" href={d.web}>
+                    {t.app.usarEnIphone}
+                  </a>
+                )}
+              </div>
+              <dl class="datos">
+                {version && (
+                  <div>
+                    <dt>{t.app.version}</dt>
+                    <dd>{version.version}</dd>
+                  </div>
+                )}
+                {version?.bytes && (
+                  <div>
+                    <dt>{t.app.tamano}</dt>
+                    <dd>{megas(version.bytes)}</dd>
+                  </div>
+                )}
+                {version?.fecha && (
+                  <div>
+                    <dt>{t.app.salio}</dt>
+                    <dd>{fechaLarga(version.fecha)}</dd>
+                  </div>
+                )}
+                {d.androidMinimo && (
+                  <div>
+                    <dt>{t.app.necesita}</dt>
+                    <dd>
+                      {t.app.oSuperior(d.androidMinimo)}
+                      {t.app.soloEspanol && <small>{t.app.soloEspanol}</small>}
+                    </dd>
+                  </div>
+                )}
+                {d.licencia && (
+                  <div>
+                    <dt>{t.app.licencia}</dt>
+                    <dd>{d.licencia}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>{t.app.precio}</dt>
+                  <dd>{t.app.gratis}</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+        )
+      }
+
+      {
+        d.instalar.length > 0 && (
+          <section class="bloque" aria-labelledby={anclas.instalar} data-entra>
+            <h2 id={anclas.instalar} class="rotulo etiqueta">{t.app.comoSeInstala}</h2>
+            <ol class="pasos">{d.instalar.map((t) => <li>{t}</li>)}</ol>
+          </section>
+        )
+      }
+
+      {
+        fichaNueva ? (
+          <>
+            <section class="bloque" aria-labelledby={anclas.distinta} data-entra>
+              <h2 id={anclas.distinta} class="rotulo etiqueta">{t.app.distinta}</h2>
+              <ol class="distinta">
+                {d.distinta.map((x, i) => (
+                  <li>
+                    <span class="etiqueta secundario" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <h3>{x.titulo}</h3>
+                    <p>{conPeso(x.texto)}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section class="bloque" aria-labelledby={anclas.tambien} data-entra>
+              <h2 id={anclas.tambien} class="rotulo etiqueta">{t.app.tambien}</h2>
+              <ul class="lista">{d.tambien.map((t) => <li>{t}</li>)}</ul>
+            </section>
+
+            {d.aProposito.length > 0 && (
+              <section class="bloque" aria-labelledby={anclas.aProposito} data-entra>
+                <h2 id={anclas.aProposito} class="rotulo etiqueta">{t.app.aProposito}</h2>
+                <ul class="lista lista--no">{d.aProposito.map((t) => <li>{t}</li>)}</ul>
+              </section>
+            )}
+
+            {d.falta.length > 0 && (
+              <section class="bloque" aria-labelledby={anclas.falta} data-entra>
+                <h2 id={anclas.falta} class="rotulo etiqueta">{t.app.falta}</h2>
+                <ul class="lista lista--no">{d.falta.map((t) => <li>{t}</li>)}</ul>
+              </section>
+            )}
+          </>
+        ) : (
+          <>
+            <section class="bloque" aria-labelledby={anclas.hace} data-entra>
+              <h2 id={anclas.hace} class="rotulo etiqueta">{publicada ? t.app.hace : t.app.haceHoy}</h2>
+              <ul class="lista">{d.hace.map((t) => <li>{t}</li>)}</ul>
+            </section>
+
+            <section class="bloque" aria-labelledby={anclas.noHace} data-entra>
+              <h2 id={anclas.noHace} class="rotulo etiqueta">{publicada ? t.app.noHace : t.app.noHaceHoy}</h2>
+              <ul class="lista lista--no">{d.noHace.map((t) => <li>{t}</li>)}</ul>
+            </section>
+          </>
+        )
+      }
+
+      {
+        d.fuentes.length > 0 && (
+          <section class="bloque" aria-labelledby={anclas.fuentes} data-entra>
+            <h2 id={anclas.fuentes} class="rotulo etiqueta">{t.app.fuentes}</h2>
+            <dl class="fuentes">
+              {d.fuentes.map((f) => (
+                <div>
+                  <dt>{f.url ? <a href={f.url}>{f.nombre}</a> : f.nombre}</dt>
+                  <dd>{f.detalle}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )
+      }
+
+      <section class="bloque" aria-labelledby={anclas.punto} data-entra>
+        <h2 id={anclas.punto} class="rotulo etiqueta">{t.app.punto}</h2>
+        <div class="punto-texto">
+          <p>{d.punto}</p>
+          {
+            d.codigo ? (
+              <p class="codigo">
+                {t.app.codigo} <a href={d.codigo}>{repoCorto}</a>.
+              </p>
+            ) : (
+              <p class="codigo secundario">{t.app.sinCodigo}</p>
+            )
+          }
+          {
+            d.privacidad && (
+              <p class="codigo">
+                {t.app.privacidadAntes} <a href={d.privacidad}>{t.app.privacidadEnlace}</a> {t.app.privacidadDespues}
+              </p>
+            )
+          }
+        </div>
+      </section>
+    </div>
+
+    <nav class="otras" aria-labelledby={anclas.otras}>
+      <h2 id={anclas.otras} class="rotulo etiqueta">{t.app.otras}</h2>
+      <ul>
+        {
+          otras.map((o) => (
+            <li>
+              <a class="otra" href={o.ruta}>
+                <b>{o.data.nombre}</b>
+                <span class:list={['etiqueta', 'estado', { 'estado--ok': o.data.estado === 'publicada' }]}>
+                  {textoEstado(o, t)}
+                </span>
+                <span class="otra__lema">{o.data.lema}</span>
+                <i aria-hidden="true">→</i>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </article>
+  {d.capturas.length > 0 && <Visor />}
+</Base>
+
+<style>
+  /* --- Arriba: el nombre, la idea y la captura --- */
+  /* Llena la primera pantalla y lleva al pie la pista de que hay más abajo (Pista.astro, encargo 006). */
+  .cabeza {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: clamp(20px, 5vw, 80px);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: calc(var(--cabecera) + 4vh) var(--borde) 9vh;
+  }
+
+  .cabeza > * {
+    min-width: 0;
+  }
+
+  /* El nombre se mide contra su columna, para que quepa entero en una línea. */
+  .cabeza__txt {
+    container-type: inline-size;
+  }
+
+  .cabeza__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0;
+    color: var(--gris);
+  }
+
+  .cabeza h1 {
+    margin: 14px 0 clamp(22px, 4vh, 40px);
+    font-weight: 200;
+    font-size: var(--t-nombre-cabe);
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+
+  .cabeza__idea {
+    max-width: 30em;
+    margin: 0;
+    font-size: var(--t-entrada);
+    font-weight: var(--p-grande);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .cabeza__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: clamp(1.75rem, 5vh, 2.75rem);
+  }
+
+  /* El enlace a los pasos va en su propia línea, debajo del botón. */
+  .cabeza__instalar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    flex-basis: 100%;
+    margin: 0.5rem 0 0;
+  }
+
+  .cabeza__aviso {
+    max-width: 30ch;
+    margin: clamp(1.75rem, 5vh, 2.75rem) 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--tinta);
+    color: var(--gris);
+    font-size: var(--t-secundario);
+    line-height: 1.45;
+  }
+
+
+  /* --- El cuerpo: rótulo a la izquierda y contenido a la derecha, con una raya entre bloques --- */
+  .cuerpo {
+    padding: 0 var(--borde);
+  }
+
+  .bloque {
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(2.5rem, 7vh, 4.5rem) 0;
+    border-top: 1px solid var(--linea);
+  }
+
+  /* Sin esto, la fila de capturas ensancha la columna y la página entera se sale del móvil. */
+  .bloque > * {
+    min-width: 0;
+  }
+
+  .bloque > .rotulo {
+    align-self: start;
+    padding-top: 0.5em;
+  }
+
+  @media (min-width: 60rem) {
+    .bloque {
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: 20px;
+    }
+
+    .bloque > .rotulo {
+      grid-column: 1 / 4;
+    }
+
+    .bloque > :not(.rotulo) {
+      grid-column: 4 / 13;
+    }
+  }
+
+  .lista,
+  .pasos {
+    max-width: 40rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lista li,
+  .pasos li {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    padding-block: 1rem;
+    border-top: 1px solid var(--linea);
+  }
+
+  .lista li:first-child,
+  .pasos li:first-child {
+    border-top-color: var(--tinta);
+  }
+
+  .lista li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-top: 0.68em;
+    border-radius: 50%;
+    background: var(--tinta);
+  }
+
+  /* Lo que la hace distinta: dos o tres filas grandes, con su número, su titular y una o dos frases. */
+  .distinta {
+    max-width: 52rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .distinta li {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    align-items: baseline;
+    row-gap: 0.6rem;
+    padding-block: clamp(1.4rem, 3.5vh, 2.2rem);
+    border-top: 1px solid var(--linea);
+  }
+
+  .distinta li:first-child {
+    border-top-color: var(--tinta);
+  }
+
+  .distinta h3 {
+    margin: 0;
+    font-size: var(--t-sub);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .distinta p {
+    grid-column: 2;
+    max-width: 38rem;
+    margin: 0;
+    color: var(--gris);
+  }
+
+  .lista--no li::before {
+    background: transparent;
+    border: 1px solid var(--gris);
+  }
+
+  .pasos {
+    counter-reset: paso;
+  }
+
+  .pasos li {
+    counter-increment: paso;
+  }
+
+  .pasos li::before {
+    content: counter(paso, decimal-leading-zero);
+    padding-top: 0.5em;
+    font-family: var(--mono);
+    font-size: var(--t-etiqueta);
+    letter-spacing: 0.12em;
+    color: var(--gris);
+  }
+
+  .capturas ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(12px, 1.4vw, 20px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .capturas :global(.marco) {
+    aspect-ratio: 1;
+  }
+
+  /* De cuatro en cuatro (las capturas de casi todas y los ambientes de Tiempo), en tarjetas altas. Así ninguna fila
+     se queda con una captura suelta. */
+  .capturas--cuatro ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .capturas--cuatro :global(.marco) {
+    aspect-ratio: 3 / 4;
+  }
+
+  /* El móvil sube un poco para dejarle sitio al pie. */
+  .capturas :global(.movil) {
+    height: 76cqh;
+    margin-bottom: 8cqh;
+  }
+
+  .capturas__entrada {
+    max-width: 38rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .capturas__nota {
+    margin: 1.1rem 0 0;
+    color: var(--gris);
+  }
+
+  .capturas__creditos {
+    margin-top: 0;
+    color: var(--gris);
+    font-size: var(--t-secundario);
+  }
+
+  .capturas__creditos summary {
+    padding-block: 0.85rem;
+    cursor: pointer;
+    width: fit-content;
+  }
+
+  .capturas__creditos ul {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .capturas__creditos li + li {
+    margin-top: 0.25rem;
+  }
+
+  @media (max-width: 760px) {
+    .capturas ul {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 62%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 0.75rem;
+    }
+
+    .capturas li {
+      scroll-snap-align: start;
+    }
+
+    .capturas :global(.marco) {
+      aspect-ratio: 3 / 4;
+    }
+  }
+
+  .descarga {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+    justify-items: start;
+  }
+
+  .descarga__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .boton--grande {
+    min-height: 3.5rem;
+    padding-inline: 1.9rem;
+    font-size: 1.125rem;
+  }
+
+  .datos,
+  .fuentes {
+    display: grid;
+    width: 100%;
+    max-width: 40rem;
+    margin: 0;
+  }
+
+  .datos {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 20px;
+  }
+
+  @media (min-width: 40rem) {
+    .datos {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .datos div {
+    padding: 14px 0 1.25rem;
+    border-top: 1px solid var(--tinta);
+  }
+
+  .datos dt {
+    font-family: var(--mono);
+    font-size: var(--t-etiqueta);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+
+  .datos dd {
+    margin: 0.35rem 0 0;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .datos small {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--gris);
+    font-size: var(--t-secundario);
+    letter-spacing: 0;
+  }
+
+  .fuentes div {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--linea);
+  }
+
+  .fuentes div:first-child {
+    border-top-color: var(--tinta);
+  }
+
+  .fuentes dt {
+    font-weight: 500;
+  }
+
+  .fuentes dd {
+    margin: 0;
+    color: var(--gris);
+  }
+
+  .punto-texto {
+    max-width: 38rem;
+    font-size: var(--t-lectura);
+    line-height: 1.7;
+  }
+
+  /* --- Las otras aplicaciones, en filas como las de la portada --- */
+  .otras {
+    padding: clamp(4rem, 14vh, 8rem) var(--borde) 0;
+  }
+
+  .otras > .rotulo {
+    padding-bottom: 5vh;
+  }
+
+  .otras ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .otra {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 0.7fr 1.6fr auto;
+    gap: 20px;
+    align-items: baseline;
+    padding: 30px 0;
+    border-top: 1px solid var(--linea);
+    text-decoration: none;
+  }
+
+  .otra::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 100%;
+    height: 1px;
+    background: var(--tinta);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s var(--curva-linea);
+  }
+
+  .otra b {
+    font-weight: 300;
+    font-size: clamp(1.6rem, 3.4vw, 3rem);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    transition: transform 0.7s var(--curva);
+  }
+
+  .otra .estado {
+    color: var(--gris);
+  }
+
+  .otra__lema {
+    max-width: 38ch;
+    font-size: var(--t-secundario);
+    line-height: 1.5;
+  }
+
+  .otra i {
+    font-style: normal;
+    transition: transform 0.7s var(--curva);
+  }
+
+  @media (hover: hover) {
+    .otra:hover::before {
+      transform: scaleX(1);
+    }
+
+    .otra:hover b {
+      transform: translateX(14px);
+    }
+
+    .otra:hover i {
+      transform: translateX(8px);
+    }
+  }
+
+  .otra:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  @media (max-width: 760px) {
+    .cabeza {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      gap: 44px;
+      padding-top: calc(var(--cabecera) + 7vh);
+      padding-bottom: 11vh;
+    }
+
+    .cabeza .marco {
+      height: 64vh;
+      border-radius: 26px;
+    }
+
+    /* Sin capturas, la tarjeta no ocupa media pantalla para repetir el nombre: se queda en su forma apaisada. */
+    .cabeza .marco--hueco {
+      height: auto;
+    }
+
+    .otra {
+      grid-template-columns: 1fr auto;
+      row-gap: 8px;
+      padding: 24px 0;
+    }
+
+    .otra .estado {
+      grid-column: 1 / 2;
+      grid-row: 2;
+    }
+
+    .otra__lema {
+      grid-column: 1 / 3;
+      grid-row: 3;
+    }
+  }
+</style>

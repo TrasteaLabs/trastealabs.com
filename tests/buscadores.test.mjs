@@ -4,13 +4,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, hayDist, paginas, SIN_DIST } from './_dist.mjs';
+import { DIST, es404, hayDist, paginas, SIN_DIST } from './_dist.mjs';
 
 test('el mapa del sitio lleva todas las páginas menos el 404', () => {
   assert.ok(hayDist(), SIN_DIST);
   const mapa = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
   const enMapa = new Set([...mapa.matchAll(/<loc>https:\/\/trastealabs\.com([^<]*)<\/loc>/g)].map((m) => m[1]));
-  const deVerdad = new Set(paginas().map((p) => p.ruta).filter((r) => !r.startsWith('/404')));
+  const deVerdad = new Set(paginas().filter((p) => !es404(p)).map((p) => p.ruta));
   assert.deepEqual([...enMapa].sort(), [...deVerdad].sort());
 });
 
@@ -23,9 +23,9 @@ test('robots.txt señala el mapa del sitio', () => {
 test('el 404 no se indexa y las demás páginas tienen su dirección canónica', () => {
   assert.ok(hayDist(), SIN_DIST);
   for (const p of paginas()) {
-    const es404 = p.ruta.startsWith('/404');
-    assert.equal(/<meta name="robots" content="noindex"/.test(p.html), es404, p.ruta);
-    assert.equal(/<link rel="canonical"/.test(p.html), !es404, p.ruta);
+    assert.equal(/<meta name="robots" content="noindex"/.test(p.html), es404(p), p.ruta);
+    const canonica = p.html.match(/<link rel="canonical" href="https:\/\/trastealabs\.com([^"]*)"/)?.[1];
+    assert.equal(canonica, es404(p) ? undefined : p.ruta, `${p.ruta}: su dirección canónica no es la suya`);
   }
 });
 

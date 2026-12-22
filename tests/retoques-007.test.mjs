@@ -45,7 +45,7 @@ test('en el catálogo cada fila lleva su tarjeta y no lleva la plataforma, que s
   const catalogo = pagina('/apps/');
   assert.doesNotMatch(catalogo, /fila__plataforma/, 'el catálogo sigue con la plataforma');
   assert.equal((catalogo.match(/class="marco marco--mini/g) ?? []).length, 4, 'no hay una tarjeta por fila');
-  const fuente = readFileSync('src/pages/apps/index.astro', 'utf8');
+  const fuente = readFileSync('src/vistas/Catalogo.astro', 'utf8');
   assert.doesNotMatch(fuente, /marco--hueco\)\s*\{\s*display:\s*none/, 'el catálogo vuelve a esconder la tarjeta sin capturas');
   assert.ok(textosVisibles(pagina('/apps/tiempo/')).join('\n').includes('Android 12 o superior'), 'la página de Tiempo perdió su plataforma');
 });

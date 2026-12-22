@@ -1,0 +1,45 @@
+---
+// La página de privacidad. La política de cada aplicación sale de su ficha, así una nueva aparece aquí sola.
+// Al cambiar algo aquí, repasa ../en/Privacidad.astro y después `node tools/huellas.mjs --al-dia`.
+import { contacto } from '../../lib/sitio';
+import type { App } from '../../lib/apps';
+
+interface Props {
+  apps: App[];
+}
+
+const { apps } = Astro.props;
+const union = (i: number) => (i === 0 ? '' : i === apps.length - 1 ? ' y ' : ', ');
+---
+
+<p>
+  No pone cookies, no lleva analíticas ni scripts de terceros y no carga nada de otros dominios. Las letras, el código
+  y las imágenes salen de la propia web.
+</p>
+<p>
+  Lo único que guarda tu navegador son cuatro cosas de cómo ves la web, y las cuatro se quedan en tu aparato. Tres se
+  borran al cerrar la pestaña, que son si ya has visto la animación de la portada, si has parado el movimiento y si has
+  cerrado el aviso de que la página también está en tu idioma. La cuarta es el idioma, solo si lo cambias con el botón,
+  para enseñarte la web en ese la próxima vez.
+</p>
+<p>
+  Al abrir la portada, la web mira el idioma que dice tu navegador para enseñártela en el tuyo, en español o en inglés. No
+  mira desde qué país te conectas, y no lo guarda.
+</p>
+<p>
+  La sirve Cloudflare. Como pasa con cualquier web, su servidor recibe la dirección de tu conexión para poder mandarte
+  la página, y lleva la cuenta de las visitas en total, sin identificar a nadie. Yo solo veo ese total.
+</p>
+<p>
+  No hay formularios. Si me escribes a <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>, uso tu correo
+  solo para contestarte.
+</p>
+<p>
+  Los enlaces a otras webs, como GitHub, solo se abren si los pulsas, y a partir de ahí se aplica la privacidad de esa
+  web.
+</p>
+<p>
+  Cada aplicación cuenta aparte qué guarda y qué sale del móvil. Puedes leer la política de privacidad de{' '}
+  {apps.map((a, i) => <Fragment>{union(i)}<a href={a.data.privacidad}>{a.data.nombre}</a></Fragment>)}.
+</p>
+<p class="secundario">Última actualización, 22 de diciembre de 2026.</p>

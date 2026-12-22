@@ -1,0 +1,24 @@
+---
+// El índice de «Cómo se hacen» (encargo 005). Arriba la frase aprobada de la portada, partida en titular y
+// entrada, y debajo las mismas filas que en la portada, cada una a su página. Aquí irán entrando más cosas.
+import Base from '../layouts/Base.astro';
+import FilasDetras from '../components/FilasDetras.astro';
+import { piezas } from '../lib/detras';
+import { deLaPagina } from '../textos';
+
+const { idioma, t } = deLaPagina(Astro.url);
+const nombre = t.secciones.detras;
+const lista = await piezas(idioma);
+---
+
+<Base titulo={nombre} descripcion={`${t.detras.frase} ${t.detras.fraseGris}`}>
+  <header id="primera" class="texto-cabeza envoltura">
+    <p class="rotulo etiqueta">{nombre}</p>
+    <h1>{t.detras.frase}</h1>
+    <p class="entrada">{t.detras.fraseGris}</p>
+  </header>
+
+  <section class="envoltura" aria-label={nombre}>
+    <FilasDetras piezas={lista} />
+  </section>
+</Base>

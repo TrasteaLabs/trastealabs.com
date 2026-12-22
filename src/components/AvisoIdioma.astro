@@ -1,0 +1,65 @@
+---
+// La línea que ofrece la gemela a quien ha llegado a una página que no está en su idioma, escrita en el suyo. Sale
+// oculta y la enseña scripts/sitio.ts, así que sin JavaScript no aparece. Ocupa el hueco que toda página deja libre
+// arriba, por eso ni tapa ni empuja nada, y se va con la página al bajar.
+import { textos } from '../textos';
+import { gemela, idiomaDe, otroIdioma } from '../lib/idiomas.mjs';
+
+const otro = otroIdioma(idiomaDe(Astro.url.pathname));
+const suyo = textos[otro].idioma;
+---
+
+<div class="aviso" lang={otro} data-aviso-idioma data-nosnippet hidden>
+  <a href={gemela(Astro.url.pathname)} hreflang={otro}>{suyo.aviso}</a>
+  <button type="button" aria-label={suyo.cerrarAviso}><span aria-hidden="true">×</span></button>
+</div>
+
+<style>
+  .aviso {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    translate: -50% 0;
+    color: var(--gris);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .aviso[hidden] {
+    display: none;
+  }
+
+  .aviso button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 300 1.25rem/1 var(--letra);
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .aviso button:hover {
+      color: var(--tinta);
+    }
+  }
+
+  /* Donde no cabe entre el logo y el menú, justo debajo de la cabecera. */
+  @media (max-width: 60rem) {
+    .aviso {
+      top: 74px;
+      left: var(--borde);
+      min-height: 44px;
+      translate: none;
+    }
+  }
+</style>

@@ -6,12 +6,14 @@
 // Las figuras de movimiento se mueven una vez al verse y con «Repetir», con las duraciones y curvas del manual.
 // Sin movimiento (sin «mov», con «pausa» o con «reducir movimiento») se ve el estado final con sus anotaciones.
 // Desde el encargo 006 no lleva pasos debajo. Cada lámina dice lo suyo en su pie y lo demás está en «qué hace».
+import { deLaPagina } from '../../textos';
 import Pies from './Pies.astro';
 
 interface Props {
   pasos?: string[];
 }
 const { pasos = [] } = Astro.props;
+const t = deLaPagina(Astro.url).t.esquemas.cristal;
 
 // Puntos repartidos con una semilla fija, para que el dibujo salga siempre igual.
 let semilla = 11;
@@ -36,15 +38,7 @@ const noche = puntos(120, 204, 22, 72, 148, (_, v) => 0.45 + v * 0.55);
 // Fig. 03: la escena va de oscura (muchos puntos) a clara (casi ninguno).
 const contraste = puntos(260, 22, 22, 276, 128, (u) => (1 - u) ** 1.6);
 
-const figuras = [
-  { n: '01', titulo: 'La escena' },
-  { n: '02', titulo: 'El material' },
-  { n: '03', titulo: 'El contraste' },
-  { n: '04', titulo: 'Una pantalla entra' },
-  { n: '05', titulo: 'Al pulsar' },
-  { n: '06', titulo: 'La hoja' },
-];
-const rotulo = (i: number) => `Fig. ${figuras[i].n} · ${figuras[i].titulo}`;
+const rotulo = (i: number) => `${t.fig} 0${i + 1} · ${t.titulos[i]}`;
 // Las líneas de contenido de una pantalla dibujada, dentro de un móvil de 92 de ancho que empieza en x.
 const lineas = (x: number) => [
   { x: x + 12, y: 44, an: 46 },
@@ -64,7 +58,7 @@ const lineas = (x: number) => [
       <div
         class="lamina__dibujo"
         role="img"
-        aria-label="La misma pantalla dos veces, a las 08:15 y a las 21:40. Detrás hay una escena quieta hecha de luz, que cambia con un fundido cuando cambia el dato, en este caso la hora."
+        aria-label={t.escena.alt}
       >
         <svg viewBox="0 0 320 220" aria-hidden="true" focusable="false">
           <rect class="contorno" x="38" y="14" width="84" height="164" rx="14" />
@@ -73,12 +67,12 @@ const lineas = (x: number) => [
           {noche.map((p) => <circle class="punto" cx={p.x} cy={p.y} r="1.3" />)}
           <line class="trazo" x1="136" y1="96" x2="182" y2="96" />
           <polyline class="trazo" points="177,92 182,96 177,100" />
-          <text class="nota" x="159" y="86" text-anchor="middle">fundido</text>
+          <text class="nota" x="159" y="86" text-anchor="middle">{t.escena.fundido}</text>
           <text class="nota" x="80" y="200" text-anchor="middle">08:15</text>
           <text class="nota" x="240" y="200" text-anchor="middle">21:40</text>
         </svg>
       </div>
-      <p class="lamina__pie">La misma pantalla por la mañana y por la noche. Lo que cambia es la luz de detrás, con un fundido.</p>
+      <p class="lamina__pie">{t.escena.pie}</p>
     </div>
 
     <!-- Fig. 02 · El material: la única con cristal de verdad -->
@@ -87,13 +81,13 @@ const lineas = (x: number) => [
       <div
         class="lamina__dibujo material"
         role="img"
-        aria-label="Tres capas sobre la misma escena de puntos. Arriba, una barra de cristal que desenfoca lo que tiene detrás. En medio, una tarjeta translúcida, sin desenfoque. Abajo, una hoja opaca."
+        aria-label={t.material.alt}
       >
-        <span class="material__capa material__capa--cristal etiqueta">Cristal · barras fijas</span>
-        <span class="material__capa material__capa--translucido etiqueta">Translúcido · tarjetas</span>
-        <span class="material__capa material__capa--opaco etiqueta">Opaco · hojas y menús</span>
+        <span class="material__capa material__capa--cristal etiqueta">{t.material.cristal}</span>
+        <span class="material__capa material__capa--translucido etiqueta">{t.material.translucido}</span>
+        <span class="material__capa material__capa--opaco etiqueta">{t.material.opaco}</span>
       </div>
-      <p class="lamina__pie">El cristal, con su desenfoque, va solo en lo que está fijo. Lo que se mueve, como una hoja, va opaco.</p>
+      <p class="lamina__pie">{t.material.pie}</p>
     </div>
 
     <!-- Fig. 03 · El contraste -->
@@ -102,7 +96,7 @@ const lineas = (x: number) => [
       <div
         class="lamina__dibujo"
         role="img"
-        aria-label="Una escena que va de oscura a clara, con un texto encima. El contraste se mide en el punto más claro que hay detrás del texto, y tiene que llegar a 4,5 a 1."
+        aria-label={t.contraste.alt}
       >
         <svg viewBox="0 0 320 220" aria-hidden="true" focusable="false">
           <rect class="caja" x="16" y="16" width="288" height="140" rx="12" />
@@ -114,12 +108,12 @@ const lineas = (x: number) => [
           <line class="trazo" x1="250" y1="78" x2="246" y2="78" />
           <line class="trazo" x1="274" y1="78" x2="278" y2="78" />
           <line class="trazo fino" x1="262" y1="96" x2="262" y2="176" />
-          <text class="nota" x="304" y="190" text-anchor="end">medido aquí</text>
-          <text class="nota nota--tinta" x="304" y="206" text-anchor="end">4,5:1 como mínimo</text>
-          <text class="nota" x="16" y="190">de oscura a clara →</text>
+          <text class="nota" x="304" y="190" text-anchor="end">{t.contraste.medido}</text>
+          <text class="nota nota--tinta" x="304" y="206" text-anchor="end">{t.contraste.minimo}</text>
+          <text class="nota" x="16" y="190">{t.contraste.escala}</text>
         </svg>
       </div>
-      <p class="lamina__pie">Pide un contraste mínimo de 4,5 a 1, medido sobre el punto más claro de la escena y no sobre la media.</p>
+      <p class="lamina__pie">{t.contraste.pie}</p>
     </div>
 
     <!-- Fig. 04 · Una pantalla entra -->
@@ -128,7 +122,7 @@ const lineas = (x: number) => [
       <div
         class="lamina__dibujo"
         role="img"
-        aria-label="Un móvil en el que una pantalla nueva entra de lado, desplazada 30 puntos y con un fundido, con la curva estándar de Material 3. Al volver hace el mismo camino al revés."
+        aria-label={t.entra.alt}
       >
         <svg viewBox="0 0 320 220" aria-hidden="true" focusable="false">
           <defs>
@@ -149,13 +143,13 @@ const lineas = (x: number) => [
           <rect class="contorno" x="114" y="12" width="92" height="180" rx="14" />
           <line class="trazo" x1="214" y1="102" x2="236" y2="102" />
           <polyline class="trazo" points="219,98 214,102 219,106" />
-          <text class="nota" x="242" y="98">eje X</text>
+          <text class="nota" x="242" y="98">{t.entra.eje}</text>
           <text class="nota" x="242" y="112">30 dp</text>
-          <text class="nota" x="160" y="210" text-anchor="middle">curva 0,2 · 0 · 0 · 1</text>
+          <text class="nota" x="160" y="210" text-anchor="middle">{t.entra.curva}</text>
         </svg>
       </div>
-      <p class="lamina__pie">Una pantalla nueva entra de lado, con un fundido, y al volver hace el camino al revés. Nunca sube desde abajo.</p>
-      <button class="repetir etiqueta" type="button" hidden>Repetir</button>
+      <p class="lamina__pie">{t.entra.pie}</p>
+      <button class="repetir etiqueta" type="button" hidden>{t.repetir}</button>
     </div>
 
     <!-- Fig. 05 · Al pulsar: un botón de verdad -->
@@ -163,11 +157,11 @@ const lineas = (x: number) => [
       <p class="etiqueta lamina__rotulo">{rotulo(4)}</p>
       <div class="lamina__dibujo pulsa">
         <span class="pulsa__sitio">
-          <button class="pulsa__boton" type="button">Pulsar</button>
+          <button class="pulsa__boton" type="button">{t.pulsar.boton}</button>
         </span>
-        <span class="nota-html etiqueta">Escala 0,97 · 160 ms</span>
+        <span class="nota-html etiqueta">{t.pulsar.nota}</span>
       </div>
-      <p class="lamina__pie">En la web, lo que se pulsa se hunde un poco, sin seguir al dedo. La raya marca su tamaño de siempre.</p>
+      <p class="lamina__pie">{t.pulsar.pie}</p>
     </div>
 
     <!-- Fig. 06 · La hoja -->
@@ -176,7 +170,7 @@ const lineas = (x: number) => [
       <div
         class="lamina__dibujo"
         role="img"
-        aria-label="Un móvil en el que una hoja sube desde el borde de abajo en medio segundo, sin rebote, mientras lo de detrás se vela hasta el 35 por ciento."
+        aria-label={t.hoja.alt}
       >
         <svg viewBox="0 0 320 220" aria-hidden="true" focusable="false">
           <defs>
@@ -197,16 +191,16 @@ const lineas = (x: number) => [
             </g>
           </g>
           <rect class="contorno" x="114" y="12" width="92" height="180" rx="14" />
-          <text class="nota" x="104" y="60" text-anchor="end">velo</text>
-          <text class="nota" x="104" y="74" text-anchor="end">al 35 %</text>
+          <text class="nota" x="104" y="60" text-anchor="end">{t.hoja.velo}</text>
+          <text class="nota" x="104" y="74" text-anchor="end">{t.hoja.veloCuanto}</text>
           <line class="trazo" x1="216" y1="186" x2="216" y2="112" />
           <polyline class="trazo" points="212,117 216,112 220,117" />
           <text class="nota" x="224" y="146">500 ms</text>
-          <text class="nota" x="224" y="160">sin rebote</text>
+          <text class="nota" x="224" y="160">{t.hoja.rebote}</text>
         </svg>
       </div>
-      <p class="lamina__pie">La hoja sí sube desde abajo, en medio segundo y sin rebote, y oscurece un poco lo que queda detrás.</p>
-      <button class="repetir etiqueta" type="button" hidden>Repetir</button>
+      <p class="lamina__pie">{t.hoja.pie}</p>
+      <button class="repetir etiqueta" type="button" hidden>{t.repetir}</button>
     </div>
   </div>
 

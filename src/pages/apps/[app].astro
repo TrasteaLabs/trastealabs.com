@@ -37,6 +37,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
 // Con «?? []» porque una caché de contenido antigua puede traer aplicaciones sin este campo.
 const ambientes = d.ambientes ?? [];
 // Lo que leen los buscadores de una aplicación publicada: qué es, para qué aparato y que es gratis.
+const compartir = `/compartir/${app.id}.jpg`;
 const datos =
   publicada && d.descarga
     ? {
@@ -49,14 +50,21 @@ const datos =
         url: new URL(`/apps/${app.id}/`, Astro.site).href,
         downloadUrl: d.descarga,
         ...(version ? { softwareVersion: version.version } : {}),
-        ...(d.licencia ? { license: d.licencia } : {}),
+        image: new URL(compartir, Astro.site).href,
+        ...(d.licencia === 'GPL-3.0' ? { license: 'https://www.gnu.org/licenses/gpl-3.0.html' } : {}),
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
         author: { '@type': 'Person', name: 'Álvaro García', url: new URL('/sobre-mi/', Astro.site).href },
       }
     : undefined;
 ---
 
-<Base titulo={d.nombre} tituloEntero={d.tituloSeo && `${d.tituloSeo} · Trastea Labs`} descripcion={d.frase} datos={datos}>
+<Base
+  titulo={d.nombre}
+  tituloEntero={d.tituloSeo && `${d.tituloSeo} · Trastea Labs`}
+  descripcion={d.frase}
+  datos={datos}
+  imagen={{ src: compartir, alt: `${d.nombre}. ${d.lema}` }}
+>
   <article>
     <header id="primera" class="cabeza">
       <div class="cabeza__txt">
@@ -82,6 +90,11 @@ const datos =
                   <a class="ir etiqueta" href="#instalar">
                     Cómo se instala <span aria-hidden="true">↓</span>
                   </a>
+                  {d.web && (
+                    <a class="ir etiqueta" href={d.web}>
+                      Usarla en el iPhone <span aria-hidden="true">→</span>
+                    </a>
+                  )}
                 </p>
               )}
             </div>
@@ -112,7 +125,7 @@ const datos =
         d.capturas.length > 1 && (
           <section class="bloque" aria-labelledby="capturas" data-entra>
             <h2 id="capturas" class="rotulo etiqueta">Capturas</h2>
-            <div class="capturas">
+            <div class:list={['capturas', { 'capturas--cuatro': d.capturas.length % 4 === 0 }]}>
               <ul>
                 {d.capturas.map((c) => (
                   <li>
@@ -142,7 +155,7 @@ const datos =
         ambientes.length > 0 && (
           <section class="bloque" aria-labelledby="ambientes" data-entra>
             <h2 id="ambientes" class="rotulo etiqueta">Ambientes</h2>
-            <div class="capturas capturas--ambientes">
+            <div class="capturas capturas--cuatro">
               <p class="capturas__entrada">El fondo cambia con el tiempo que hace y con la hora del día.</p>
               <ul>
                 {ambientes.map((c) => (
@@ -161,10 +174,17 @@ const datos =
           <section class="bloque" aria-labelledby="descarga" data-entra>
             <h2 id="descarga" class="rotulo etiqueta">Descarga</h2>
             <div class="descarga">
-              <a class="boton boton--grande" href={d.descarga} data-descarga>
-                Descargar {d.nombre}
-                <span class="flecha" aria-hidden="true">↓</span>
-              </a>
+              <div class="descarga__botones">
+                <a class="boton boton--grande" href={d.descarga} data-descarga>
+                  Descargar {d.nombre}
+                  <span class="flecha" aria-hidden="true">↓</span>
+                </a>
+                {d.web && (
+                  <a class="boton boton--grande boton--hueco" href={d.web}>
+                    Usarla en el iPhone
+                  </a>
+                )}
+              </div>
               <dl class="datos">
                 {version && (
                   <div>
@@ -373,6 +393,7 @@ const datos =
     max-width: 30em;
     margin: 0;
     font-size: var(--t-entrada);
+    font-weight: var(--p-grande);
     line-height: 1.3;
     letter-spacing: -0.02em;
   }
@@ -387,6 +408,9 @@ const datos =
 
   /* El enlace a los pasos va en su propia línea, debajo del botón. */
   .cabeza__instalar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
     flex-basis: 100%;
     margin: 0.5rem 0 0;
   }
@@ -529,24 +553,29 @@ const datos =
 
   .capturas ul {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: clamp(12px, 1.4vw, 20px);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* Los ambientes son cuatro y van más juntos, en tarjetas altas para que mande el fondo. */
-  .capturas--ambientes ul {
+  .capturas :global(.marco) {
+    aspect-ratio: 1;
+  }
+
+  /* De cuatro en cuatro (las capturas de casi todas y los ambientes de Tiempo), en tarjetas altas. Así ninguna fila
+     se queda con una captura suelta. */
+  .capturas--cuatro ul {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .capturas--ambientes :global(.marco) {
+  .capturas--cuatro :global(.marco) {
     aspect-ratio: 3 / 4;
   }
 
   /* El móvil sube un poco para dejarle sitio al pie. */
-  .capturas--ambientes :global(.movil) {
+  .capturas :global(.movil) {
     height: 76cqh;
     margin-bottom: 8cqh;
   }
@@ -562,19 +591,20 @@ const datos =
   }
 
   .capturas__creditos {
-    margin-top: 0.6rem;
+    margin-top: 0;
     color: var(--gris);
     font-size: var(--t-secundario);
   }
 
   .capturas__creditos summary {
+    padding-block: 0.85rem;
     cursor: pointer;
     width: fit-content;
   }
 
   .capturas__creditos ul {
     display: block;
-    margin: 0.6rem 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -587,7 +617,7 @@ const datos =
     .capturas ul {
       grid-template-columns: none;
       grid-auto-flow: column;
-      grid-auto-columns: 86%;
+      grid-auto-columns: 62%;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       padding-bottom: 0.75rem;
@@ -597,9 +627,8 @@ const datos =
       scroll-snap-align: start;
     }
 
-    .capturas--ambientes ul {
-      grid-template-columns: none;
-      grid-auto-columns: 58%;
+    .capturas :global(.marco) {
+      aspect-ratio: 3 / 4;
     }
   }
 
@@ -608,6 +637,12 @@ const datos =
     grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;
     justify-items: start;
+  }
+
+  .descarga__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 
   .boton--grande {
@@ -625,8 +660,14 @@ const datos =
   }
 
   .datos {
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     column-gap: 20px;
+  }
+
+  @media (min-width: 40rem) {
+    .datos {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   .datos div {
@@ -660,7 +701,7 @@ const datos =
   }
 
   .fuentes dt {
-    font-weight: 400;
+    font-weight: 500;
   }
 
   .fuentes dd {

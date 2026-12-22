@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 18-12-2026 (puesta al día con lo nuevo de cada proyecto y de Becario)
+Actualizado: 22-12-2026 (repaso general de la web)
 
 ## Encargo en curso
 011-dosier · fase: entregado
@@ -15,19 +15,22 @@ Actualizado: 18-12-2026 (puesta al día con lo nuevo de cada proyecto y de Becar
 - **Blog** en `/blog/`, con «Blog» en el menú y el pie, la primera entrada («Cómo se ha hecho esta web») y el canal `/rss.xml`.
 - **Capturas.** Tarjeta apaisada común y visor que abre el móvil en grande con un zoom suave (`Tarjeta.astro`, `Visor.astro`). La tarjeta de cada aplicación lleva las mismas capturas en la portada, el catálogo y su página, y viaja entre ellas. Tiempo con capturas a 720 px de la 1.1.0 (009, demo en Madrid), widgets y «Ambientes». Finanzas (008) y Dosier (011, ya en Cristal) con capturas de datos inventados, que salen de `Finanzas/scripts/datos-inventados.mjs` y de `src/dev/datos-inventados.seed.ts` de Dosier (en la web de Dosier, a 360 px con escala 2). Dosier (04-12-2026, a petición de Álvaro) enseña seis pantallas, Inicio, Casa, la ficha del lavavajillas, Vehículos, la ficha del coche y Documentos, sin nada «Sin nombre». Las fotos de las cosas son de catálogo, de Wikimedia Commons con licencias libres, y sus autores salen en «De dónde son las fotos» (campo `creditosFotos`). El coche es un Toyota C-HR 200H de 2024 y la moto una Honda PCX 125, como pidió Álvaro; la siembra de Dosier ya los trae. Las fotos se ponen sobre la copia inventada desde el navegador, fuera de git. La frase de debajo de las capturas va en `notaCapturas`.
 - **Catálogo.** En el móvil, las cuatro filas llevan su tarjeta al lado del nombre (la de las aplicaciones sin capturas, con el nombre dentro). Sin la plataforma debajo del nombre, que solo sale en la página de cada aplicación.
-- **Arreglos de la auditoría del 29-11-2026.** En la página de aplicación, «Cómo se instala» va justo después de «Descarga» y el botón de arriba lleva un enlace a esos pasos. Para buscadores hay `/sitemap.xml`, `robots.txt` propio, datos estructurados (portada, Tiempo y entradas del blog), título largo en la portada y en Tiempo (campo `tituloSeo`) y el 404 sin indexar. Las capturas de Tiempo tienen versión de 360 px (`node tools/capturas.mjs` al añadir o cambiar capturas) y la tarjeta ofrece las dos. Los puntos bajan a unos 30 cuadros por segundo con la página quieta y vuelven a todo ritmo al mover el puntero o la página. Cabecera HSTS, el pie de la web ya no hereda los estilos de los pies de los esquemas, las filas del catálogo, de «detrás» y del blog se anuncian por su nombre y la cifra de plugins de la portada se cuenta sola.
-- `check` en verde (53 tests): buscadores, colecciones, sin red hacia GitHub, sin peticiones a otros dominios, voz, enlaces, textos aprobados, «detrás», blog y RSS.
+- **Arreglos de la auditoría del 29-11-2026.** En la página de aplicación, «Cómo se instala» va justo después de «Descarga» y el botón de arriba lleva un enlace a esos pasos. Para buscadores hay `/sitemap.xml`, `robots.txt` propio, datos estructurados (portada, Tiempo y entradas del blog), título largo en la portada y en Tiempo (campo `tituloSeo`) y el 404 sin indexar. Todas las capturas van en WebP con su versión de 360 px y la tarjeta ofrece las dos. Los puntos bajan a unos 30 cuadros por segundo con la página quieta y vuelven a todo ritmo al mover el puntero o la página. Cabecera HSTS, el pie de la web ya no hereda los estilos de los pies de los esquemas, las filas del catálogo, de «detrás» y del blog se anuncian por su nombre y la cifra de plugins de la portada se cuenta sola.
+- `check` en verde: buscadores, colecciones, sin red hacia GitHub, sin peticiones a otros dominios, voz, enlaces, textos aprobados, «detrás», blog, RSS y el repaso del 22-12.
 - Cloudflare (Worker `trastealabs`) publica cada push a `main`. «Usar siempre HTTPS» está activado.
 
 - **Ficha nueva de las aplicaciones (03-12-2026).** En vez de «Qué hace» y «Qué no hace», cuatro partes: «Lo que la hace distinta» (dos o tres puntos fuertes, elegidos por Álvaro), «También tiene», «Lo que no hace, a propósito» y «Lo que le falta». Campos `distinta`, `tambien`, `aProposito` y `falta` en `src/content/esquema.mjs`. Hecha en las cuatro. Los puntos fuertes de Tiempo y Cuaderno (esta con cuatro) los eligió Álvaro; los de Finanzas se escribieron a criterio de Claude por encargo suyo y Álvaro los dio por buenos el 06-12, igual que la ficha de Dosier. Los cuatro de Dosier los eligió Álvaro en el 011.
 
 - **Puesta al día del 18-12-2026.** Finanzas enseña su código abierto (GitHub, GPL-3.0, privacidad), cualquier banco, la vivienda con el INE, lo que ve sin servidor y el asistente; sigue «en camino» porque no hay descarga. Cuaderno cuenta la sincronización que reintenta sola, el widget al día con la app cerrada y la próxima siesta (2.21.0). Tiempo, tres widgets. Becario cuenta la Bandeja y pasa de cien lecciones. Cristal va por la 1.7 (28 decisiones). «Sobre mí» nombra Finanzas entre lo público.
 
+- **Repaso del 22-12-2026.** Hechos los cuatro cambios de la auditoría que aprobó Álvaro el 06-12. El texto que se lee va en peso 400 y lo grande sigue fino. El botón del menú se retira al bajar en pantallas de menos de 60rem y vuelve al subir, y ya desenfoca lo que tiene detrás (en Chrome no lo hacía). La galería va en filas completas de cuatro o de tres. Al compartir un enlace sale una imagen propia, una del estudio y una por aplicación (`tools/compartir.mjs`). Además, las capturas de Cuaderno pasan de 1,3 MB a unos 180 KB (los PNG, en `_archivo/2026-12-22-capturas-png`), los datos de la descarga van de dos en dos en el móvil, Cuaderno lleva un botón para usarla en el iPhone (campo `web`) y Privacidad enlaza la política de las cuatro aplicaciones.
+
 ## Del usuario
 - [fuera] En Cloudflare, en el Worker de la web › Configuración › Dominios y rutas, añade `www.trastealabs.com` y haz que redirija a `trastealabs.com` (paso 9 de `docs/publicar.md`) · 001 · 2026-12-14
+- [fuera] En Cloudflare, en el dominio trastealabs.com, apaga «Network Error Logging». Si a alguien le falla la conexión, su navegador manda un aviso a otra dirección de Cloudflare, y la web promete no avisar a nadie · repaso · 2026-12-22
+- [sofá] ¿Hacemos que «Descargar» baje la aplicación directamente? Hoy abre la página de GitHub y hay que buscar allí el fichero. Hay que tocar cómo publican Tiempo, Cuaderno y Dosier · Sí / No · recomiendo Sí · repaso · 2026-12-22
 
 ## Pendiente
-- Encargo por hacer, de la auditoría (sí de Álvaro a los cuatro el 2026-12-06): imagen al compartir (hoy el icono cuadrado), galería de Tiempo en filas de tres, botón del menú que pisa texto en el móvil y letra tan fina del texto. Se lanza con «quiero…».
 - Al sacar una versión nueva de Tiempo: volver a compilar la web (paso en `docs/publicar.md`).
 - Para más adelante: más entradas del blog, créditos, inglés, un vídeo corto de cada aplicación, capturas con datos inventados de Cuaderno, casos de estudio, y llevar a `global.css` los estilos de bloques y de «las otras» que se repiten en las páginas de aplicación y de «detrás».
 
@@ -35,5 +38,5 @@ Actualizado: 18-12-2026 (puesta al día con lo nuevo de cada proyecto y de Becar
 - Se publica directamente en trastealabs.com y el repo es público.
 - No se recoge ningún dato de quien visita. De visitas, solo lo que ya cuenta Cloudflare al servir la web. El navegador recuerda, solo durante la visita, si ya se vio la entrada de la portada y si se paró el movimiento.
 - La versión y el tamaño de Tiempo se leen de GitHub al compilar, nunca desde el navegador.
-- El diseño es el de `DESIGN.md` (rediseño del 28-11-2026).
+- El diseño es el de `DESIGN.md` (rediseño del 28-11-2026, con los retoques aprobados el 06-12).
 - «Cómo se hacen» tiene índice en `/detras/` y su nombre en el menú está solo en `src/lib/sitio.ts`. Los borradores del blog (`borrador: true`) no se publican.

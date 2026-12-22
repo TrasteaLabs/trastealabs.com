@@ -26,7 +26,7 @@ No hay fondo «Cal» ni fichas de color. El color propio de cada aplicación ya 
 
 ## Letra
 
-**Manrope** (licencia OFL), la misma del logo, servida desde la propia web. Pesos 200 y 300 para casi todo. Los nombres de las aplicaciones van grandes y finos (200). El texto grande de la portada va en 300, con la segunda mitad en gris. No hay titular gigante en la portada.
+**Manrope** (licencia OFL), la misma del logo, servida desde la propia web. Lo grande va fino, en 200 y 300, y lo que se lee de seguido en 400, porque en 300 costaba leerlo (lo aprobó Álvaro el 06-12-2026). Los nombres de las aplicaciones van grandes y finos (200). El texto grande de la portada va en 300, con la segunda mitad en gris. No hay titular gigante en la portada.
 
 **Geist Mono** (OFL) para las etiquetas pequeñas, en mayúsculas y con aire entre letras.
 
@@ -44,11 +44,13 @@ Son el motivo de la web. Un lienzo fijo detrás de todo, con miles de puntos de 
 ## Piezas
 
 - **Cabecera** sin fondo, con el logo a la izquierda y el botón del menú a la derecha. El logo se retira al bajar para no pisar el texto.
-- **Botón del menú**, en píldora clara, con tres puntitos que hacen una ola. Al pasar el ratón giran y cogen los colores del logo. Abre una capa con las secciones en letra grande, cuatro entradas numeradas del 01 al 04 (Aplicaciones, Cómo se hacen, Blog y Sobre mí). No hay «Inicio»: el logo lleva a la portada.
+- **Botón del menú**, en píldora clara, con tres puntitos que hacen una ola. Al pasar el ratón giran y cogen los colores del logo. En el móvil y la tablet se retira al bajar, para no pisar el texto, y vuelve en cuanto se sube un poco. Abre una capa con las secciones en letra grande, cuatro entradas numeradas del 01 al 04 (Aplicaciones, Cómo se hacen, Blog y Sobre mí). No hay «Inicio»: el logo lleva a la portada.
 - **«Qué es Trastea Labs».** Texto grande que entra por líneas, con la segunda mitad en gris, y dos cifras debajo.
 - **Aplicaciones en la portada.** Una por pantalla. Texto a un lado y captura al otro, alternando. La captura va en un marco de móvil, entra subiendo y se mueve un poco más despacio que la página. Mientras una aplicación no tenga captura, el marco lleva su nombre.
 - **«Cómo se hacen».** Una frase y cuatro filas que se subrayan y se desplazan al pasar por encima.
 - **Página de aplicación**, clara. El nombre grande y fino, la idea arriba, la captura en el mismo marco de la portada y debajo lo que hace, lo que no hace, en qué punto está y cómo se instala.
+- **Galería de capturas.** En filas de cuatro o de tres, sin que quede ninguna suelta, con el pie debajo del móvil.
+- **Imagen al compartir.** Una del estudio y una por aplicación, con su nombre, su lema y dos pantallas.
 - **Transición.** El marco de la captura crece desde la portada o el catálogo hasta la página de la aplicación, con las transiciones de vista del navegador. Donde no existan, la página cambia de golpe.
 - **Botones en píldora.** Curvas que arrancan rápido y frenan largo. Las entradas al llegar duran alrededor de un segundo.
 

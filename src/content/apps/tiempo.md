@@ -56,6 +56,7 @@ ambientes:
 descarga: https://github.com/TrasteaLabs/tiempo/releases/latest
 repoApi: repos/TrasteaLabs/tiempo
 codigo: https://github.com/TrasteaLabs/tiempo
+privacidad: https://github.com/TrasteaLabs/tiempo/blob/main/PRIVACY.md
 licencia: GPL-3.0
 androidMinimo: Android 12
 distinta:

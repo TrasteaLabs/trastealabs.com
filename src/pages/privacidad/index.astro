@@ -1,6 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { contacto } from '../../lib/sitio';
+import { apps } from '../../lib/apps';
+
+// La política de cada aplicación sale de su ficha, así una nueva aparece aquí sola.
+const conPrivacidad = (await apps()).filter((a) => a.data.privacidad);
+const union = (i: number) => (i === 0 ? '' : i === conPrivacidad.length - 1 ? ' y ' : ', ');
 ---
 
 <Base titulo="Privacidad" descripcion="Esta web no pone cookies ni scripts de terceros, y no carga nada de otros dominios.">
@@ -32,10 +37,10 @@ import { contacto } from '../../lib/sitio';
         web.
       </p>
       <p>
-        Cada aplicación cuenta su privacidad aparte. La de Tiempo está en su{' '}
-        <a href="https://github.com/TrasteaLabs/tiempo/blob/main/PRIVACY.md">PRIVACY.md</a>.
+        Cada aplicación cuenta aparte qué guarda y qué sale del móvil. Puedes leer la política de privacidad de{' '}
+        {conPrivacidad.map((a, i) => <Fragment>{union(i)}<a href={a.data.privacidad}>{a.data.nombre}</a></Fragment>)}.
       </p>
-      <p class="secundario">Última actualización, 28 de noviembre de 2026.</p>
+      <p class="secundario">Última actualización, 22 de diciembre de 2026.</p>
     </div>
   </div>
 </Base>

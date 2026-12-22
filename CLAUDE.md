@@ -11,6 +11,8 @@ Se lleva con **Becario** (plugin `becario@alvaro`): lo nuevo o grande empieza co
 - `npm run build` → la web compilada en `dist/`. `npm run preview` la sirve en http://localhost:4322 (`web-compilada`). Lo que se comprueba, sobre la compilada.
 - `npm test` → los tests de `tests/` (necesitan `dist/`; el `check` compila antes). Miran la colección de aplicaciones, «Cómo se hacen», el menú, el blog y el RSS, que compile sin red hacia GitHub, que nada de `dist/` pida nada a otro dominio, la voz de los textos visibles y los enlaces internos.
 - La versión y el tamaño de Tiempo se leen de la API de GitHub al compilar (`src/lib/github.ts`). `TRASTEA_GITHUB_API` cambia la dirección (los tests la apuntan a una que no existe).
+- `node tools/capturas.mjs` → la versión de 360 px de cada captura. Al añadir o cambiar capturas, que van siempre en WebP.
+- `node tools/compartir.mjs` → las imágenes que salen al compartir un enlace (`public/compartir/`), con el Chrome del ordenador. Al añadir una aplicación o cambiar su lema o sus dos primeras capturas.
 - Medir: `../Estudio/tools/despiece` (procedimiento en `../Estudio/web/despiece.md`) y Lighthouse en móvil simulado, contra la compilada.
 - Publicar: cada push a `main` publica la web en https://trastealabs.com (Cloudflare conectado desde el 27-11-2026; detalles en `docs/publicar.md`).
 
@@ -31,6 +33,7 @@ Se lleva con **Becario** (plugin `becario@alvaro`): lo nuevo o grande empieza co
 
 ## Trampas
 - El tamaño del texto corrido sale de la escala de `src/styles/global.css` (`--t-entrada`, `--t-lectura`, `--t-secundario`, `--t-etiqueta`). Nada de tamaños sueltos ni de primer párrafo más grande. Los nombres grandes usan `--t-nombre-cabe` dentro de una caja con `container-type: inline-size`, para que no se partan.
+- `backdrop-filter` se escribe solo, sin su versión `-webkit-`. Con las dos, el compilador se queda con una y en Chrome desaparece el desenfoque.
 - Todo texto visible sigue la voz de `DESIGN.md`. Se escribe «inteligencia artificial», no las siglas, y no se usan dos puntos en mitad de frase para anunciar lo que viene.
 - Los commits van firmados como `Trastea Labs <hola@trastealabs.com>` (ya está en la configuración local del repo).
 - En Windows, las barras invertidas de un script escrito desde la terminal pueden perderse por el camino. Los scripts se escriben con la herramienta de ficheros y se prueban.

@@ -14,13 +14,25 @@ interface Props {
   /** «article» en las entradas del blog, con su fecha. */
   tipo?: 'website' | 'article';
   fecha?: Date;
+  /** La imagen que sale al compartir el enlace, de public/compartir/ (la hace tools/compartir.mjs). */
+  imagen?: { src: string; alt: string };
   /** El 404 no se indexa ni tiene dirección canónica. */
   indexar?: boolean;
   /** Datos estructurados (JSON-LD) para los buscadores. No piden nada a nadie: son texto dentro de la página. */
   datos?: Record<string, unknown>;
 }
 
-const { titulo, descripcion, portada = false, tituloEntero, tipo = 'website', fecha, indexar = true, datos } = Astro.props;
+const {
+  titulo,
+  descripcion,
+  portada = false,
+  tituloEntero,
+  tipo = 'website',
+  fecha,
+  imagen = { src: '/compartir/trastea-labs.jpg', alt: 'Trastea Labs, con las pantallas de Tiempo, Cuaderno y Dosier' },
+  indexar = true,
+  datos,
+} = Astro.props;
 const tituloCompleto = tituloEntero || (titulo === 'Trastea Labs' ? titulo : `${titulo} · Trastea Labs`);
 // El signo de menor se escribe como código para que ningún texto pueda cerrar la etiqueta de script desde dentro.
 const menor = String.fromCharCode(92) + 'u003c';
@@ -50,10 +62,13 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:site_name" content="Trastea Labs" />
     {tipo === 'article' && fecha && <meta property="article:published_time" content={fecha.toISOString()} />}
     <meta property="og:url" content={canonica} />
-    <meta property="og:image" content={new URL('/icon-512.png', Astro.site)} />
-    <meta property="og:image:alt" content="El símbolo de Trastea Labs" />
+    <meta property="og:image" content={new URL(imagen.src, Astro.site)} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imagen.alt} />
     <meta property="og:locale" content="es_ES" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
     <!-- Para las transiciones entre páginas: no se pinta hasta tener la primera pantalla. -->
     <link rel="expect" href="#primera" blocking="render" />

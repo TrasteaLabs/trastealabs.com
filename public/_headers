@@ -3,7 +3,7 @@
   Strict-Transport-Security: max-age=15552000
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
@@ -13,3 +13,10 @@
 
 /fuentes/*
   Cache-Control: public, max-age=604800
+
+# Las capturas pueden cambiar sin cambiar de nombre: un día sin volver a preguntar y, después, la guardada mientras llega la nueva.
+/apps/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/compartir/*
+  Cache-Control: public, max-age=86400

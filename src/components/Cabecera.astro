@@ -127,19 +127,29 @@ const actual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(
     padding: 13px 18px 13px 22px;
     border: 0;
     border-radius: 999px;
-    background: rgb(255 255 255 / 0.72);
+    background: rgb(255 255 255 / 0.84);
+    /* Sin la versión «-webkit-»: con las dos, el compilador dejaba solo esa y en Chrome no había desenfoque. El fondo
+       es casi opaco para que se lea también en los iPhone antiguos, que solo entienden la otra. */
     backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 8px 24px -14px rgb(21 23 28 / 0.35);
     color: var(--tinta);
     cursor: pointer;
-    transition: transform 0.5s var(--curva);
+    transition: transform 0.5s var(--curva), translate 0.5s var(--curva), opacity 0.3s;
+  }
+
+  /* Donde el texto llega hasta el borde, el botón lo pisaba. Se retira al bajar y vuelve al subir un poco
+     («leyendo», scripts/sitio.ts). Con el teclado se puede llegar a él siempre, y entonces se ve. */
+  @media (max-width: 60rem) {
+    :global(html.leyendo) .cabecera .pildora:not(:focus-visible) {
+      translate: 0 -5.5rem;
+      opacity: 0;
+      pointer-events: none;
+    }
   }
 
   .pildora--clara {
     background: var(--papel);
     backdrop-filter: none;
-    -webkit-backdrop-filter: none;
     box-shadow: none;
   }
 
@@ -147,7 +157,6 @@ const actual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(
     .pildora {
       background: #fff;
       backdrop-filter: none;
-      -webkit-backdrop-filter: none;
       outline: 1px solid var(--tinta);
     }
   }

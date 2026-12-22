@@ -18,8 +18,18 @@ const guarda = (clave: string, valor: string | null) => {
 
 clases.add('vivo');
 
-// La cabecera: el logo se retira al bajar para no pisar lo que se lee.
-const alBajar = () => clases.toggle('bajada', scrollY > 48);
+// La cabecera: el logo se retira al bajar para no pisar lo que se lee. En pantallas estrechas se retira también el
+// botón del menú («leyendo»), que ahí cae encima del texto, y vuelve en cuanto se sube un poco (Cabecera.astro).
+let previa = scrollY;
+const alBajar = () => {
+  // En el iPhone la página rebota en los extremos: ese rebote no cuenta como subir ni como bajar.
+  const y = Math.min(Math.max(scrollY, 0), Math.max(raiz.scrollHeight - innerHeight, 0));
+  clases.toggle('bajada', y > 48);
+  if (y <= 48) clases.remove('leyendo');
+  else if (Math.abs(y - previa) < 8) return;
+  else clases.toggle('leyendo', y > previa);
+  previa = y;
+};
 addEventListener('scroll', alBajar, { passive: true });
 alBajar();
 

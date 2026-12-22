@@ -49,6 +49,11 @@
   --t-secundario: 1rem;
   --t-etiqueta: 0.6875rem;
 
+  /* El peso va con el tamaño: lo que se lee de seguido, en 400, que en 300 costaba leerlo. Lo grande, desde la
+     entrada de una cabecera hacia arriba, se queda fino (300, y los nombres en 200). */
+  --p-lectura: 400;
+  --p-grande: 300;
+
   /* Forma y espacio */
   --borde: clamp(18px, 4vw, 44px);
   --ancho: 110rem;
@@ -82,7 +87,7 @@ body {
   color: var(--tinta);
   font-family: var(--letra);
   font-size: var(--t-lectura);
-  font-weight: 300;
+  font-weight: var(--p-lectura);
   line-height: 1.6;
   font-feature-settings: 'kern';
   text-rendering: optimizeLegibility;
@@ -541,6 +546,7 @@ html.mov .lienzo {
 
 .texto-cabeza .entrada {
   font-size: var(--t-entrada);
+  font-weight: var(--p-grande);
   line-height: 1.3;
   letter-spacing: -0.02em;
   max-width: 34ch;

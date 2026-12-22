@@ -11,28 +11,29 @@ color: '#3F6B4C'
 colorTexto: '#FFFFFF'
 acento: '#E39A78'
 capturas:
-  - src: /apps/cuaderno/hoy.png
+  - src: /apps/cuaderno/hoy.webp
     alt: La pantalla Hoy de Cuaderno, con la edad de la bebé, cuánto falta para la próxima siesta, un aviso para hacer la primera copia de seguridad y las próximas citas.
     ancho: 540
     alto: 1169
     pie: Hoy
-  - src: /apps/cuaderno/recuerdos.png
+  - src: /apps/cuaderno/recuerdos.webp
     alt: La pantalla de recuerdos, con el último que se guardó, el primer giro, y debajo los álbumes de su libro.
     ancho: 540
     alto: 1169
     pie: Recuerdos
-  - src: /apps/cuaderno/sueno.png
+  - src: /apps/cuaderno/sueno.webp
     alt: Las tendencias del sueño de una semana, con el promedio al día y cuánto se duerme de noche y cuánto de día, sobre un fondo azul oscuro.
     ancho: 540
     alto: 1169
     pie: Sueño
-  - src: /apps/cuaderno/vacunas.png
+  - src: /apps/cuaderno/vacunas.webp
     alt: Las vacunas, con el calendario de Andalucía y las dosis que tocan a los seis meses, y debajo la guía de la campaña de este año.
     ancho: 540
     alto: 1169
     pie: Vacunas
 notaCapturas: Con datos inventados de la demo. El calendario de vacunas cambia según tu comunidad.
 descarga: https://github.com/TrasteaLabs/cuaderno/releases/latest
+web: https://cuaderno.trastealabs.com/
 repoApi: repos/TrasteaLabs/cuaderno
 codigo: https://github.com/TrasteaLabs/cuaderno
 privacidad: https://cuaderno.trastealabs.com/privacidad.html

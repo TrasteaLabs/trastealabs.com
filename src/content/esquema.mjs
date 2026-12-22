@@ -38,10 +38,12 @@ export const esquemaApp = z
     /** La misma pantalla con otro tiempo u otra hora, para enseñar cómo cambia el fondo. */
     ambientes: z.array(captura).default([]),
     descarga: z.string().url().optional(),
+    /** Su versión para el navegador, si la tiene (Cuaderno, para el iPhone). */
+    web: z.string().url().optional(),
     /** Dirección de la API de GitHub de su repo, para leer versión y tamaño al compilar. */
     repoApi: z.string().optional(),
     codigo: z.string().url().optional(),
-    /** Su política de privacidad, si tiene una propia (Cuaderno: la que enlaza Google al pedir permiso de Drive). */
+    /** Su política de privacidad. La enlazan su página y la de Privacidad de la web. */
     privacidad: z.string().url().optional(),
     licencia: z.string().optional(),
     androidMinimo: z.string().optional(),

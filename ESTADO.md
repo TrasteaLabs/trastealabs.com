@@ -3,11 +3,12 @@
 Actualizado: 22-12-2026 (encargo 012, la web en inglés)
 
 ## Encargo en curso
-012-ingles · fase: revisión
+012-ingles · fase: entregado
 
-Último entregado: 011 (`docs/encargos/011-dosier/entrega.md`). PersonalOS se llama ahora Dosier y sale publicada, con descarga, ficha nueva, seis capturas en Cristal y `/apps/personalos/` redirigiendo a `/apps/dosier/`. El catálogo y «Sobre mí» cuentan que Tiempo, Cuaderno y Dosier se pueden bajar. Antes, el 010, menú de cuatro entradas, «Cómo se hacen» y «El proyecto» dentro de «Sobre mí». El 009, solo Tiempo, como aprobó Álvaro el 30-11-2026. Las capturas de Tiempo están al día con la 1.1.0 y el pantallazo de Reddit está repetido. Cuaderno ya no está aparcado. Su ficha está publicada, con descarga y capturas de la demo. La captura de los widgets de Finanzas se quitó el 29-11-2026 a petición de Álvaro.
+Último entregado: 012 (`docs/encargos/012-ingles/entrega.md`), la web en inglés. Antes, el 011. PersonalOS se llama ahora Dosier y sale publicada, con descarga, ficha nueva, seis capturas en Cristal y `/apps/personalos/` redirigiendo a `/apps/dosier/`. El catálogo y «Sobre mí» cuentan que Tiempo, Cuaderno y Dosier se pueden bajar. Antes, el 010, menú de cuatro entradas, «Cómo se hacen» y «El proyecto» dentro de «Sobre mí». El 009, solo Tiempo, como aprobó Álvaro el 30-11-2026. Las capturas de Tiempo están al día con la 1.1.0 y el pantallazo de Reddit está repetido. Cuaderno ya no está aparcado. Su ficha está publicada, con descarga y capturas de la demo. La captura de los widgets de Finanzas se quitó el 29-11-2026 a petición de Álvaro.
 
 ## Qué hay hecho
+- **En dos idiomas (22-12-2026).** El español donde siempre y el inglés en `/en/`, con el mismo diseño. La portada elige por el idioma del navegador (`worker/`, explicado en `docs/publicar.md`), hay cambio de idioma en la cabecera, el menú y el pie, y un aviso discreto en las demás páginas. Cada texto nuevo sale en los dos idiomas y el `check` avisa si el inglés se queda viejo.
 - **Web publicada en https://trastealabs.com** con el rediseño del 28-11-2026. Fondo blanco roto, letra fina y puntos de fondo. Portada con la entrada de los puntos (salen del centro, giran en remolino y forman el logo; sin contador desde el 03-12-2026; desde el 04-12-2026, al formarse, el vaivén y el empuje del puntero entran despacio, en 1,8 s, sin sacudida), logo de puntos, las cuatro aplicaciones y «Cómo se hacen». Catálogo, páginas de aplicación (con descarga las que llevan `estado: publicada` en `src/content/apps/`), sobre mí (con «El proyecto» como segunda mitad y `/proyecto/` redirigiendo a `/sobre-mi/#proyecto`), privacidad y el 404. El menú tiene cuatro entradas: Aplicaciones, Cómo se hacen, Blog y Sobre mí.
 - **«Cómo se hacen».** Índice en `/detras/`, con entrada en el menú y el pie. Becario, Cristal, Consumo e Investigación tienen su página en `/detras/<pieza>/`, salida de la colección `src/content/detras/`, con «qué hace y qué no» con los textos de Álvaro (007). Cristal cuenta cómo funciona en seis láminas, sin pasos debajo. Las cabeceras de «detrás» y de aplicación llevan al pie la pista «Sigue bajando» (`Pista.astro`).
 - **Letra.** Cuatro tamaños de texto corrido en `global.css` (entrada, lectura, secundario, etiqueta). Los nombres grandes no se parten.
@@ -26,6 +27,7 @@ Actualizado: 22-12-2026 (encargo 012, la web en inglés)
 - **Repaso del 22-12-2026.** Hechos los cuatro cambios de la auditoría que aprobó Álvaro el 06-12. El texto que se lee va en peso 400 y lo grande sigue fino. El botón del menú se retira al bajar en pantallas de menos de 60rem y vuelve al subir, y ya desenfoca lo que tiene detrás (en Chrome no lo hacía). La galería va en filas completas de cuatro o de tres. Al compartir un enlace sale una imagen propia, una del estudio y una por aplicación (`tools/compartir.mjs`). Además, las capturas de Cuaderno pasan de 1,3 MB a unos 180 KB (los PNG, en `_archivo/2026-12-22-capturas-png`), los datos de la descarga van de dos en dos en el móvil, Cuaderno lleva un botón para usarla en el iPhone (campo `web`) y Privacidad enlaza la política de las cuatro aplicaciones. «Descargar» baja ya el fichero sin pasar por la página de GitHub (aprobado por Álvaro ese día), con un nombre fijo que lleva cada estable de Tiempo, Cuaderno y Dosier; cómo funciona, en `docs/publicar.md`.
 
 ## Del usuario
+- [sofá] ¿Te vale el inglés de la web? Está en https://trastealabs.com/en/ · Sí / Cambiar cosas · recomiendo Sí · 012 · 2026-12-22
 - [fuera] En Cloudflare, en el Worker de la web › Configuración › Dominios y rutas, añade `www.trastealabs.com` y haz que redirija a `trastealabs.com` (paso 9 de `docs/publicar.md`) · 001 · 2026-12-14
 - [fuera] En Cloudflare, en el dominio trastealabs.com, apaga «Network Error Logging». Si a alguien le falla la conexión, su navegador manda un aviso a otra dirección de Cloudflare, y la web promete no avisar a nadie · repaso · 2026-12-22
 
@@ -35,7 +37,7 @@ Actualizado: 22-12-2026 (encargo 012, la web en inglés)
 
 ## Decisiones que siguen vigentes
 - Se publica directamente en trastealabs.com y el repo es público.
-- No se recoge ningún dato de quien visita. De visitas, solo lo que ya cuenta Cloudflare al servir la web. El navegador recuerda, solo durante la visita, si ya se vio la entrada de la portada y si se paró el movimiento.
+- No se recoge ningún dato de quien visita. De visitas, solo lo que ya cuenta Cloudflare al servir la web. El navegador recuerda, solo durante la visita, si ya se vio la entrada de la portada, si se paró el movimiento y si se cerró el aviso de idioma. El idioma lo recuerda siempre, pero solo si se elige con el botón.
 - La versión y el tamaño de Tiempo se leen de GitHub al compilar, nunca desde el navegador.
 - El diseño es el de `DESIGN.md` (rediseño del 28-11-2026, con los retoques aprobados el 06-12).
 - «Cómo se hacen» tiene índice en `/detras/` y su nombre en el menú está solo en `src/lib/sitio.ts`. Los borradores del blog (`borrador: true`) no se publican.

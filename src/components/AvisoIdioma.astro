@@ -34,6 +34,16 @@ const suyo = textos[otro].idioma;
     display: none;
   }
 
+  /* En la portada espera, como la cabecera, a que el logo de puntos se forme. */
+  :global(html.intro) .aviso {
+    transition: opacity 1.8s var(--espera, 0.5s), visibility 0s;
+  }
+
+  :global(html.intro:not(.formado)) .aviso {
+    opacity: 0;
+    visibility: hidden;
+  }
+
   .aviso button {
     display: grid;
     place-items: center;

@@ -28,6 +28,7 @@ Actualizado: 22-12-2026 (repaso general de la web)
 ## Del usuario
 - [fuera] En Cloudflare, en el Worker de la web › Configuración › Dominios y rutas, añade `www.trastealabs.com` y haz que redirija a `trastealabs.com` (paso 9 de `docs/publicar.md`) · 001 · 2026-12-14
 - [fuera] En Cloudflare, en el dominio trastealabs.com, apaga «Network Error Logging». Si a alguien le falla la conexión, su navegador manda un aviso a otra dirección de Cloudflare, y la web promete no avisar a nadie · repaso · 2026-12-22
+- [sofá] La página de presentación de Cuaderno (cuaderno.trastealabs.com/acerca.html) tiene su propio «Descargar para Android», que aún abre la página de GitHub. ¿Hacemos que baje también el fichero? Saldría con la próxima versión de Cuaderno · Sí / Déjalo · recomiendo Sí · repaso · 2026-12-22
 
 ## Pendiente
 - Al sacar una versión nueva de Tiempo: volver a compilar la web (paso en `docs/publicar.md`).

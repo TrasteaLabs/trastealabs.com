@@ -4,39 +4,39 @@
 // yo en la conversación (las cuatro primeras) y en la prueba (la última); la construcción va sola.
 // Debajo, los pasos como pies, y al lado la hoja de un plan de verdad (el del encargo 003, que es público).
 // En móvil la línea pasa a vertical.
+import { deLaPagina } from '../../textos';
 import Pies from './Pies.astro';
 
 interface Props {
   pasos: string[];
 }
 const { pasos } = Astro.props;
+const t = deLaPagina(Astro.url).t.esquemas.becario;
 
-const estaciones = ['La idea', 'Las preguntas', 'El plan', '«Adelante»', 'La construcción', 'La entrega'];
 const tramos = [
-  { desde: 1, hasta: 4, quien: 'Conmigo', que: 'la conversación' },
-  { desde: 5, hasta: 5, quien: 'Sola', que: 'construye y comprueba', sola: true },
-  { desde: 6, hasta: 6, quien: 'Conmigo', que: 'la prueba' },
+  { desde: 1, hasta: 4, quien: t.conmigo, que: t.conversacion },
+  { desde: 5, hasta: 5, quien: t.sola, que: t.construye, sola: true },
+  { desde: 6, hasta: 6, quien: t.conmigo, que: t.prueba },
 ];
 const dos = (n: number) => String(n).padStart(2, '0');
 const PLAN = 'https://github.com/TrasteaLabs/trastealabs.com/blob/main/docs/encargos/003-detras-y-blog/plan.md';
-const apartados = ['Qué se quiere y por qué', 'Qué no entra', 'Cómo se hace', 'Bloques', 'Cómo se comprueba', 'Del usuario'];
 ---
 
 <figure class="esquema becario" data-esquema data-dura="5000">
   <div
     class="recorrido"
     role="img"
-    aria-label="El recorrido de un encargo en seis estaciones, de la idea a la entrega. Yo estoy en las cuatro primeras, que son la conversación, y en la última, cuando lo pruebo. La construcción va sola."
+    aria-label={t.alt}
   >
     {
-      tramos.map((t) => (
+      tramos.map((m) => (
         <span
-          class:list={['tramo', { 'tramo--sola': t.sola }]}
-          style={`--desde:${t.desde};--hasta:${t.hasta + 1}`}
-          data-parte={Array.from({ length: t.hasta - t.desde + 1 }, (_, i) => t.desde + i).join(' ')}
+          class:list={['tramo', { 'tramo--sola': m.sola }]}
+          style={`--desde:${m.desde};--hasta:${m.hasta + 1}`}
+          data-parte={Array.from({ length: m.hasta - m.desde + 1 }, (_, i) => m.desde + i).join(' ')}
         >
-          <span class="etiqueta">{t.quien}</span>
-          <span class="tramo__que">{t.que}</span>
+          <span class="etiqueta">{m.quien}</span>
+          <span class="tramo__que">{m.que}</span>
         </span>
       ))
     }
@@ -45,7 +45,7 @@ const apartados = ['Qué se quiere y por qué', 'Qué no entra', 'Cómo se hace'
       <span class="via__viajero"><i></i></span>
     </span>
     {
-      estaciones.map((nombre, i) => (
+      t.estaciones.map((nombre, i) => (
         <span class:list={['estacion', { 'estacion--sola': i === 4 }]} style={`--n:${i}`} data-parte={String(i + 1)}>
           <b class="estacion__punto" />
           <span class="estacion__texto">
@@ -61,12 +61,12 @@ const apartados = ['Qué se quiere y por qué', 'Qué no entra', 'Cómo se hace'
     <figcaption><Pies pasos={pasos} /></figcaption>
 
     <aside class="hoja" data-parte="3" aria-labelledby="hoja-titulo">
-      <p class="etiqueta hoja__meta">Un plan de verdad · encargo 003</p>
-      <p class="hoja__titulo" id="hoja-titulo">Las páginas de «Cómo se hacen» y el blog</p>
+      <p class="etiqueta hoja__meta">{t.hojaMeta}</p>
+      <p class="hoja__titulo" id="hoja-titulo">{t.hojaTitulo}</p>
       <ol class="hoja__apartados">
-        {apartados.map((a) => <li>{a}</li>)}
+        {t.apartados.map((a) => <li>{a}</li>)}
       </ol>
-      <a class="ir etiqueta" href={PLAN}>Leer el plan entero <span aria-hidden="true">→</span></a>
+      <a class="ir etiqueta" href={PLAN}>{t.leer} <span aria-hidden="true">→</span></a>
     </aside>
   </div>
 </figure>

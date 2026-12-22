@@ -1,26 +1,31 @@
 ---
 // Pie: correo, GitHub, quién y dónde, y privacidad. Sin JavaScript se llega desde aquí a todas las secciones.
 import { secciones, contacto } from '../lib/sitio';
+import { deLaPagina } from '../textos';
+import Idioma from './Idioma.astro';
 import Movimiento from './Movimiento.astro';
+
+const { t, ir } = deLaPagina(Astro.url);
 ---
 
 <footer class="pie">
   <div class="pie__principal">
-    <p class="pie__frase">¿Te ha servido algo, o ves algo que mejorar? Escríbeme.</p>
+    <p class="pie__frase">{t.comun.pieFrase}</p>
     <a class="pie__correo" href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
   </div>
-  <nav class="pie__nav etiqueta" aria-label="Pie">
+  <nav class="pie__nav etiqueta" aria-label={t.comun.navPie}>
     <ul>
-      {secciones.map((s) => <li><a href={s.href}>{s.nombre}</a></li>)}
+      {secciones.map((s) => <li><a href={ir(s.ruta)}>{t.secciones[s.clave]}</a></li>)}
     </ul>
     <ul>
       <li><a href={contacto.github}>GitHub</a></li>
-      <li><a href="/privacidad/">Privacidad</a></li>
+      <li><a href={ir('/privacidad/')}>{t.comun.privacidad}</a></li>
+      <li><Idioma /></li>
     </ul>
   </nav>
   <div class="pie__base etiqueta">
     <img src="/logo/trastea-horizontal-color.svg" alt="Trastea Labs" width="120" height="22" loading="lazy" />
-    <p>Álvaro García · Córdoba</p>
+    <p>{t.comun.pieLugar}</p>
     <Movimiento />
   </div>
 </footer>

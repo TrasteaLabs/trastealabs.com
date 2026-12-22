@@ -4,9 +4,12 @@
 // pisa texto ni botones. La cabecera tiene que llevar position: relative.
 // Se desvanece en cuanto se empieza a bajar («bajada», scripts/sitio.ts). Sin movimiento la raya se queda quieta.
 // En pantallas táctiles el texto cambia a «Desliza» (sitio.ts, [data-pista]).
+import { deLaPagina } from '../textos';
+
+const { t } = deLaPagina(Astro.url);
 ---
 
-<div class="pista etiqueta" aria-hidden="true"><span data-pista>Sigue bajando</span><i class="pista__raya"></i></div>
+<div class="pista etiqueta" aria-hidden="true"><span data-pista={t.comun.pistaTactil}>{t.comun.pista}</span><i class="pista__raya"></i></div>
 
 <style>
   .pista {

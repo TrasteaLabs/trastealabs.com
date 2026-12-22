@@ -44,6 +44,8 @@ Son el motivo de la web. Un lienzo fijo detrás de todo, con miles de puntos de 
 ## Piezas
 
 - **Cabecera** sin fondo, con el logo a la izquierda y el botón del menú a la derecha. El logo se retira al bajar para no pisar el texto.
+- **Cambio de idioma.** «EN» o «ES» junto al menú, en letra de etiqueta y sin caja. Se retira al bajar igual que el logo. También está, con la palabra entera, en el menú y en el pie. Lleva a la misma página en el otro idioma y la web recuerda la elección.
+- **Aviso de idioma.** Una línea pequeña con su cierre, en la cabecera, para quien tiene el navegador en el otro idioma. No mueve ni tapa nada, y nunca cambia de página sola.
 - **Botón del menú**, en píldora clara, con tres puntitos que hacen una ola. Al pasar el ratón giran y cogen los colores del logo. En el móvil y la tablet se retira al bajar, para no pisar el texto, y vuelve en cuanto se sube un poco. Abre una capa con las secciones en letra grande, cuatro entradas numeradas del 01 al 04 (Aplicaciones, Cómo se hacen, Blog y Sobre mí). No hay «Inicio»: el logo lleva a la portada.
 - **«Qué es Trastea Labs».** Texto grande que entra por líneas, con la segunda mitad en gris, y dos cifras debajo.
 - **Aplicaciones en la portada.** Una por pantalla. Texto a un lado y captura al otro, alternando. La captura va en un marco de móvil, entra subiendo y se mueve un poco más despacio que la página. Mientras una aplicación no tenga captura, el marco lleva su nombre.
@@ -100,6 +102,16 @@ Lo que delata a un texto hecho por una máquina, y no se publica:
 - Rayas largas para incisos.
 - «Cabe destacar», «en definitiva», «sin duda», «descubre», «sumérgete», «siguiente nivel».
 - Emojis como viñetas, negritas por todas partes, párrafos todos iguales.
+
+### En inglés
+
+La misma persona contando lo mismo, no una traducción literal.
+
+- Primera persona, contracciones y ortografía de Estados Unidos. Comillas “ ” y ’. «Android 12 or later», «8.6 MB», «November 28, 2026».
+- «AI» sí se escribe con siglas, y «app» es la palabra normal.
+- Los nombres no se traducen y cada página dice qué significan. Solo «Investigación» pasa a «Research».
+- Lo que solo se entiende en España se explica en pocas palabras. Donde se habla de descargar se dice que las aplicaciones están en español.
+- No se publica «we», rayas largas, «not just X but Y», «seamless», «delve», «dive in», «unlock», «elevate», «powerful», «effortless» ni «passionate». La lista entera, en `tools/voz.mjs`.
 
 ## Excepciones aceptadas
 

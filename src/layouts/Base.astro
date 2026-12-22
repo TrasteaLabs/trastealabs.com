@@ -3,6 +3,9 @@
 import '../styles/global.css';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
+import AvisoIdioma from '../components/AvisoIdioma.astro';
+import { deLaPagina, textos } from '../textos';
+import { IDIOMAS, enIdioma, otroIdioma } from '../lib/idiomas.mjs';
 
 interface Props {
   titulo: string;
@@ -22,6 +25,7 @@ interface Props {
   datos?: Record<string, unknown>;
 }
 
+const { idioma, t, ir } = deLaPagina(Astro.url);
 const {
   titulo,
   descripcion,
@@ -29,7 +33,7 @@ const {
   tituloEntero,
   tipo = 'website',
   fecha,
-  imagen = { src: '/compartir/trastea-labs.jpg', alt: 'Trastea Labs, con las pantallas de Tiempo, Cuaderno y Dosier' },
+  imagen = { src: `/compartir/${idioma === 'es' ? '' : `${idioma}/`}trastea-labs.jpg`, alt: t.comun.compartirAlt },
   indexar = true,
   datos,
 } = Astro.props;
@@ -38,23 +42,26 @@ const tituloCompleto = tituloEntero || (titulo === 'Trastea Labs' ? titulo : `${
 const menor = String.fromCharCode(92) + 'u003c';
 const jsonLd = datos ? JSON.stringify(datos).replaceAll(String.fromCharCode(60), menor) : null;
 const canonica = new URL(Astro.url.pathname, Astro.site);
+const enEl = (i: (typeof IDIOMAS)[number]) => new URL(enIdioma(Astro.url.pathname, i), Astro.site);
 ---
 
 <!doctype html>
-<html lang="es" data-portada={portada ? '' : undefined}>
+<html lang={idioma} data-portada={portada ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
     {indexar ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
+    {indexar && IDIOMAS.map((i) => <link rel="alternate" hreflang={i} href={enEl(i)} />)}
+    {indexar && <link rel="alternate" hreflang="x-default" href={enEl('en')} />}
     <meta name="theme-color" content="#ebebe7" />
     <meta name="color-scheme" content="light" />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="application/rss+xml" title="Trastea Labs · Blog" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={t.comun.canalRss} href={ir('/rss.xml')} />
     <link rel="preload" href="/fuentes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descripcion} />
@@ -67,7 +74,8 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={imagen.alt} />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={t.locale} />
+    {indexar && <meta property="og:locale:alternate" content={textos[otroIdioma(idioma)].locale} />}
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
     <!-- Para las transiciones entre páginas: no se pinta hasta tener la primera pantalla. -->
@@ -82,6 +90,26 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
       (() => {
         const raiz = document.documentElement;
         const c = raiz.classList;
+        // Quien eligió idioma con el botón entra por la portada en el suyo, diga lo que diga su navegador. Solo en las
+        // portadas. Al volver atrás se respeta la página a la que se vuelve, salvo que el Worker la haya cambiado.
+        // Ir de una portada a la otra es «same-origin», así que el Worker no vuelve a redirigir. Por si algún navegador
+        // no lo dijera, solo se salta una vez seguida: `window.name` lo recuerda en esa pestaña hasta que se llega.
+        if (raiz.hasAttribute('data-portada')) {
+          try {
+            const elegido = localStorage.getItem('idioma');
+            const viaje = performance.getEntriesByType('navigation')[0];
+            const vuelve = viaje && viaje.type === 'back_forward' && !viaje.redirectCount;
+            const yaHaSaltado = window.name === 'salto-idioma';
+            if (yaHaSaltado) window.name = '';
+            if ((elegido === 'es' || elegido === 'en') && elegido !== raiz.lang && !vuelve && !yaHaSaltado) {
+              if (!window.name) window.name = 'salto-idioma';
+              location.replace((elegido === 'en' ? '/en/' : '/') + location.search + location.hash);
+              return;
+            }
+          } catch {
+            // Sin almacenamiento no hay elección que respetar.
+          }
+        }
         const lee = (clave) => {
           try {
             return sessionStorage.getItem(clave) === '1';
@@ -119,8 +147,9 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <canvas class="lienzo" id="lienzo" aria-hidden="true"></canvas>
-    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <a class="saltar" href="#contenido">{t.comun.saltar}</a>
     <Cabecera />
+    {indexar && <AvisoIdioma />}
     <main id="contenido" tabindex="-1">
       <slot />
     </main>

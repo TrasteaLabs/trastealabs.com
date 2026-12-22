@@ -1,0 +1,14 @@
+---
+import App from '../../../vistas/App.astro';
+import { apps } from '../../../lib/apps';
+
+export async function getStaticPaths() {
+  const lista = await apps('en');
+  return lista.map((app, i) => ({
+    params: { app: app.id },
+    props: { app, numero: i + 1, total: lista.length, otras: lista.filter((o) => o.id !== app.id) },
+  }));
+}
+---
+
+<App {...Astro.props} />

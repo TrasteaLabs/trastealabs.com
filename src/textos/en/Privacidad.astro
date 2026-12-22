@@ -1,0 +1,44 @@
+---
+// La página de privacidad en inglés.
+// huella: 0b89f974dbcf
+import { contacto } from '../../lib/sitio';
+import type { App } from '../../lib/apps';
+
+interface Props {
+  apps: App[];
+}
+
+const { apps } = Astro.props;
+const union = (i: number) => (i === 0 ? '' : i === apps.length - 1 ? ' and ' : ', ');
+---
+
+<p>
+  It sets no cookies, has no analytics or third-party scripts, and loads nothing from other domains. The fonts, the code and
+  the images all come from the site itself.
+</p>
+<p>
+  Your browser stores only four small things about your visit, and all four stay on your device. Three are
+  erased when you close the tab. They remember whether you’ve seen the home page animation, whether
+  you’ve stopped the motion, and whether you’ve closed the notice saying the page is also available in your language. The fourth is the
+  language, only if you change it with the button, so the site can open in that one next time.
+</p>
+<p>
+  The site looks at the language your browser says it’s in, so it can show you the home page in yours, Spanish or English,
+  and tell you when another page is available in it too. It doesn’t look at which country you’re connecting from, and it doesn’t store it.
+</p>
+<p>
+  The site is served by Cloudflare. As with any website, its server gets your IP address so it can send you the
+  page, and it keeps a total count of visits without identifying anyone. I only see that total.
+</p>
+<p>
+  There are no forms. If you write to me at <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>, I only use your email
+  to reply to you.
+</p>
+<p>
+  Links to other sites, like GitHub, only open if you click them, and from then on that site’s privacy policy applies.
+</p>
+<p>
+  Each app explains separately what it stores and what leaves your phone. You can read the privacy policies of{' '}
+  {apps.map((a, i) => <Fragment>{union(i)}<a href={a.data.privacidad}>{a.data.nombre}</a></Fragment>)}, which are in Spanish.
+</p>
+<p class="secundario">Last updated December 22, 2026.</p>

@@ -1,0 +1,14 @@
+---
+import Entrada from '../../../vistas/Entrada.astro';
+import { entradas } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const lista = await entradas('en');
+  return lista.map((entrada, i) => ({
+    params: { entrada: entrada.ruta.split('/').at(-2) },
+    props: { entrada, anterior: lista[i + 1], siguiente: lista[i - 1] },
+  }));
+}
+---
+
+<Entrada {...Astro.props} />

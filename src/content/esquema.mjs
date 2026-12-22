@@ -114,3 +114,55 @@ export const esquemaBlog = z.object({
   resumen: z.string().min(1),
   borrador: z.boolean().default(false),
 });
+
+// --- El inglés (src/content/en/) ---
+// Cada fichero lleva solo lo que se lee. Lo demás (colores, orden, estado, capturas, enlaces) se hereda del español en
+// src/content/unir.mjs, y un campo que no sea de texto aquí no pasa el esquema. `huella` dice de qué español salió la
+// traducción (tools/huellas.mjs).
+const huella = z.string().regex(/^[0-9a-f]{12}$/, 'la huella la pone «node tools/huellas.mjs --al-dia <fichero>»');
+/** Por el nombre de su fichero, sin carpeta ni extensión: `hoy` es /apps/cuaderno/hoy.webp. */
+const textosCapturas = z.record(z.string(), z.strictObject({ alt: z.string().min(1), pie: z.string().optional() }));
+
+export const esquemaAppEn = z.strictObject({
+  huella,
+  /** Qué quiere decir el nombre, que no se traduce. */
+  significa: z.string().min(1),
+  tituloSeo: z.string().optional(),
+  frase: z.string().min(1),
+  lema: z.string().min(1),
+  idea: z.string().startsWith('The idea is '),
+  tarjeta: z.string().min(1),
+  plataforma: z.string().min(1),
+  capturas: textosCapturas.default({}),
+  notaCapturas: z.string().optional(),
+  /** Por el nombre del autor de la foto. */
+  creditosFotos: z.record(z.string(), z.strictObject({ que: z.string().min(1), licencia: z.string().optional() })).default({}),
+  ambientes: textosCapturas.default({}),
+  distinta: z.array(z.strictObject({ titulo: z.string().min(1), texto: z.string().min(1) })).default([]),
+  pesoAprox: z.string().optional(),
+  tambien: z.array(z.string()).default([]),
+  aProposito: z.array(z.string()).default([]),
+  falta: z.array(z.string()).default([]),
+  hace: z.array(z.string()).default([]),
+  noHace: z.array(z.string()).default([]),
+  punto: z.string().min(1),
+  instalar: z.array(z.string()).default([]),
+  /** Por el nombre de la fuente. */
+  fuentes: z.record(z.string(), z.string()).default({}),
+});
+
+export const esquemaDetrasEn = z.strictObject({
+  huella,
+  /** Solo «Investigación» cambia de nombre, porque es un método. */
+  nombre: z.string().optional(),
+  significa: z.string().optional(),
+  tipo: z.string().min(1),
+  texto: z.string().min(1),
+  idea: z.string().startsWith('The idea is '),
+  pasos: z.array(z.string().min(1)).default([]),
+  queHace: z.string().min(1),
+  queNoHace: z.string().min(1),
+  punto: z.string().min(1),
+});
+
+export const esquemaBlogEn = z.strictObject({ huella, titulo: z.string().min(1), resumen: z.string().min(1) });

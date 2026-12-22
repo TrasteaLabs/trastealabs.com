@@ -7,12 +7,14 @@
 // rato por la izquierda, pasan por las etapas y los que llegan se ordenan en la fila del plan y se van. Lo dibuja el
 // script de abajo, solo con movimiento, con el esquema en pantalla y la pestaña a la vista. Sin movimiento se ve el
 // dibujo quieto de siempre.
+import { deLaPagina } from '../../textos';
 import Pies from './Pies.astro';
 
 interface Props {
   pasos: string[];
 }
 const { pasos } = Astro.props;
+const t = deLaPagina(Astro.url).t.esquemas.investigacion;
 
 // Puntos en coordenadas del embudo: u a lo largo (0 a 1000) y v a lo ancho (0 a 300).
 type P = { u: number; v: number; hueco?: boolean; de?: number };
@@ -41,7 +43,6 @@ etapas.push([
   { u: 715, v: 165, de: 3 },
 ]);
 etapas.push([855, 885, 915, 945].map((u, i) => ({ u, v: 150, de: i })));
-const nombres = ['Referencias', 'Por dentro', 'Qué me llevo', 'La prueba', 'El plan'];
 const centros = [100, 300, 500, 700, 900];
 // Cuándo arranca cada etapa, en segundos.
 const cuando = [0, 1, 1.9, 2.8, 3.7];
@@ -90,7 +91,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
   <div
     class="embudo"
     role="img"
-    aria-label="Un embudo de puntos en cinco etapas. Empiezo con muchas referencias sueltas, miro por dentro unas pocas, apunto cuáles me llevo y cuáles no, pruebo la idea en un fichero suelto y acabo con un plan, con los puntos ya ordenados en una fila."
+    aria-label={t.alt}
   >
     {
       (Object.keys(formas) as (keyof typeof formas)[]).map((nombre) => {
@@ -122,7 +123,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
                   {dos(k + 1)}
                 </text>
                 <text class="rotulo-t" x={d.rotulos[k].x} y={d.rotulos[k].y + 20} text-anchor={d.rotulos[k].anchor}>
-                  {nombres[k]}
+                  {t.etapas[k]}
                 </text>
               </g>
             ))}

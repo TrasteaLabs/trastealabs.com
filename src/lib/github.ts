@@ -66,8 +66,3 @@ async function pide(repoApi: string): Promise<Version | null> {
     return null;
   }
 }
-
-/** 9058054 → «8,6 MB» */
-export function megas(bytes: number): string {
-  return `${(bytes / 1024 / 1024).toLocaleString('es-ES', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} MB`;
-}

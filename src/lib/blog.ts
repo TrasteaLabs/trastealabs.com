@@ -1,21 +1,14 @@
-// Las entradas del blog, de la más nueva a la más antigua. Los borradores no se publican.
-import { getCollection, type CollectionEntry } from 'astro:content';
+// Las entradas del blog, de la más nueva a la más antigua, en el idioma que se pida. Los borradores no se publican.
+import { getCollection } from 'astro:content';
+import { enSuIdioma, type Ficha } from './colecciones';
+import { unirEntrada } from '../content/unir.mjs';
+import type { Idioma } from './idiomas.mjs';
 
-export type Entrada = CollectionEntry<'blog'>;
+export type Entrada = Ficha<'blog'>;
 
-export async function entradas(): Promise<Entrada[]> {
-  return (await getCollection('blog', (e) => !e.data.borrador)).sort(
+export async function entradas(idioma: Idioma): Promise<Entrada[]> {
+  const es = (await getCollection('blog', (e) => !e.data.borrador)).sort(
     (a, b) => b.data.fecha.getTime() - a.data.fecha.getTime(),
   );
+  return enSuIdioma<'blog'>(idioma, 'blog', es, await getCollection('blogEn'), unirEntrada);
 }
-
-export const enlaceEntrada = (e: Entrada) => `/blog/${e.id}/`;
-
-/** «28 de noviembre de 2026». La fecha del fichero (2026-11-28) se lee en UTC, así que se escribe
- *  en UTC: así no cambia de día según dónde se compile. */
-export const fechaLarga = (f: Date) =>
-  f.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-
-/** «28.11.2026», para la letra de las etiquetas. */
-export const fechaCorta = (f: Date) =>
-  f.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).replaceAll('/', '.');

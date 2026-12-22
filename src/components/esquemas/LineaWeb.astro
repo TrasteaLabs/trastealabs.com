@@ -3,12 +3,11 @@
 // dibujo de líneas que cuenta su cambio: el símbolo en 3D (un cubo que se dibuja), el rediseño (puntos que se
 // juntan), las capturas ampliables (un móvil que crece) y este blog (renglones que salen). Al entrar, un punto
 // recorre la línea y cada hito se enciende al pasar. En móvil la línea pasa a vertical.
-const hitos = [
-  { fecha: '27 nov', nombre: 'Primera versión', nota: 'Con el símbolo en 3D', dibujo: 'cubo' },
-  { fecha: '28 nov', nombre: 'Rediseño', nota: 'El logo, hecho de puntos', dibujo: 'puntos' },
-  { fecha: '28 nov', nombre: 'Capturas ampliables', nota: 'El móvil crece hasta el centro', dibujo: 'movil' },
-  { fecha: '28 nov', nombre: 'Cómo se hacen y el blog', nota: 'Esta entrada', dibujo: 'texto' },
-];
+import { deLaPagina } from '../../textos';
+
+const t = deLaPagina(Astro.url).t.esquemas.lineaWeb;
+const dibujos = ['cubo', 'puntos', 'movil', 'texto'];
+const hitos = t.hitos.map((h, i) => ({ ...h, dibujo: dibujos[i] }));
 // Los puntos del rediseño: de sueltos a juntos.
 const puntos = [
   [14, 18, -10, -12],
@@ -27,7 +26,7 @@ const puntos = [
   <div
     class="hitos"
     role="img"
-    aria-label="La línea de tiempo de esta web. El 27 de noviembre, la primera versión, con el símbolo en 3D. El 28, el rediseño con el logo hecho de puntos, las capturas ampliables y, por último, las páginas de «Cómo se hacen» y este blog."
+    aria-label={t.alt}
   >
     <span class="via">
       <span class="via__lleno"></span>

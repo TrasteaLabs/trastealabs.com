@@ -1,0 +1,15 @@
+---
+import Pieza from '../../../vistas/Pieza.astro';
+import { piezas } from '../../../lib/detras';
+
+export async function getStaticPaths() {
+  const lista = await piezas('en');
+  return lista.map((pieza, i) => ({
+    // La dirección sale de lib/idiomas.mjs («investigacion» es «research» en inglés).
+    params: { pieza: pieza.ruta.split('/').at(-2) },
+    props: { pieza, numero: i + 1, total: lista.length, otras: lista.filter((o) => o.id !== pieza.id) },
+  }));
+}
+---
+
+<Pieza {...Astro.props} />

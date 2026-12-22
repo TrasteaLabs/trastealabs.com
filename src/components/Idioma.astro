@@ -1,0 +1,49 @@
+---
+// El cambio de idioma: un enlace normal a la gemela de la página en la que estás, sin banderas. Va en la cabecera
+// («EN» o «ES»), en el menú y en el pie (con el nombre entero). Lo que lee un lector de pantalla va en el idioma de
+// destino. Al pulsarlo, el navegador recuerda la elección (scripts/sitio.ts, [data-idioma]).
+import { textos } from '../textos';
+import { gemela, idiomaDe, otroIdioma } from '../lib/idiomas.mjs';
+
+interface Props {
+  /** Solo las dos letras, para la cabecera. */
+  corto?: boolean;
+}
+
+const { corto = false } = Astro.props;
+const otro = otroIdioma(idiomaDe(Astro.url.pathname));
+const suyo = textos[otro].idioma;
+---
+
+<a
+  class:list={['idioma', 'etiqueta', { 'idioma--corto': corto }]}
+  href={gemela(Astro.url.pathname)}
+  hreflang={otro}
+  lang={otro}
+  aria-label={suyo.leer}
+  data-idioma={otro}>{corto ? suyo.corto : suyo.nombre}</a
+>
+
+<style>
+  .idioma {
+    display: inline-block;
+    padding-block: 0.6rem;
+    text-decoration: none;
+  }
+
+  /* Dos letras son poco para el dedo: la zona que se toca mide 44 px. */
+  .idioma--corto {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 6px;
+  }
+
+  @media (hover: hover) {
+    .idioma:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+  }
+</style>

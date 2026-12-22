@@ -1,0 +1,49 @@
+---
+// «Sobre mí» con «El proyecto» dentro (encargo 010). Primero quién soy y después, como un capítulo nuevo con su propia
+// ancla, lo que me he propuesto. /proyecto/ redirige aquí (public/_redirects). Un solo cierre de contacto, el de «Cómo
+// participar». Los textos largos van en un fichero por idioma, en src/textos/.
+import Base from '../layouts/Base.astro';
+import { contacto } from '../lib/sitio';
+import { deLaPagina } from '../textos';
+import QuienSoyEs from '../textos/es/QuienSoy.astro';
+import ElProyectoEs from '../textos/es/ElProyecto.astro';
+import QuienSoyEn from '../textos/en/QuienSoy.astro';
+import ElProyectoEn from '../textos/en/ElProyecto.astro';
+
+const { idioma, t } = deLaPagina(Astro.url);
+const { QuienSoy, ElProyecto } = {
+  es: { QuienSoy: QuienSoyEs, ElProyecto: ElProyectoEs },
+  en: { QuienSoy: QuienSoyEn, ElProyecto: ElProyectoEn },
+}[idioma];
+---
+
+<Base titulo={t.secciones.sobreMi} descripcion={t.sobreMi.descripcion}>
+  <header id="primera" class="texto-cabeza envoltura">
+    <p class="rotulo etiqueta">{t.secciones.sobreMi}</p>
+    <h1>{t.sobreMi.titular}</h1>
+  </header>
+
+  <div class="texto-cuerpo envoltura">
+    <div class="prosa">
+      <QuienSoy />
+    </div>
+  </div>
+
+  <section id={t.sobreMi.ancla} class="parte" aria-labelledby="t-proyecto">
+    <header class="texto-cabeza texto-cabeza--parte envoltura">
+      <p class="rotulo etiqueta">{t.sobreMi.proyecto}</p>
+      <h2 id="t-proyecto">{t.sobreMi.proyectoTitular}</h2>
+      <p class="entrada">{t.sobreMi.proyectoEntrada}</p>
+    </header>
+
+    <div class="texto-cuerpo envoltura">
+      <div class="prosa">
+        <ElProyecto />
+        <div class="contacto">
+          <a class="boton" href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
+          <a class="boton boton--hueco" href={contacto.github}>GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

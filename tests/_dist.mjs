@@ -27,4 +27,8 @@ export function paginas(dir = DIST) {
     });
 }
 
+/** Solo las de un idioma, y sin su 404 si se pide. */
+export const enIngles = (p) => p.ruta.startsWith('/en/');
+export const es404 = (p) => /^(\/en)?\/404\/$/.test(p.ruta);
+
 export const SIN_DIST = 'falta dist/: compila antes con «npm run build» (el check lo hace solo)';

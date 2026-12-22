@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { deLaPagina } from '../textos';
+
+const { t, ir } = deLaPagina(Astro.url);
+---
+
+<Base titulo={t.perdida.titulo} descripcion={t.perdida.descripcion} indexar={false}>
+  <section id="primera" class="perdida envoltura">
+    <p class="rotulo etiqueta">{t.perdida.rotulo}</p>
+    <h1>{t.perdida.titular}</h1>
+    <p class="perdida__texto">{t.perdida.texto}</p>
+    <div class="perdida__acciones">
+      <a class="boton" href={ir('/')}>{t.perdida.inicio}</a>
+      <a class="boton boton--hueco" href={ir('/apps/')}>{t.perdida.apps}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .perdida {
+    padding-top: calc(var(--cabecera) + clamp(3rem, 12vh, 9rem));
+    min-height: 70svh;
+  }
+
+  .perdida h1 {
+    font-size: var(--t-nombre);
+    font-weight: 200;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+    margin-top: 1.2rem;
+  }
+
+  .perdida__texto {
+    font-size: var(--t-entrada);
+    font-weight: 300;
+    margin-top: 1.5rem;
+  }
+
+  .perdida__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+</style>

@@ -37,7 +37,11 @@ export const esquemaApp = z
       .default([]),
     /** La misma pantalla con otro tiempo u otra hora, para enseñar cómo cambia el fondo. */
     ambientes: z.array(captura).default([]),
-    descarga: z.string().url().optional(),
+    /**
+     * El fichero mismo, no la página de GitHub. Cada versión estable lleva una copia con nombre fijo (`tiempo.apk`), y por
+     * eso `releases/latest/download/<nombre>.apk` baja siempre la última. La publica el repo de cada aplicación.
+     */
+    descarga: z.string().url().endsWith('.apk').optional(),
     /** Su versión para el navegador, si la tiene (Cuaderno, para el iPhone). */
     web: z.string().url().optional(),
     /** Dirección de la API de GitHub de su repo, para leer versión y tamaño al compilar. */

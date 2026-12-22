@@ -32,7 +32,7 @@ capturas:
     alto: 1169
     pie: Vacunas
 notaCapturas: Con datos inventados de la demo. El calendario de vacunas cambia según tu comunidad.
-descarga: https://github.com/TrasteaLabs/cuaderno/releases/latest
+descarga: https://github.com/TrasteaLabs/cuaderno/releases/latest/download/cuaderno.apk
 web: https://cuaderno.trastealabs.com/
 repoApi: repos/TrasteaLabs/cuaderno
 codigo: https://github.com/TrasteaLabs/cuaderno
@@ -68,7 +68,7 @@ falta:
   - No está en la Play Store. En Android se baja desde GitHub y en el iPhone se usa la versión web.
 punto: En casa la usamos a diario mi pareja y yo, cada uno en su móvil. Es de código abierto y los cambios nuevos salen primero como beta, para quien quiera probarlos.
 instalar:
-  - En Android, pulsa «Descargar» y baja el fichero que acaba en .apk.
+  - En Android, pulsa «Descargar» y se baja el fichero, que acaba en .apk.
   - Ábrelo en el móvil. La primera vez, Android te pide permiso para instalar aplicaciones desde el navegador o el gestor de ficheros que uses.
   - Android te avisará de que no conoce la aplicación, porque no viene de la Play Store y Google todavía no tiene registrado al desarrollador. Si Google Play Protect dice «Aplicación bloqueada para proteger tu dispositivo», toca «Más detalles» y después «Instalar de todas formas». Puede volver a salir en cada actualización.
   - Si prefieres comprobar antes lo que instalas, el código está abierto y cada versión trae su huella SHA-256 en GitHub.

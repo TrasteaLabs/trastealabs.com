@@ -33,6 +33,8 @@ test('el esquema no deja publicar sin descarga ni enseñar descarga en camino', 
   assert.equal(esquemaApp.safeParse(sinDescarga).success, false);
   const enCaminoConDescarga = { ...todas.find((a) => a.id === 'finanzas').datos, descarga: 'https://ejemplo.com/a.apk' };
   assert.equal(esquemaApp.safeParse(enCaminoConDescarga).success, false);
+  const aLaPagina = { ...tiempo, descarga: 'https://github.com/TrasteaLabs/tiempo/releases/latest' };
+  assert.equal(esquemaApp.safeParse(aLaPagina).success, false, 'la descarga tiene que ser el fichero, no la página de GitHub');
   const sinFrase = { ...tiempo, frase: undefined };
   assert.equal(esquemaApp.safeParse(sinFrase).success, false);
 });
@@ -49,7 +51,7 @@ test('cada aplicación tiene su lema y su idea, y la idea empieza por «La idea 
   assert.equal(esquemaApp.safeParse({ ...tiempo, idea: 'Simplificar el tiempo de hoy.' }).success, false);
 });
 
-test('en la web, las publicadas llevan a su última versión y las «en camino» no enseñan descarga', () => {
+test('en la web, las publicadas bajan el fichero de su última versión y las «en camino» no enseñan descarga', () => {
   assert.ok(hayDist(), SIN_DIST);
   const porRuta = new Map(paginas().map((p) => [p.ruta, p.html]));
   for (const a of todas) {
@@ -58,7 +60,7 @@ test('en la web, las publicadas llevan a su última versión y las «en camino»
     const descargas = [...html.matchAll(/<a\b[^>]*data-descarga[^>]*>/g)].map((m) => m[0]);
     if (a.datos.estado === 'publicada') {
       assert.ok(descargas.length > 0, `${a.id}: falta el botón de descarga`);
-      for (const d of descargas) assert.ok(d.includes(`href="https://github.com/TrasteaLabs/${a.id}/releases/latest"`), `${a.id}: la descarga no lleva a su última versión`);
+      for (const d of descargas) assert.ok(d.includes(`href="https://github.com/TrasteaLabs/${a.id}/releases/latest/download/${a.id}.apk"`), `${a.id}: la descarga no baja su última versión`);
     } else {
       assert.equal(descargas.length, 0, `${a.id} está en camino y enseña descarga`);
       assert.doesNotMatch(html, /\.apk/i, `${a.id} habla de un .apk`);
@@ -78,7 +80,7 @@ test('Dosier (antes PersonalOS) está publicada, con descarga y código, y la di
   const dosier = todas.find((a) => a.id === 'dosier').datos;
   assert.equal(dosier.nombre, 'Dosier');
   assert.equal(dosier.estado, 'publicada');
-  assert.equal(dosier.descarga, 'https://github.com/TrasteaLabs/dosier/releases/latest');
+  assert.equal(dosier.descarga, 'https://github.com/TrasteaLabs/dosier/releases/latest/download/dosier.apk');
   assert.equal(dosier.repoApi, 'repos/TrasteaLabs/dosier');
   assert.equal(dosier.codigo, 'https://github.com/TrasteaLabs/dosier');
   for (const c of dosier.capturas) assert.match(c.src, /^\/apps\/dosier\//, `${c.src} no está en /apps/dosier/`);

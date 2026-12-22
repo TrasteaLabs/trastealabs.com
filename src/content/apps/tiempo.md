@@ -53,7 +53,7 @@ ambientes:
     ancho: 720
     alto: 1603
     pie: Calor
-descarga: https://github.com/TrasteaLabs/tiempo/releases/latest
+descarga: https://github.com/TrasteaLabs/tiempo/releases/latest/download/tiempo.apk
 repoApi: repos/TrasteaLabs/tiempo
 codigo: https://github.com/TrasteaLabs/tiempo
 privacidad: https://github.com/TrasteaLabs/tiempo/blob/main/PRIVACY.md
@@ -83,7 +83,7 @@ falta:
   - No hay versión para iPhone.
 punto: Es la primera aplicación que he publicado, y los cambios nuevos salen primero como beta para quien quiera probarlos.
 instalar:
-  - Pulsa «Descargar» y baja el fichero que acaba en .apk.
+  - Pulsa «Descargar» y se baja el fichero, que acaba en .apk.
   - Ábrelo en el móvil. La primera vez, Android te pide permiso para instalar aplicaciones desde el navegador o el gestor de ficheros que uses.
   - Android te avisará de que no conoce la aplicación, porque no viene de la Play Store y Google todavía no tiene registrado al desarrollador. Si Google Play Protect dice «Aplicación bloqueada para proteger tu dispositivo», toca «Más detalles» y después «Instalar de todas formas». Puede volver a salir en cada actualización.
   - Si prefieres comprobar antes lo que instalas, el código está abierto y cada versión trae su huella SHA-256 en GitHub.

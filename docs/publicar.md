@@ -25,13 +25,15 @@ Los nombres de los menús de Cloudflare cambian de vez en cuando. Si alguno no c
 
 1. Abre https://trastealabs.com.
 2. Mira que se ve la portada.
-3. Entra en la página de una aplicación publicada y comprueba que el botón de descarga lleva a GitHub.
+3. Entra en la página de una aplicación publicada y comprueba que el botón «Descargar» baja el fichero.
 
 ## Después
 
 Cada push a `main` publica la web sola, sin hacer nada más.
 
-La versión, el tamaño y la fecha de Tiempo se leen de GitHub al compilar. Cuando publiques una versión nueva de Tiempo, vuelve a compilar la web para que lo diga bien. En el panel, entra en el Worker, abre Deployments (o Despliegues) y repite el último despliegue. El botón de descarga lleva siempre a la última versión, aunque el texto se haya quedado viejo.
+La versión, el tamaño y la fecha de Tiempo se leen de GitHub al compilar. Cuando publiques una versión nueva de Tiempo, vuelve a compilar la web para que lo diga bien. En el panel, entra en el Worker, abre Deployments (o Despliegues) y repite el último despliegue. El botón de descarga baja siempre la última versión, aunque el texto se haya quedado viejo.
+
+El botón baja el fichero sin pasar por la página de GitHub. Funciona porque cada versión estable de Tiempo, Cuaderno y Dosier lleva una copia con un nombre que no cambia (`tiempo.apk`, `cuaderno.apk` y `dosier.apk`). La publica el flujo `estable` de cada repositorio. Si el enlace diera error 404 es que falta esa copia, y se pone con `gh workflow run descarga.yml --repo TrasteaLabs/<aplicación>`.
 
 ## Volver atrás
 

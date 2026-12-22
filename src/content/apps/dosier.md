@@ -99,7 +99,7 @@ creditosFotos:
     autor: The RedBurn
     licencia: CC BY-SA 4.0
     enlace: https://commons.wikimedia.org/wiki/File:Chaudi%C3%A8re_%C3%A0_gaz_Br%C3%B6tje_WGB_28_C_(ext%C3%A9rieur).jpg
-descarga: https://github.com/TrasteaLabs/dosier/releases/latest
+descarga: https://github.com/TrasteaLabs/dosier/releases/latest/download/dosier.apk
 repoApi: repos/TrasteaLabs/dosier
 codigo: https://github.com/TrasteaLabs/dosier
 privacidad: https://github.com/TrasteaLabs/dosier/blob/main/PRIVACY.md
@@ -130,7 +130,7 @@ falta:
   - Solo hay versión para Android.
 punto: Está publicada con el código abierto, y la uso a diario. Se baja desde GitHub mientras Google la revisa para la Play Store.
 instalar:
-  - Pulsa «Descargar» y baja el fichero que acaba en .apk.
+  - Pulsa «Descargar» y se baja el fichero, que acaba en .apk.
   - Ábrelo en el móvil. La primera vez, Android te pide permiso para instalar aplicaciones desde el navegador o el gestor de ficheros que uses.
   - Android te avisará de que no conoce la aplicación, porque no viene de la Play Store. Si Google Play Protect dice que no conoce a este desarrollador, toca «Más detalles» y después «Instalar de todas formas».
   - Si prefieres comprobar antes lo que instalas, el código está abierto y cada versión trae su huella SHA-256 en GitHub.
